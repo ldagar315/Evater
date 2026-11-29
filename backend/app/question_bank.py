@@ -106,8 +106,9 @@ def to_public_question(row: Mapping[str, Any]) -> Dict[str, Any]:
         "options": question["options"],
         "media": question["media"],
         "render_config": question["render_config"],
-        "explanation": question.get("explanation"),
-        "hint": question.get("hint"),
+        # Never pre-answer: explanation/hint can reveal the key (served after submit only).
+        "explanation": None,
+        "hint": None,
         "difficulty": question["difficulty"],
         "cognitive_level": question["cognitive_level"],
         "skill_tags": question.get("skill_tags") or [],
