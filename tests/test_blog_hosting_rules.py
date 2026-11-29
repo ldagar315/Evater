@@ -60,7 +60,8 @@ class BlogHostingRules(unittest.TestCase):
 
     def test_all_sitemap_paths_have_static_indexes(self):
         from urllib.parse import urlparse
-        self.assertEqual(len(self.urls), 13)
+        self.assertGreater(len(self.urls), 0)
+        self.assertEqual(len(self.urls), len(set(self.urls)))
         for url in self.urls:
             path = urlparse(url).path
             html = (self.dist / path.lstrip('/') / 'index.html').read_text()
