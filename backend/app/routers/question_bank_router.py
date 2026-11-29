@@ -45,8 +45,10 @@ def practice_capabilities() -> Dict[str, int]:
     return {"concept_test_contract": 1}
 
 
+# explanation and hint are deliberately excluded: they can reveal the answer, so they
+# are only served after submit via the service-role answer_rows select.
 PUBLIC_QUESTION_COLUMNS = (
-    "id,chapter_id,concept_id,question_type,question_text,options_json,explanation,hint,"
+    "id,chapter_id,concept_id,question_type,question_text,options_json,"
     "difficulty,cognitive_level,skill_tags,misconception_tags,question_style,"
     "estimated_time_seconds,marks,media_json,option_media_json,render_config,source_attribution_display"
 )
