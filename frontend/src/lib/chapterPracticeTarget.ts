@@ -1,19 +1,28 @@
-export type ChapterPracticeTarget = { subject: 'science' | 'mathematics'; chapterNumber: number }
+export type ChapterPracticeTarget = { subject: 'science' | 'mathematics'; chapterNumber: number; grade?: 10 }
+
+export const PRACTICE_GRADE_DEFAULT = 8
 
 /** A separate setup-only intent. Never interpret a broken concept URL as chapter practice. */
 export function parseChapterPracticeTarget(search: string): ChapterPracticeTarget | null {
   const params = new URLSearchParams(search)
-  if (params.size !== 2 || [...params.keys()].some(k => !['subject', 'chapterNumber'].includes(k))) return null
+  // Class 8 keeps the original two-parameter contract. Class 10 is explicit: grade=10 and nothing else.
+  const gradeParam = params.get('grade')
+  const withGrade = gradeParam !== null
+  if (withGrade && (gradeParam !== '10' || params.getAll('grade').length !== 1)) return null
+  if (params.size !== (withGrade ? 3 : 2) || [...params.keys()].some(k => !['subject', 'chapterNumber', 'grade'].includes(k))) return null
   const subject = params.get('subject')
   const number = params.get('chapterNumber') || ''
   if ((subject !== 'science' && subject !== 'mathematics') || !/^[1-9][0-9]?$/.test(number)) return null
   if (params.getAll('subject').length !== 1 || params.getAll('chapterNumber').length !== 1) return null
   const chapterNumber = Number(number)
-  return chapterNumber <= (subject === 'science' ? 13 : 14) ? { subject, chapterNumber } : null
+  if (chapterNumber > (subject === 'science' ? 13 : 14)) return null
+  return withGrade ? { subject, chapterNumber, grade: 10 } : { subject, chapterNumber }
 }
 
 export function chapterPracticeHref(target: ChapterPracticeTarget): string {
-  return '/practice?' + new URLSearchParams({ subject: target.subject, chapterNumber: String(target.chapterNumber) }).toString()
+  const query: Record<string, string> = { subject: target.subject, chapterNumber: String(target.chapterNumber) }
+  if (target.grade === 10) query.grade = '10'
+  return '/practice?' + new URLSearchParams(query).toString()
 }
 
 /** Require one live catalog match. Missing/duplicate chapter numbers must not pick a default. */
