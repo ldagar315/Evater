@@ -186,11 +186,11 @@ export async function createQuestionBankReviewTest(questionCount = 10): Promise<
 }
 
 const loadCachedChapters = createChapterCache<QuestionBankChapter[]>()
-export async function getQuestionBankChapters(subject = 'Science'): Promise<QuestionBankChapter[]> {
+export async function getQuestionBankChapters(subject = 'Science', grade = 8): Promise<QuestionBankChapter[]> {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session?.user?.id || !session.access_token) throw new Error('Please sign in again to load chapters.')
-  return loadCachedChapters(session.user.id, subject, async () => {
-    const response = await fetch(`${MODAL_API_URL}/api/v1/chapters?subject=${encodeURIComponent(subject)}`, {
+  return loadCachedChapters(session.user.id, grade === 8 ? subject : `${grade}:${subject}`, async () => {
+    const response = await fetch(`${MODAL_API_URL}/api/v1/chapters?subject=${encodeURIComponent(subject)}${grade === 8 ? '' : `&grade=${grade}`}`, {
       headers: { Authorization: `Bearer ${session.access_token}` },
     })
     const payload = await parseApiResponse<{ chapters: QuestionBankChapter[] }>(response)
