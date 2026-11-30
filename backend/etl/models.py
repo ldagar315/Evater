@@ -17,7 +17,7 @@ class QuestionCandidate(BaseModel):
     chapter_id: UUID
     concept_id: UUID
     question_text: str = Field(min_length=10, max_length=1000)
-    question_type: Literal["mcq_single", "true_false", "numerical"] = "mcq_single"
+    question_type: Literal["mcq_single", "true_false", "numerical", "matching"] = "mcq_single"
     options: List[CandidateOption]
     correct_option_id: Optional[Literal["A", "B", "C", "D"]] = None
     explanation: str = Field(min_length=5, max_length=2000)
