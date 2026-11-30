@@ -27,3 +27,10 @@ def test_public_question_has_no_key_explanation_or_hint():
 def test_public_columns_exclude_sensitive_fields():
     cols = set(qb.PUBLIC_QUESTION_COLUMNS.split(","))
     assert not cols & {"explanation", "hint", "correct_option_id", "correct_option_ids", "answer_spec", "generation_spec"}
+
+
+def test_postsubmit_scoring_preserves_explanation():
+    from app.question_bank import score_block
+    result = score_block([ROW], {ROW['id']: 'B'})[0]
+    assert result['is_correct'] is True
+    assert result['explanation'] == ROW['explanation']
