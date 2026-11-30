@@ -1,6 +1,7 @@
 import { parseChapterPracticeTarget, resolveChapterPracticeTarget } from '../lib/chapterPracticeTarget'
 import { ChapterConceptLinks } from '../components/practice/ChapterConceptLinks'
 import { parsePracticeTarget } from '../lib/practiceTarget'
+import { SourceAttribution } from '../components/practice/SourceAttribution'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertCircle,
@@ -219,6 +220,8 @@ export function QuestionBankPracticePage() {
   const location = useLocation()
   const intent = useMemo(() => parsePracticeTarget(location.search), [location.search])
   const chapterTarget = useMemo(() => parseChapterPracticeTarget(location.search), [location.search])
+  // Class 8 unless a verified Class 10 chapter link set grade=10. No free grade picker yet.
+  const practiceGrade = chapterTarget?.grade ?? 8
   const target = intent.target
   const [targetAvailability, setTargetAvailability] = useState<PracticeTargetAvailability | null>(null)
   const [targetError, setTargetError] = useState('')
@@ -337,7 +340,7 @@ export function QuestionBankPracticePage() {
       setChaptersLoading(false)
       return () => { active = false }
     }
-    void getQuestionBankChapters(SUBJECT_NAME_BY_ID[selectedSubjectId])
+    void getQuestionBankChapters(SUBJECT_NAME_BY_ID[selectedSubjectId], practiceGrade)
       .then((availableChapters) => {
         if (!active) return
         setChapters(availableChapters)
@@ -362,7 +365,7 @@ export function QuestionBankPracticePage() {
     return () => {
       active = false
     }
-  }, [selectedSubjectId, chapterReload, target, chapterTarget, intent.provided])
+  }, [selectedSubjectId, chapterReload, target, chapterTarget, intent.provided, practiceGrade])
 
   const submit = useCallback(async (wasTimedOut = false) => {
     if (!test || loading) return
@@ -488,7 +491,7 @@ export function QuestionBankPracticePage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-600">Practice session</p>
-                <h1 className="mt-2 text-2xl font-bold text-dark sm:text-3xl">{isReviewTest ? 'Across chapters' : `Class 8 ${selectedSubject.label}`}</h1>
+                <h1 className="mt-2 text-2xl font-bold text-dark sm:text-3xl">{isReviewTest ? 'Across chapters' : `Class ${practiceGrade} ${selectedSubject.label}`}</h1>
                 <p className="mt-1 text-sm text-neutral-500">{isReviewTest ? 'Weak-spot review' : targetAvailability?.title || selectedChapter?.title || 'Practice chapter'}</p>
               </div>
               <div
@@ -516,11 +519,7 @@ export function QuestionBankPracticePage() {
                 <p className="text-sm font-semibold text-neutral-500">Question {currentQuestionIndex + 1}</p>
                 <span className="rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-neutral-600">{QUESTION_TYPE_LABELS[currentQuestion.question_type]}</span>
               </div>
-              {currentQuestion.source_attribution && (
-                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 border border-amber-200" title={currentQuestion.source_attribution}>
-                  Source: {currentQuestion.source_attribution}
-                </p>
-              )}
+              {currentQuestion.source_attribution && <SourceAttribution text={currentQuestion.source_attribution} className="mt-3 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2" />}
               <h2 className="mt-4 text-xl font-bold leading-8 text-dark sm:text-2xl">{currentQuestion.question_text}</h2>
               <MediaGallery media={currentQuestion.media} />
               {currentQuestion.question_type === 'diagram_based' && <DeterministicDiagram config={currentRenderConfig} />}
@@ -658,7 +657,7 @@ export function QuestionBankPracticePage() {
                 </div>
                 <div className="rounded-2xl bg-primary-50 px-5 py-4 text-left sm:min-w-36 sm:text-center">
                   <p className="text-3xl font-bold text-primary-700">{lastResult.percentage}%</p>
-                  <p className="mt-1 text-sm font-semibold text-primary-700">{lastResult.block_score}/{lastResult.block_total} correct</p>
+                  <p className="mt-1 text-sm font-semibold text-primary-700">{lastResult.block_score}/{lastResult.block_total} {lastResult.block_total === lastResult.results.length ? 'correct' : 'marks'}</p>
                   {lastResult.leaderboard_points_awarded !== null && lastResult.leaderboard_points_awarded !== undefined && (
                     <p className="mt-2 border-t border-primary-200 pt-2 text-xs font-bold uppercase tracking-[0.08em] text-primary-700">
                       +{lastResult.leaderboard_points_awarded} league points
@@ -722,6 +721,8 @@ export function QuestionBankPracticePage() {
                 {reviewQuestions.map((question, index) => {
                   const result = lastResult.results.find((item) => item.question_id === question.id)
                   const isCorrect = Boolean(result?.is_correct)
+                  // Only a backend-graded multi-mark item (matching) can earn some but not all marks.
+                  const isPartial = !isCorrect && Boolean(result) && (result?.marks_awarded ?? 0) > 0 && (result?.marks_awarded ?? 0) < (result?.maximum_marks ?? 0)
                   return (
                     <article key={question.id} className="rounded-2xl border border-neutral-100 bg-white p-5 shadow-sm sm:p-6">
                       <div className="flex items-start gap-3">
@@ -732,10 +733,11 @@ export function QuestionBankPracticePage() {
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <p className="text-sm font-semibold text-neutral-500">Question {index + 1}</p>
                             <span className={`text-sm font-bold ${isCorrect ? 'text-primary-700' : 'text-amber-700'}`}>
-                              {isCorrect ? 'Correct' : 'Review this one'}
+                              {isCorrect ? 'Correct' : isPartial ? `Partly correct: ${result?.marks_awarded}/${result?.maximum_marks} marks` : 'Review this one'}
                             </span>
                           </div>
                           <h3 className="mt-3 text-base font-bold leading-7 text-dark sm:text-lg">{question.question_text}</h3>
+                          {question.source_attribution && <SourceAttribution text={question.source_attribution} className="mt-2" />}
 
                           <div className="mt-4 grid gap-3 sm:grid-cols-2">
                             <div className="rounded-xl bg-neutral-50 p-3">
@@ -781,7 +783,7 @@ export function QuestionBankPracticePage() {
               <div className="border-b border-neutral-100 bg-cream px-6 py-7 sm:px-10 sm:py-9">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-600">Practice setup</p>
                 <h1 className="mt-3 text-3xl font-bold tracking-tight text-dark sm:text-4xl">Choose what to practise</h1>
-                <p className="mt-3 max-w-xl text-base leading-7 text-neutral-600">Set up a short session for Class 8. You can change the focus without changing your subject or chapter.</p>
+                <p className="mt-3 max-w-xl text-base leading-7 text-neutral-600">Set up a short session for Class {practiceGrade}. You can change the focus without changing your subject or chapter.</p>
               </div>
 
               <div className="space-y-8 p-6 sm:p-10">
@@ -813,7 +815,7 @@ export function QuestionBankPracticePage() {
                         >
                           <SubjectIcon className={`h-5 w-5 ${isSelected ? 'text-primary-700' : 'text-neutral-400'}`} aria-hidden="true" />
                           <span className="mt-3 block text-sm font-bold">{subject.label}</span>
-                          <span className={`mt-1 block text-xs font-semibold ${isSelected ? 'text-primary-700' : 'text-neutral-400'}`}>{subject.meta}</span>
+                          <span className={`mt-1 block text-xs font-semibold ${isSelected ? 'text-primary-700' : 'text-neutral-400'}`}>{subject.available ? `Class ${practiceGrade}` : subject.meta}</span>
                           {!subject.available && <span className="absolute right-2 top-2 rounded-full bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-neutral-400 shadow-sm">Soon</span>}
                         </button>
                       )
