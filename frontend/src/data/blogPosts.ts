@@ -11,6 +11,30 @@ const teamAuthor = {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    "id": "11",
+    "title": "Quadrilaterals: how to name a shape from its properties",
+    "slug": "quadrilaterals-shape-properties-guide",
+    "excerpt": "A tilted square is still a square. A long, narrow rectangle is still a rectangle. The picture is a clue, but the sides and angles decide the name. When a geometry question gives you measurements or parallel-side markings, use those facts instead of judging how the drawing looks.",
+    "content": "## Classify a shape by checking its properties\n\nA tilted square is still a square. A long, narrow rectangle is still a rectangle. The picture is a clue, but the sides and angles decide the name. When a geometry question gives you measurements or parallel-side markings, use those facts instead of judging how the drawing looks.\n\nThis guide is about ordinary, non-self-crossing quadrilaterals: closed shapes made from four straight sides. Start with a checklist: Which sides are parallel? Which sides are equal? Which angles are right angles?\n\n## One shape can have several names\n\nA parallelogram has two pairs of parallel opposite sides. A rectangle has four right angles. A rhombus has four equal sides. A square has both four right angles and four equal sides, so it meets the definitions of both a rectangle and a rhombus. Those names do not cancel each other out.\n\nTry two examples. A rectangle with side lengths 9 cm and 4 cm is not a square, because all four sides are not equal. A rhombus with angles of 60 and 120 degrees is not a square, because its angles are not right angles. The extra condition is what makes a square special.\n\n## Check which definition the question uses\n\nSome shape names have more than one convention. A trapezium is often defined as having at least one pair of parallel opposite sides, but some courses use exactly one pair. Under the first definition, a parallelogram qualifies; under the second, it does not. Read the definition in your question or course before classifying it.\n\nFor a kite, this guide uses two separate pairs of adjacent equal sides. This inclusive definition allows a rhombus to be a kite. If your course excludes rhombuses from kites, follow that stated convention. A difference in definitions is not fixed by drawing the shape more carefully.\n\n## Use a property as evidence, not a shortcut\n\nIn a parallelogram, the diagonals cut each other into equal halves. A rectangle adds equal diagonal lengths. A rhombus adds perpendicular diagonals. A square has all of these properties.\n\nBe careful with the reverse direction. Equal diagonals alone do not prove a shape is a rectangle. Perpendicular diagonals alone do not prove it is a square. Ask what other information is given before deciding that a property identifies one shape.\n\n## Try these checks without looking back\n\n1. A quadrilateral has four equal sides and one right angle. What is its most specific name? A square: it is a rhombus, and a right angle forces the remaining angles to be right angles too.\n\n2. A shape has two pairs of parallel opposite sides. Must its diagonals have the same length? No. That information gives you a parallelogram, not necessarily a rectangle.\n\n3. Can changing a rectangle's orientation stop it being a rectangle? No. Turning the page does not change its side lengths, parallel sides or angles.\n\nFor each answer, write the fact that supports it. Then draw a different example that still fits the definition. That gives you something more useful than a memorised picture: a reason you can check.",
+    "featured_image": "https://images.pexels.com/photos/5412233/pexels-photo-5412233.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    "category": "Class 8 Maths",
+    "tags": [
+        "Geometry",
+        "Quadrilaterals",
+        "Shape properties"
+    ],
+    "published_date": "2026-11-12",
+    "read_time": 4,
+    "is_featured": false,
+    "status": "published",
+    "seo": {
+        "meta_title": "Quadrilaterals: how to name a shape from its properties",
+        "meta_description": "Classify quadrilaterals by their sides, angles and diagonals. Check naming conventions and test your reasoning with worked examples."
+    }
+,
+    "author": teamAuthor
+  },
   ...resourceGuides,
   ...mathsChapterGuides,
   ...scienceFurtherGuides,
