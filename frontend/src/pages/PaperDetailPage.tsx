@@ -7,6 +7,7 @@ import { useAuthContext } from '../contexts/AuthContext'
 import { getPaperDetailBySlug, paperForDetail, paperPracticeHref } from '../data/paperDetails'
 import { paperCollections } from '../data/paperCollections'
 import { paperDetails } from '../data/paperDetails'
+import { paperSamples } from '../data/paperSamples'
 import { NotFoundPage } from './NotFoundPage'
 
 const chipClass = 'rounded-md bg-neutral-100 px-2 py-1 text-[11px] font-bold text-neutral-600'
@@ -22,16 +23,15 @@ export function PaperDetailPage() {
 
   const paper = paperForDetail(detail)
   const collection = paper.subject === 'Science' ? paperCollections.science : paperCollections.maths
-  const related = paperDetails
-    .filter(d => d.paperId !== detail.paperId)
+  const sameSubject = paperDetails
     .map(d => ({ d, p: paperForDetail(d) }))
     .filter(({ p }) => p.subject === paper.subject)
-    .sort((a, b) => Number(b.p.format === 'mixed') - Number(a.p.format === 'mixed'))
-    .slice(0, 3)
-
+  const at = sameSubject.findIndex(({ d }) => d.paperId === detail.paperId)
+  const related = [-2, -1, 1, 2]
+    .map(offset => sameSubject[(at + offset + sameSubject.length) % sameSubject.length])
+    .filter((item, index, all) => item.d.paperId !== detail.paperId && all.findIndex(other => other.d.paperId === item.d.paperId) === index)
+  const samples = paperSamples[detail.paperId]
   const practicePath = paperPracticeHref(paper.id)
-  const objective = paper.objectiveQuestions ?? 10
-  const written = paper.writtenQuestions ?? 5
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -107,7 +107,6 @@ export function PaperDetailPage() {
             <ul className="mt-4 space-y-2.5">
               {detail.inside.map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-neutral-600"><CheckCircle2 aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary-700" /><span>{item}</span></li>)}
             </ul>
-            {paper.format !== 'mixed' && <p className="mt-4 max-w-2xl text-sm leading-6 text-neutral-500">The paper has {objective} objective questions and {written} written-response questions. It practises this chapter's ideas; it is not an official CBSE exam paper and schools may use different patterns.</p>}
           </section>
 
           {detail.chapterSample && <section aria-labelledby="chapter-sample" className="mt-12">
@@ -118,33 +117,24 @@ export function PaperDetailPage() {
             </ul>
           </section>}
 
-          <section aria-labelledby="paper-format" className="mt-12">
-            <h2 id="paper-format" className="text-xl font-bold">Paper format</h2>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-              {detail.sections.map((s, i) => <div key={s.name} className={`px-5 py-4 ${i > 0 ? 'border-t border-neutral-100' : ''}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-sm font-bold text-dark">{s.name}</h3>
-                  <p className="text-xs font-bold text-neutral-500">{s.questions} questions · {s.marks} marks</p>
-                </div>
-                <p className="mt-1 text-sm leading-6 text-neutral-600">{s.detail}</p>
-              </div>)}
-            </div>
-            <p className="mt-3 text-xs leading-5 text-neutral-500">Suggested time: {paper.minutes} minutes. The suggested time is an Evater practice choice, not an official board rule.{paper.format === 'mixed' ? ' Attempt all 24 questions; there is no internal choice.' : ''}</p>
-          </section>
-
-          <section aria-labelledby="answers-guidance" className="mt-12">
-            <h2 id="answers-guidance" className="text-xl font-bold">Answers and marking guidance</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-600">{detail.answersNote}</p>
-          </section>
-
-          <section aria-labelledby="how-to-use" className="mt-12">
-            <h2 id="how-to-use" className="text-xl font-bold">How to use this paper</h2>
-            <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-neutral-600">
-              <li>Download the PDF and set aside the suggested {paper.minutes} minutes. No account is needed.</li>
-              <li>Attempt every question before opening the answer pages{paper.subject === 'Mathematics' ? ', and write your working' : ''}.</li>
-              <li>Check the model answers and marking guidance, then retry the questions you missed without looking.</li>
+          {samples && <section aria-labelledby="sample-questions" className="mt-12">
+            <h2 id="sample-questions" className="text-xl font-bold">Sample questions with answers from this paper</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-neutral-600">Try these {samples.questions.length} questions from the PDF before reading the answers underneath each one. The full paper has {paper.questions} questions.</p>
+            <ol className="mt-6 space-y-6">
+              {samples.questions.map(q => <li key={q.number} className="rounded-2xl border border-neutral-200 bg-white p-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">Question {q.number} · {q.marks} {q.marks === 1 ? 'mark' : 'marks'}{q.chapter ? ` · ${q.chapter}` : ''}</p>
+                <p className="mt-2 text-sm font-semibold leading-7 text-dark">{q.stem}</p>
+                {q.options && <ul className="mt-3 space-y-1 text-sm leading-6 text-neutral-600">{q.options.map((o, i) => <li key={o}>{String.fromCharCode(65 + i)}. {o}</li>)}</ul>}
+                <p className="mt-4 text-sm leading-7 text-neutral-700"><span className="font-bold text-primary-800">Answer{q.kind === 'objective' ? `: ${q.answer}. ` : ': '}</span>{q.kind === 'objective' ? q.explanation : q.answer}</p>
+                {q.marking && <p className="mt-2 text-xs leading-6 text-neutral-500"><span className="font-bold">Marking:</span> {q.marking}</p>}
+              </li>)}
             </ol>
-            {detail.studyGuide && <p className="mt-4 text-sm leading-7 text-neutral-600">Want an explanation first? <Link to={detail.studyGuide.href} className="font-bold text-primary-700 underline underline-offset-4">{detail.studyGuide.label}</Link> for a worked refresher on this chapter.</p>}
+          </section>}
+
+          <section aria-labelledby="paper-format" className="mt-12">
+            <h2 id="paper-format" className="text-xl font-bold">Format and how to use it</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-600">{detail.sections.map(s => `${s.name.replace(' · ', ': ')} (${s.questions} questions, ${s.marks} marks)`).join('; ')}. Suggested time: {paper.minutes} minutes{paper.format === 'mixed' ? ', with no internal choice' : ''}. {detail.answersNote}</p>
+            {detail.studyGuide && <p className="mt-3 text-sm leading-7 text-neutral-600">Want an explanation first? Read the <Link to={detail.studyGuide.href} className="font-bold text-primary-700 underline underline-offset-4">{detail.studyGuide.label.replace(/^Read the /, '')}</Link>.</p>}
           </section>
 
           {practicePath && <section aria-labelledby="online-practice" className="mt-10 rounded-2xl border border-primary-100 bg-primary-50 p-6">
@@ -157,7 +147,7 @@ export function PaperDetailPage() {
 
           <section aria-labelledby="source-note" className="mt-12 max-w-3xl">
             <h2 id="source-note" className="text-sm font-bold uppercase tracking-wide text-neutral-500">Source and originality</h2>
-            <p className="mt-2 text-sm leading-7 text-neutral-600">{detail.sourceNote}</p>
+            <p className="mt-2 text-sm leading-7 text-neutral-600">{detail.sourceNote}{samples && samples.references.length > 0 ? ` ${samples.references.join(' ')}` : ''}</p>
           </section>
         </div>
 
@@ -183,7 +173,6 @@ export function PaperDetailPage() {
             <span><span className="block text-sm font-bold text-primary-900">Revise the chapter first</span><span className="mt-0.5 block text-xs leading-5 text-primary-800">{detail.studyGuide.label} with worked explanations and quick checks.</span></span>
           </Link>}
 
-          <p className="mt-6 border-l-2 border-primary-200 pl-4 text-xs leading-6 text-neutral-500">Original Evater practice paper, not an official NCERT paper or marking scheme. For self-study; downloading does not start a test or provide automatic grading.</p>
         </aside>
       </div>
     </main>

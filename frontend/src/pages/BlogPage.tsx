@@ -9,6 +9,7 @@ import { SITE_URL } from '../components/seo/seoConfig'
 import { Card, CardContent } from '../components/ui/Card'
 import { useAuthContext } from '../contexts/AuthContext'
 import { blogCategories, blogPosts } from '../data/blogPosts'
+import { paperDetails } from '../data/paperDetails'
 
 const postsPerPage = 9
 
@@ -243,6 +244,15 @@ export function BlogPage() {
             <ul className="mt-6 grid gap-x-8 gap-y-3 md:grid-cols-2">
               {blogPosts.filter(post => post.status === 'published').map(post => <li key={post.id}>
                 <Link to={`/blog/${post.slug}/`} className="inline-flex min-h-11 items-center text-sm font-semibold leading-6 text-primary-800 underline decoration-primary-200 underline-offset-4 hover:decoration-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700">{post.title}</Link>
+              </li>)}
+            </ul>
+          </section>
+          <section aria-labelledby="blog-papers-heading" className="mt-12 border-t border-neutral-200 pt-10">
+            <h2 id="blog-papers-heading" className="text-2xl font-extrabold tracking-tight text-dark">Class 8 sample papers with answers</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-600">After a study guide, test yourself. Every chapter paper has sample questions with worked answers on its page and a printable PDF. <Link to="/papers/" className="font-bold text-primary-700 underline underline-offset-4">See all Class 8 sample papers</Link>.</p>
+            <ul className="mt-6 grid gap-x-8 gap-y-1 md:grid-cols-2">
+              {paperDetails.map(d => <li key={d.slug}>
+                <Link to={d.path} className="inline-flex min-h-11 items-center text-sm font-semibold leading-6 text-primary-800 underline decoration-primary-200 underline-offset-4 hover:decoration-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700">{d.heading}</Link>
               </li>)}
             </ul>
           </section>
