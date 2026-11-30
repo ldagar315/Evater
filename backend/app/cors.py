@@ -48,5 +48,5 @@ def add_cors_middleware(app: FastAPI) -> None:
         allow_credentials=True,
         allow_methods=["GET", "POST", "OPTIONS"],
         # Include common headers used by Supabase clients as well.
-        allow_headers=["Authorization", "Content-Type", "apikey", "x-client-info"],
+        allow_headers=["Authorization", "Content-Type", "apikey", "x-client-info", "X-Evater-Client"],
     )
