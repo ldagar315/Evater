@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import logging
 import secrets
+from time import perf_counter
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from ..auth import AuthContext, require_user
 from ..models import (
@@ -18,6 +19,8 @@ from ..models import (
     QuestionBankTestRequest,
     QuestionBankTestResponse,
     ChapterListResponse,
+    ConceptTestRequest,
+    PracticeTargetResponse,
 )
 from ..question_bank import (
     QuestionBankError,
@@ -33,9 +36,19 @@ from ..supabase_client import create_supabase_service_client, run_with_retry
 
 logger = logging.getLogger(__name__)
 router = APIRouter(dependencies=[Depends(require_user)])
+capabilities_router = APIRouter()
 
+
+@capabilities_router.get("/practice-capabilities")
+def practice_capabilities() -> Dict[str, int]:
+    # Public deployment contract only. No account, curriculum or bank data.
+    return {"concept_test_contract": 1}
+
+
+# explanation and hint are deliberately excluded: they can reveal the answer, so they
+# are only served after submit via the service-role answer_rows select.
 PUBLIC_QUESTION_COLUMNS = (
-    "id,chapter_id,concept_id,question_type,question_text,options_json,explanation,hint,"
+    "id,chapter_id,concept_id,question_type,question_text,options_json,"
     "difficulty,cognitive_level,skill_tags,misconception_tags,question_style,"
     "estimated_time_seconds,marks,media_json,option_media_json,render_config,source_attribution_display"
 )
@@ -138,37 +151,52 @@ def _load_mastery(client: Any, user_id: str, chapter_id: str) -> List[Dict[str, 
 @router.get("/chapters", response_model=ChapterListResponse)
 def list_question_bank_chapters(
     subject: Optional[str] = None,
+    grade: int = Query(8, ge=1, le=12),
     auth: AuthContext = Depends(require_user),
 ) -> ChapterListResponse:
-    """Return the published Grade 8 chapters available for practice.
+    """Return the published chapters for one grade (default 8) available for practice.
 
     Defaults to Science for backward compatibility; pass ?subject=<name> (for
     example Mathematics) to list chapters for another subject.
     """
     # Authentication is enforced by require_user; the catalogue itself is
     # public question-bank data and is read with the server-only client.
+    client_started = perf_counter()
     client = create_supabase_service_client()
-    curriculum_response = (
-        client.table("curriculum_versions")
-        .select("id,grade,subject,version_label")
-        .eq("grade", 8)
-        .eq("subject", subject or "Science")
-        .eq("status", "published")
-        .execute()
-    )
-    curriculum_ids = [str(row["id"]) for row in (curriculum_response.data or [])]
-    if not curriculum_ids:
-        return {"chapters": []}
-
+    query_started = perf_counter()
+    # The chapters -> curriculum_versions FK makes this a many-to-one join.
+    # !inner is required: a published chapter must not leak from a draft,
+    # retired, other-grade or other-subject curriculum. One PostgREST read
+    # replaces the old two serial catalogue reads, without caching status.
     chapter_response = (
         client.table("chapters")
-        .select("id,sequence_number,title,description,curriculum_version_id")
-        .in_("curriculum_version_id", curriculum_ids)
+        .select("id,sequence_number,title,description,curriculum_version_id,"
+                "curriculum_versions!inner(id)")
+        .eq("curriculum_versions.grade", grade)
+        .eq("curriculum_versions.subject", subject or "Science")
+        .eq("curriculum_versions.status", "published")
         .eq("status", "published")
         .order("sequence_number")
         .execute()
     )
-    return {"chapters": chapter_response.data or []}
+    query_finished = perf_counter()
+    # Successful catalogue requests only. Durations and bounded subject labels,
+    # never JWTs, user IDs, request headers, rows, keys, or exceptions. This is
+    # phase measurement, not evidence that cold starts or network time vanished.
+    logger.info(
+        "chapter_catalogue_timing auth_ms=%s client_ms=%.1f query_ms=%.1f subject=%s",
+        "unknown" if auth.validation_ms is None else f"{auth.validation_ms:.1f}",
+        (query_started - client_started) * 1000,
+        (query_finished - query_started) * 1000,
+        subject if subject in {"Science", "Mathematics"} else "other" if subject else "Science",
+    )
+    # Keep the existing public response shape and never expose join metadata.
+    return {"chapters": [
+        {key: row[key] for key in (
+            "id", "sequence_number", "title", "description", "curriculum_version_id"
+        )}
+        for row in (chapter_response.data or [])
+    ]}
 
 
 @router.post("/questions/{question_id}/flag", response_model=QuestionFlagResponse)
@@ -265,15 +293,58 @@ def _update_question_performance(
     ).execute()
 
 
+def _published_concept(client: Any, chapter_id: str, concept_id: str) -> Dict[str, Any]:
+    chapter = _one(client.table("chapters").select("id").eq("id", chapter_id).eq("status", "published").execute().data)
+    concept = _one(client.table("concepts").select("id,title").eq("id", concept_id).eq("chapter_id", chapter_id).eq("status", "published").execute().data)
+    if not chapter or not concept:
+        raise HTTPException(status_code=404, detail="Published concept not found in this chapter.")
+    return concept
+
+
+def _concept_questions(client: Any, chapter_id: str, concept_id: str) -> List[Dict[str, Any]]:
+    # Keep both constraints, including for later blocks. Never broaden to the chapter.
+    return (client.table("question_bank").select(PUBLIC_QUESTION_COLUMNS)
+            .eq("chapter_id", chapter_id).eq("concept_id", concept_id)
+            .eq("status", "published").order("id").execute()).data or []
+
+
+@router.get("/practice-target", response_model=PracticeTargetResponse)
+def practice_target(chapter_id: UUID, concept_id: UUID, auth: AuthContext = Depends(require_user)) -> PracticeTargetResponse:
+    client = create_supabase_service_client()
+    concept = _published_concept(client, str(chapter_id), str(concept_id))
+    rows = (client.table("question_bank").select("id").eq("chapter_id", str(chapter_id))
+            .eq("concept_id", str(concept_id)).eq("status", "published").execute()).data or []
+    return PracticeTargetResponse(chapter_id=chapter_id, concept_id=concept_id,
+                                  title=concept["title"], published_question_count=len(rows))
+
+
+@router.post("/concept-tests", response_model=QuestionBankTestResponse)
+def create_concept_test(request: ConceptTestRequest, auth: AuthContext = Depends(require_user)) -> QuestionBankTestResponse:
+    # A distinct endpoint fails visibly against old servers, which ignore extra
+    # JSON fields on /tests. A rolling deploy must never silently widen the scope.
+    # Single-block only: even an old submit server sees no remaining questions
+    # to select, so mixed versions cannot widen the scope on later blocks.
+    if request.block_size != request.question_count:
+        raise HTTPException(status_code=422, detail="Concept practice requires one complete block.")
+    return _create_question_bank_test(request, auth, str(request.concept_id))
+
+
 @router.post("/tests", response_model=QuestionBankTestResponse)
-def create_question_bank_test(
+def create_question_bank_test(request: QuestionBankTestRequest, auth: AuthContext = Depends(require_user)) -> QuestionBankTestResponse:
+    return _create_question_bank_test(request, auth)
+
+
+def _create_question_bank_test(
     request: QuestionBankTestRequest,
-    auth: AuthContext = Depends(require_user),
+    auth: AuthContext,
+    concept_id: Optional[str] = None,
 ) -> QuestionBankTestResponse:
     """Create a deterministic/adaptive test from the published question bank."""
+    request_started = perf_counter()
     user_id = _user_id(auth)
     # Every student-owned query below is still scoped with user_id.
     client = create_supabase_service_client()
+    client_finished = perf_counter()
 
     try:
         chapter_response = (
@@ -286,14 +357,20 @@ def create_question_bank_test(
         if not _one(chapter_response.data):
             raise HTTPException(status_code=404, detail="Published chapter not found.")
 
-        questions = _load_published_questions(client, str(request.chapter_id))
+        chapter_finished = perf_counter()
+        if concept_id:
+            _published_concept(client, str(request.chapter_id), concept_id)
+        questions = (_concept_questions(client, str(request.chapter_id), concept_id) if concept_id
+                     else _load_published_questions(client, str(request.chapter_id)))
+        questions_finished = perf_counter()
         if len(questions) < request.question_count:
             raise HTTPException(
                 status_code=409,
-                detail=f"This chapter has {len(questions)} published questions; {request.question_count} are required.",
+                detail=f"This {'concept' if concept_id else 'chapter'} has {len(questions)} published questions; {request.question_count} are required.",
             )
 
         mastery_rows = _load_mastery(client, user_id, str(request.chapter_id))
+        mastery_finished = perf_counter()
         previous_questions = (
             client.table("question_attempts")
             .select("question_id")
@@ -303,6 +380,7 @@ def create_question_bank_test(
             .limit(20)
             .execute()
         ).data or []
+        history_finished = perf_counter()
         seen_ids = [str(row["question_id"]) for row in previous_questions]
         seed = secrets.randbelow(2**62 - 1) + 1
         first_block_size = min(request.block_size, request.question_count)
@@ -316,6 +394,7 @@ def create_question_bank_test(
             block_number=1,
         )
 
+        selection_finished = perf_counter()
         test_insert = (
             client.table("test_attempts")
             .insert(
@@ -331,6 +410,7 @@ def create_question_bank_test(
                         "difficulty": selection["difficulty"],
                         "focus_concept_ids": selection["focus_concept_ids"],
                         "mode": request.mode,
+                        **({"selected_concept_id": concept_id} if concept_id else {}),
                     },
                 }
             )
@@ -340,6 +420,7 @@ def create_question_bank_test(
         if not test_row:
             raise RuntimeError("Supabase did not return the created test attempt.")
 
+        attempt_finished = perf_counter()
         test_id = str(test_row["id"])
         client.table("test_questions").insert(
             [
@@ -354,12 +435,14 @@ def create_question_bank_test(
             ]
         ).execute()
 
+        questions_insert_finished = perf_counter()
         routing = {
             "difficulty": selection["difficulty"],
             "focus_concept_ids": selection["focus_concept_ids"],
             "status": "on_track",
+            **({"selected_concept_id": concept_id} if concept_id else {}),
         }
-        return _question_response(
+        response = _question_response(
             test_id=test_id,
             block_number=1,
             block_size=request.block_size,
@@ -367,6 +450,28 @@ def create_question_bank_test(
             questions=selection["questions"],
             routing=routing,
         )
+        response_finished = perf_counter()
+        # Success-only phase measurements. Never log request bodies, IDs, seeds,
+        # answers, tokens, query results or exception text here. No public timing
+        # header or response field: the student-facing contract is unchanged.
+        logger.info(
+            "practice_start_timing auth_ms=%s client_ms=%.1f chapter_ms=%.1f "
+            "questions_ms=%.1f mastery_ms=%.1f history_ms=%.1f selection_ms=%.1f "
+            "attempt_insert_ms=%.1f questions_insert_ms=%.1f response_ms=%.1f total_ms=%.1f scope=%s",
+            "unknown" if getattr(auth, "validation_ms", None) is None else f"{auth.validation_ms:.1f}",
+            (client_finished - request_started) * 1000,
+            (chapter_finished - client_finished) * 1000,
+            (questions_finished - chapter_finished) * 1000,
+            (mastery_finished - questions_finished) * 1000,
+            (history_finished - mastery_finished) * 1000,
+            (selection_finished - history_finished) * 1000,
+            (attempt_finished - selection_finished) * 1000,
+            (questions_insert_finished - attempt_finished) * 1000,
+            (response_finished - questions_insert_finished) * 1000,
+            (response_finished - request_started) * 1000,
+            "concept" if concept_id else "chapter",
+        )
+        return response
     except HTTPException:
         raise
     except QuestionBankError as exc:
@@ -702,7 +807,11 @@ def submit_question_bank_block(
                         (test.get("routing_profile") or {}).get("review_concept_ids") or [],
                     )
                     if is_review
-                    else _load_published_questions(client, str(test["chapter_id"]))
+                    else (
+                        _concept_questions(client, str(test["chapter_id"]), str(test["routing_profile"]["selected_concept_id"]))
+                        if (test.get("routing_profile") or {}).get("selected_concept_id")
+                        else _load_published_questions(client, str(test["chapter_id"]))
+                    )
                 )
             )
         else:
@@ -775,6 +884,8 @@ def submit_question_bank_block(
             results,
             previous_difficulty=previous_routing.get("difficulty"),
         )
+        if previous_routing.get("selected_concept_id"):
+            routing["selected_concept_id"] = previous_routing["selected_concept_id"]
         block_score = sum(int(result["marks_awarded"]) for result in results)
         block_total = sum(int(result["maximum_marks"]) for result in results)
         block_percentage = round((block_score / block_total) * 100, 2) if block_total else 0

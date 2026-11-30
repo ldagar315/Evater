@@ -1,4 +1,4 @@
-import React, { useId } from 'react'
+import { useId } from 'react'
 
 type LeagueFamily = 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond'
 

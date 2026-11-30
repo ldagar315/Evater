@@ -11,6 +11,10 @@ const teamAuthor = {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...resourceGuides,
+  ...mathsChapterGuides,
+  ...scienceFurtherGuides,
+  ...scienceChapterGuides,
   {
     "id": "11",
     "title": "Quadrilaterals: how to name a shape from its properties",

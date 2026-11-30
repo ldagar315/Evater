@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, MessageSquare, Calendar, BookOpen, Eye, Search, Filter, Award, TrendingUp } from 'lucide-react'
 import { Button } from '../components/ui/Button'

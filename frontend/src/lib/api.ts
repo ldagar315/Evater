@@ -157,12 +157,14 @@ export async function createQuestionBankTest(
   blockSize = 5,
   chapterId = CLASS8_SCIENCE_CHAPTER1_ID,
   mode: QuestionBankMode = 'practice',
+  conceptId?: string,
 ): Promise<QuestionBankTest> {
-  const response = await apiFetch(`${MODAL_API_URL}/api/v1/tests`, {
+  const response = await apiFetch(`${MODAL_API_URL}/api/v1/${conceptId ? 'concept-tests' : 'tests'}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       chapter_id: chapterId,
+      ...(conceptId ? { concept_id: conceptId } : {}),
       mode,
       question_count: questionCount,
       block_size: blockSize,
@@ -184,11 +186,11 @@ export async function createQuestionBankReviewTest(questionCount = 10): Promise<
 }
 
 const loadCachedChapters = createChapterCache<QuestionBankChapter[]>()
-export async function getQuestionBankChapters(subject = 'Science'): Promise<QuestionBankChapter[]> {
+export async function getQuestionBankChapters(subject = 'Science', grade = 8): Promise<QuestionBankChapter[]> {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session?.user?.id || !session.access_token) throw new Error('Please sign in again to load chapters.')
-  return loadCachedChapters(session.user.id, subject, async () => {
-    const response = await fetch(`${MODAL_API_URL}/api/v1/chapters?subject=${encodeURIComponent(subject)}`, {
+  return loadCachedChapters(session.user.id, grade === 8 ? subject : `${grade}:${subject}`, async () => {
+    const response = await fetch(`${MODAL_API_URL}/api/v1/chapters?subject=${encodeURIComponent(subject)}${grade === 8 ? '' : `&grade=${grade}`}`, {
       headers: { Authorization: `Bearer ${session.access_token}` },
     })
     const payload = await parseApiResponse<{ chapters: QuestionBankChapter[] }>(response)
@@ -264,4 +266,20 @@ export async function getLeaderboard(
   const params = new URLSearchParams({ scope, period })
   const response = await apiFetch(`${MODAL_API_URL}/api/v1/leaderboard?${params.toString()}`)
   return parseApiResponse<LeaderboardResponse>(response)
+}
+
+export type PracticeTargetAvailability = { chapter_id: string; concept_id: string; title: string; published_question_count: number }
+export async function getPracticeTarget(chapterId: string, conceptId: string): Promise<PracticeTargetAvailability> {
+  const response = await apiFetch(`${MODAL_API_URL}/api/v1/practice-target?` + new URLSearchParams({ chapter_id: chapterId, concept_id: conceptId }))
+  return parseApiResponse<PracticeTargetAvailability>(response)
+}
+
+// Read-only and public: a missing/old backend must not expose new concept CTAs.
+export async function supportsConceptPractice(signal?: AbortSignal): Promise<boolean> {
+  try {
+    const response = await fetch(`${MODAL_API_URL}/api/v1/practice-capabilities`, { signal, cache: 'no-store' })
+    if (!response.ok) return false
+    const payload: unknown = await response.json()
+    return Boolean(payload && typeof payload === 'object' && 'concept_test_contract' in payload && payload.concept_test_contract === 1)
+  } catch { return false }
 }

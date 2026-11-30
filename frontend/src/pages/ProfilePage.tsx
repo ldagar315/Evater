@@ -1,15 +1,14 @@
+import { authReturn } from '../lib/practiceTarget'
 import React, { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
-  CheckCircle2,
-  Coins,
   GraduationCap,
   Mail,
   School,
   ShieldCheck,
   User,
 } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
 import { Select } from '../components/ui/Select'
@@ -32,6 +31,7 @@ function getErrorMessage(error: unknown) {
 
 export function ProfilePage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { user } = useAuthContext()
   const { profile, loading, createProfile, updateProfile } = useProfile(user?.id)
   const [name, setName] = useState('')
@@ -53,6 +53,7 @@ export function ProfilePage() {
     setSelectedGrade(profile.grade?.toString() || '')
     setSchool(profile.school || '')
   }, [profile])
+
 
   const resetForm = () => {
     setName(profile?.name || profile?.user_name || '')
@@ -92,7 +93,7 @@ export function ProfilePage() {
         setError('Your profile could not be confirmed saved. Please try again.')
         return
       }
-      navigate('/home', { replace: true })
+      navigate(authReturn(location.search), { replace: true })
     } catch (caught) {
       setError(getErrorMessage(caught))
     } finally {
@@ -136,8 +137,8 @@ export function ProfilePage() {
           )}
         </div>
 
-        <section className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
-          <div className="rounded-3xl bg-dark p-6 text-white shadow-xl shadow-dark/10 sm:p-8">
+        <section className="mt-10">
+          <div className="min-w-0 rounded-3xl bg-dark p-6 text-white shadow-xl shadow-dark/10 sm:p-8">
             <div className="flex items-start justify-between gap-5">
               <div className="flex min-w-0 items-center gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary-500 text-2xl font-bold text-white">
@@ -152,7 +153,7 @@ export function ProfilePage() {
               <ShieldCheck className="h-5 w-5 shrink-0 text-primary-300" aria-label="Account protected" />
             </div>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-white/10 p-4">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-neutral-300">
                   <GraduationCap className="h-4 w-4 text-secondary-300" aria-hidden="true" /> Class
@@ -168,24 +169,6 @@ export function ProfilePage() {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-secondary-200 bg-secondary-50 p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-secondary-700 shadow-sm">
-                <Coins className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <span className="rounded-full border border-secondary-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-secondary-800">
-                E-coins
-              </span>
-            </div>
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-secondary-800">Current balance</p>
-            <p className="mt-2 text-5xl font-bold tracking-tight text-dark">{profile?.credits ?? '—'}</p>
-            <p className="mt-4 text-sm leading-6 text-neutral-600">
-              Your credits balance is ready for future premium learning features.
-            </p>
-            <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-secondary-800">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Practice is available now
-            </div>
-          </aside>
         </section>
 
         <section className="mt-8 rounded-3xl border border-neutral-200 bg-white shadow-sm">

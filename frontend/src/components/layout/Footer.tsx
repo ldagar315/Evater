@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { Heart, MessageSquare } from "lucide-react";
 import { useAuthContext } from "../../contexts/AuthContext";
@@ -12,6 +11,7 @@ const footerLinks = {
     { label: "Profile", to: "/profile" },
   ],
   resources: [
+    { label: "Papers", to: "/papers/" },
     { label: "Blog", to: "/blog/" },
     { label: "Study guides", to: "/blog/?category=study-skills" },
     { label: "About Evater", to: "/about/" },

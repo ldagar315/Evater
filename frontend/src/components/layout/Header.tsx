@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ChevronDown,
-  Coins,
   GraduationCap,
   LogOut,
   Menu,
@@ -30,9 +29,12 @@ export function Header() {
   const location = useLocation()
   const { user, signOut } = useAuthContext()
   const { profile } = useProfile(user?.id)
+  const [signOutError, setSignOutError] = useState<string | null>(null)
+  const [signingOut, setSigningOut] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const isPapersPage = location.pathname.replace(/\/$/, '') === '/papers'
   const isBlogPage = location.pathname.startsWith('/blog')
   const isAboutPage = location.pathname.replace(/\/$/, '') === '/about'
   const displayName = profile?.name || profile?.user_name || 'User'
@@ -55,8 +57,20 @@ export function Header() {
   }, [location.pathname])
 
   const handleSignOut = async () => {
-    await signOut()
-    navigate('/auth')
+    setSigningOut(true)
+    setSignOutError(null)
+    try {
+      const { error } = await signOut()
+      if (error) {
+        setSignOutError('Could not sign out. Please try again.')
+        return
+      }
+      navigate('/auth')
+    } catch {
+      setSignOutError('Could not sign out. Please try again.')
+    } finally {
+      setSigningOut(false)
+    }
   }
 
   const goTo = (path: string) => {
@@ -108,10 +122,14 @@ export function Header() {
             />
           </Link>
 
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center gap-5 xl:flex">
             {user && renderMemberLinks()}
             <div className="hidden h-6 w-px bg-neutral-200 lg:block" aria-hidden="true" />
             <nav aria-label="Information navigation" className="hidden items-center gap-1 lg:flex">
+              <Link to="/papers/" onClick={closeMenus} aria-current={isPapersPage ? 'page' : undefined}
+                className={`min-h-10 rounded-xl px-3 text-sm font-semibold transition-colors ${isPapersPage ? 'bg-primary-50 text-primary-700' : 'text-neutral-600 hover:bg-primary-50 hover:text-dark'}`}>
+                Papers
+              </Link>
               <Link
                 to="/blog/"
                 onClick={closeMenus}
@@ -130,14 +148,9 @@ export function Header() {
             </nav>
           </div>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             {user ? (
               <>
-                <div className="hidden min-h-10 items-center gap-2 rounded-xl border border-secondary-200 bg-secondary-50 px-3 text-sm font-bold text-secondary-800 lg:inline-flex">
-                  <Coins className="h-4 w-4" aria-hidden="true" />
-                  <span>{profile?.credits ?? '—'}</span>
-                  <span className="hidden text-xs font-semibold text-secondary-700 lg:inline">credits</span>
-                </div>
                 <div className="relative" ref={dropdownRef}>
                   <button
                     type="button"
@@ -190,10 +203,11 @@ export function Header() {
                         <button
                           type="button"
                           onClick={handleSignOut}
+                          disabled={signingOut}
                           className="flex min-h-11 w-full items-center rounded-xl px-3 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
                           role="menuitem"
                         >
-                          <LogOut className="mr-2 h-4 w-4" aria-hidden="true" /> Sign out
+                          <LogOut className="mr-2 h-4 w-4" aria-hidden="true" /> {signingOut ? 'Signing out...' : 'Sign out'}
                         </button>
                       </div>
                     </div>
@@ -215,7 +229,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-primary-200 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 md:hidden"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-primary-200 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 xl:hidden"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
@@ -224,11 +238,15 @@ export function Header() {
         </div>
       </div>
 
+      {signOutError && (
+        <p role="alert" className="mx-auto max-w-7xl px-4 py-3 text-sm font-semibold text-red-700">{signOutError}</p>
+      )}
+
       {mobileMenuOpen && (
-        <div className="absolute right-4 top-full z-50 max-h-[calc(100vh-5rem)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-neutral-200 bg-cream shadow-xl shadow-dark/10 md:hidden">
+        <div className="absolute right-4 top-full z-50 max-h-[calc(100vh-5rem)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-neutral-200 bg-cream shadow-xl shadow-dark/10 xl:hidden">
           <div className="space-y-5 p-5">
             {user && (
-              <div className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-4">
+              <div className="flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-4">
                 <div className="flex min-w-0 items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-sm font-bold text-primary-700">{initials}</span>
                   <div className="min-w-0">
@@ -236,15 +254,16 @@ export function Header() {
                     <p className="truncate text-xs text-neutral-500">{profile?.school || 'Evater learner'}</p>
                   </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 rounded-lg bg-secondary-50 px-2.5 py-2 text-sm font-bold text-secondary-800">
-                  <Coins className="h-4 w-4" aria-hidden="true" /> {profile?.credits ?? '—'}
-                </div>
               </div>
             )}
 
             {user && renderMemberLinks(true)}
 
             <nav aria-label="Information navigation" className="space-y-1 border-t border-neutral-200 pt-4">
+              <Link to="/papers/" onClick={closeMenus} aria-current={isPapersPage ? 'page' : undefined}
+                className={`flex min-h-11 w-full items-center rounded-xl px-3 text-sm font-semibold transition-colors ${isPapersPage ? 'bg-primary-50 text-primary-700' : 'text-neutral-600 hover:bg-primary-50 hover:text-dark'}`}>
+                Papers
+              </Link>
               <Link
                 to="/blog/"
                 onClick={closeMenus}
@@ -267,8 +286,9 @@ export function Header() {
                 <Button onClick={() => goTo('/profile')} variant="outline" className="w-full">
                   Edit profile
                 </Button>
-                <Button onClick={handleSignOut} variant="ghost" className="w-full text-red-600 hover:bg-red-50 hover:text-red-700">
-                  <LogOut className="mr-2 h-4 w-4" aria-hidden="true" /> Sign out
+                <Button onClick={handleSignOut}
+                          disabled={signingOut} variant="ghost" className="w-full text-red-600 hover:bg-red-50 hover:text-red-700">
+                  <LogOut className="mr-2 h-4 w-4" aria-hidden="true" /> {signingOut ? 'Signing out...' : 'Sign out'}
                 </Button>
               </div>
             ) : (
