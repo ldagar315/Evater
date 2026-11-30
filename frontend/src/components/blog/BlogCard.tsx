@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BlogPost } from '../../types/blog'

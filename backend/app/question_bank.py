@@ -106,8 +106,9 @@ def to_public_question(row: Mapping[str, Any]) -> Dict[str, Any]:
         "options": question["options"],
         "media": question["media"],
         "render_config": question["render_config"],
-        "explanation": question.get("explanation"),
-        "hint": question.get("hint"),
+        # Never pre-answer: explanation/hint can reveal the key (served after submit only).
+        "explanation": None,
+        "hint": None,
         "difficulty": question["difficulty"],
         "cognitive_level": question["cognitive_level"],
         "skill_tags": question.get("skill_tags") or [],
@@ -260,9 +261,20 @@ def _option_text(question: Mapping[str, Any], option_id: Any) -> str | None:
     return None
 
 
+def _matching_text(question: Mapping[str, Any], mapping: Mapping[str, Any]) -> str:
+    """Readable 'formula -> choice' pairs from render_config, falling back to raw ids."""
+    config = question.get("render_config") or {}
+    prompts = {str(p.get("id")): str(p.get("text") or p.get("id")) for p in config.get("prompts") or [] if isinstance(p, dict)}
+    choices = {str(c.get("id")): str(c.get("text") or c.get("id")) for c in config.get("choices") or [] if isinstance(c, dict)}
+    order = list(prompts) or list(mapping)
+    return "; ".join(f"{prompts.get(k, k)}: {choices.get(str(mapping.get(k)), mapping.get(k)) if mapping.get(k) not in (None, '') else 'not chosen'}" for k in order if k in mapping or prompts)
+
+
 def _format_answer(question: Mapping[str, Any], answer: Any) -> str:
     if _answer_is_empty(answer):
         return "Not answered"
+    if isinstance(answer, dict) and question.get("question_type") == "matching":
+        return _matching_text(question, answer)
     if isinstance(answer, dict):
         return "; ".join(f"{key}: {value}" for key, value in answer.items())
     if isinstance(answer, list):
@@ -285,6 +297,8 @@ def _correct_summary(question: Mapping[str, Any], answer_spec: Mapping[str, Any]
         return str(answer_spec["expected_value"])
     pairs = answer_spec.get("pairs")
     if isinstance(pairs, dict):
+        if question.get("question_type") == "matching":
+            return _matching_text(question, pairs)
         return "; ".join(f"{key}: {value}" for key, value in pairs.items())
     return "Answer key unavailable"
 
