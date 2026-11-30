@@ -1,0 +1,187 @@
+[
+  {
+    "id": "siyavula-g12-physical-science-9.4-1a",
+    "source_prompt": "Write a balanced equation for hydrochloric acid and calcium.",
+    "source_exercise": "9.4",
+    "source_task": "1a",
+    "source_url": "https://www.siyavula.com/downloads/books/science/Gr12_PhysicalSciences_Learner_Eng_CC-BY.epub",
+    "source_zip_path": "OPS/xhtml/science12/09-acids-and-bases-01.cnxmlplus.html",
+    "license": "CC-BY-4.0",
+    "attribution": "Adapted from Siyavula Education, Everything Maths and Sciences, Physical Sciences Grade 12, Exercise 9.4. Source freely available at www.siyavula.com. CC BY 4.0. No endorsement implied.",
+    "formula_order": [
+      "HCl",
+      "Ca",
+      "CaCl2",
+      "H2"
+    ],
+    "answer_coefficients": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "product_formulae_provided_in_original_prompt": false,
+    "publisher_solution_present": true,
+    "publisher_solution_formula_images_not_yet_checked": false,
+    "answer_check": "independent chemical-formula parser/exact integer nullspace plus reaction-pattern review",
+    "cbse_mapping": "Class10 Science Acids Bases and Salts: acid reactions with metal, hydroxide or metal oxide",
+    "release_eligible": false,
+    "remaining": [
+      "dedup against staged Science2 source subparts",
+      "real supported format and grader QA",
+      "mobile/paper visual QA",
+      "review/import gate"
+    ],
+    "publisher_solution_formula_images_checked": true,
+    "publisher_key_match": "pass, actual solution equation pixels compared",
+    "adaptation_note": "Source asks learner to predict products and write balanced equation. A matching coefficient task providing all product formulas practises balancing only and must be labelled as that adaptation, not the full source skill."
+  },
+  {
+    "id": "siyavula-g12-physical-science-9.4-2a",
+    "source_prompt": "Write a balanced equation for hydrochloric acid and magnesium hydroxide.",
+    "source_exercise": "9.4",
+    "source_task": "2a",
+    "source_url": "https://www.siyavula.com/downloads/books/science/Gr12_PhysicalSciences_Learner_Eng_CC-BY.epub",
+    "source_zip_path": "OPS/xhtml/science12/09-acids-and-bases-01.cnxmlplus.html",
+    "license": "CC-BY-4.0",
+    "attribution": "Adapted from Siyavula Education, Everything Maths and Sciences, Physical Sciences Grade 12, Exercise 9.4. Source freely available at www.siyavula.com. CC BY 4.0. No endorsement implied.",
+    "formula_order": [
+      "HCl",
+      "Mg(OH)2",
+      "MgCl2",
+      "H2O"
+    ],
+    "answer_coefficients": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "product_formulae_provided_in_original_prompt": false,
+    "publisher_solution_present": true,
+    "publisher_solution_formula_images_not_yet_checked": false,
+    "answer_check": "independent chemical-formula parser/exact integer nullspace plus reaction-pattern review",
+    "cbse_mapping": "Class10 Science Acids Bases and Salts: acid reactions with metal, hydroxide or metal oxide",
+    "release_eligible": false,
+    "remaining": [
+      "dedup against staged Science2 source subparts",
+      "real supported format and grader QA",
+      "mobile/paper visual QA",
+      "review/import gate"
+    ],
+    "publisher_solution_formula_images_checked": true,
+    "publisher_key_match": "pass, actual solution equation pixels compared",
+    "adaptation_note": "Source asks learner to predict products and write balanced equation. A matching coefficient task providing all product formulas practises balancing only and must be labelled as that adaptation, not the full source skill."
+  },
+  {
+    "id": "siyavula-g12-physical-science-9.4-2b",
+    "source_prompt": "Write a balanced equation for nitric acid and aluminium hydroxide.",
+    "source_exercise": "9.4",
+    "source_task": "2b",
+    "source_url": "https://www.siyavula.com/downloads/books/science/Gr12_PhysicalSciences_Learner_Eng_CC-BY.epub",
+    "source_zip_path": "OPS/xhtml/science12/09-acids-and-bases-01.cnxmlplus.html",
+    "license": "CC-BY-4.0",
+    "attribution": "Adapted from Siyavula Education, Everything Maths and Sciences, Physical Sciences Grade 12, Exercise 9.4. Source freely available at www.siyavula.com. CC BY 4.0. No endorsement implied.",
+    "formula_order": [
+      "HNO3",
+      "Al(OH)3",
+      "Al(NO3)3",
+      "H2O"
+    ],
+    "answer_coefficients": [
+      3,
+      1,
+      1,
+      3
+    ],
+    "product_formulae_provided_in_original_prompt": false,
+    "publisher_solution_present": true,
+    "publisher_solution_formula_images_not_yet_checked": false,
+    "answer_check": "independent chemical-formula parser/exact integer nullspace plus reaction-pattern review",
+    "cbse_mapping": "Class10 Science Acids Bases and Salts: acid reactions with metal, hydroxide or metal oxide",
+    "release_eligible": false,
+    "remaining": [
+      "dedup against staged Science2 source subparts",
+      "real supported format and grader QA",
+      "mobile/paper visual QA",
+      "review/import gate"
+    ],
+    "publisher_solution_formula_images_checked": true,
+    "publisher_key_match": "pass, actual solution equation pixels compared",
+    "adaptation_note": "Source asks learner to predict products and write balanced equation. A matching coefficient task providing all product formulas practises balancing only and must be labelled as that adaptation, not the full source skill."
+  },
+  {
+    "id": "siyavula-g12-physical-science-9.4-3a",
+    "source_prompt": "Write a balanced equation for hydrochloric acid and aluminium oxide.",
+    "source_exercise": "9.4",
+    "source_task": "3a",
+    "source_url": "https://www.siyavula.com/downloads/books/science/Gr12_PhysicalSciences_Learner_Eng_CC-BY.epub",
+    "source_zip_path": "OPS/xhtml/science12/09-acids-and-bases-01.cnxmlplus.html",
+    "license": "CC-BY-4.0",
+    "attribution": "Adapted from Siyavula Education, Everything Maths and Sciences, Physical Sciences Grade 12, Exercise 9.4. Source freely available at www.siyavula.com. CC BY 4.0. No endorsement implied.",
+    "formula_order": [
+      "HCl",
+      "Al2O3",
+      "AlCl3",
+      "H2O"
+    ],
+    "answer_coefficients": [
+      6,
+      1,
+      2,
+      3
+    ],
+    "product_formulae_provided_in_original_prompt": false,
+    "publisher_solution_present": true,
+    "publisher_solution_formula_images_not_yet_checked": false,
+    "answer_check": "independent chemical-formula parser/exact integer nullspace plus reaction-pattern review",
+    "cbse_mapping": "Class10 Science Acids Bases and Salts: acid reactions with metal, hydroxide or metal oxide",
+    "release_eligible": false,
+    "remaining": [
+      "dedup against staged Science2 source subparts",
+      "real supported format and grader QA",
+      "mobile/paper visual QA",
+      "review/import gate"
+    ],
+    "publisher_solution_formula_images_checked": true,
+    "publisher_key_match": "pass, actual solution equation pixels compared",
+    "adaptation_note": "Source asks learner to predict products and write balanced equation. A matching coefficient task providing all product formulas practises balancing only and must be labelled as that adaptation, not the full source skill."
+  },
+  {
+    "id": "siyavula-g12-physical-science-9.4-3b",
+    "source_prompt": "Write a balanced equation for sulfuric acid and magnesium oxide.",
+    "source_exercise": "9.4",
+    "source_task": "3b",
+    "source_url": "https://www.siyavula.com/downloads/books/science/Gr12_PhysicalSciences_Learner_Eng_CC-BY.epub",
+    "source_zip_path": "OPS/xhtml/science12/09-acids-and-bases-01.cnxmlplus.html",
+    "license": "CC-BY-4.0",
+    "attribution": "Adapted from Siyavula Education, Everything Maths and Sciences, Physical Sciences Grade 12, Exercise 9.4. Source freely available at www.siyavula.com. CC BY 4.0. No endorsement implied.",
+    "formula_order": [
+      "H2SO4",
+      "MgO",
+      "MgSO4",
+      "H2O"
+    ],
+    "answer_coefficients": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "product_formulae_provided_in_original_prompt": false,
+    "publisher_solution_present": true,
+    "publisher_solution_formula_images_not_yet_checked": false,
+    "answer_check": "independent chemical-formula parser/exact integer nullspace plus reaction-pattern review",
+    "cbse_mapping": "Class10 Science Acids Bases and Salts: acid reactions with metal, hydroxide or metal oxide",
+    "release_eligible": false,
+    "remaining": [
+      "dedup against staged Science2 source subparts",
+      "real supported format and grader QA",
+      "mobile/paper visual QA",
+      "review/import gate"
+    ],
+    "publisher_solution_formula_images_checked": true,
+    "publisher_key_match": "pass, actual solution equation pixels compared",
+    "adaptation_note": "Source asks learner to predict products and write balanced equation. A matching coefficient task providing all product formulas practises balancing only and must be labelled as that adaptation, not the full source skill."
+  }
+]

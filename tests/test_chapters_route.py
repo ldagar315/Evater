@@ -139,3 +139,37 @@ def test_chapters_sdk_error_is_not_silently_cached_or_empty(monkeypatch):
         assert result.status_code==500
         assert result.json()!={'chapters':[]}
     finally:app.dependency_overrides.clear()
+
+
+@pytest.mark.parametrize('query,grade', [('', '8'), ('?grade=8', '8'), ('?grade=10&subject=Science', '10')])
+def test_chapters_grade_filter_defaults_to_class_8(monkeypatch, query, grade):
+    import httpx
+    from supabase import create_client
+    from supabase.lib.client_options import SyncClientOptions
+    seen = []
+    def transport(request):
+        seen.append(dict(request.url.params))
+        return httpx.Response(200, json=[], headers={'content-type': 'application/json'})
+    with httpx.Client(transport=httpx.MockTransport(transport)) as http:
+        client = create_client('https://example.supabase.co', 'test-key', options=SyncClientOptions(httpx_client=http))
+        app.dependency_overrides[require_user] = _auth
+        monkeypatch.setattr(qb_router, 'create_supabase_service_client', lambda: client)
+        try:
+            resp = TestClient(app).get('/api/v1/chapters' + query)
+            assert resp.status_code == 200, resp.text
+            assert seen[0]['curriculum_versions.grade'] == 'eq.' + grade
+            assert seen[0]['curriculum_versions.status'] == 'eq.published'
+        finally:
+            app.dependency_overrides.clear()
+
+
+@pytest.mark.parametrize('bad', ['0', '13', 'abc', ''])
+def test_chapters_rejects_invalid_grade_without_db_read(monkeypatch, bad):
+    def forbidden():
+        raise AssertionError('catalogue read for invalid grade')
+    app.dependency_overrides[require_user] = _auth
+    monkeypatch.setattr(qb_router, 'create_supabase_service_client', forbidden)
+    try:
+        assert TestClient(app).get('/api/v1/chapters?grade=' + bad).status_code == 422
+    finally:
+        app.dependency_overrides.clear()

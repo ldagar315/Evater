@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from ..auth import AuthContext, require_user
 from ..models import (
@@ -151,9 +151,10 @@ def _load_mastery(client: Any, user_id: str, chapter_id: str) -> List[Dict[str, 
 @router.get("/chapters", response_model=ChapterListResponse)
 def list_question_bank_chapters(
     subject: Optional[str] = None,
+    grade: int = Query(8, ge=1, le=12),
     auth: AuthContext = Depends(require_user),
 ) -> ChapterListResponse:
-    """Return the published Grade 8 chapters available for practice.
+    """Return the published chapters for one grade (default 8) available for practice.
 
     Defaults to Science for backward compatibility; pass ?subject=<name> (for
     example Mathematics) to list chapters for another subject.
@@ -171,7 +172,7 @@ def list_question_bank_chapters(
         client.table("chapters")
         .select("id,sequence_number,title,description,curriculum_version_id,"
                 "curriculum_versions!inner(id)")
-        .eq("curriculum_versions.grade", 8)
+        .eq("curriculum_versions.grade", grade)
         .eq("curriculum_versions.subject", subject or "Science")
         .eq("curriculum_versions.status", "published")
         .eq("status", "published")
