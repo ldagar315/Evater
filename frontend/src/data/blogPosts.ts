@@ -24,7 +24,7 @@ export const blogPosts: BlogPost[] = [
         "Quadrilaterals",
         "Shape properties"
     ],
-    "published_date": "2026-11-12",
+    "published_date": "2026-11-30",
     "read_time": 4,
     "is_featured": false,
     "status": "published",
