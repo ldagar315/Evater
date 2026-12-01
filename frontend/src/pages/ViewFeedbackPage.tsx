@@ -5,12 +5,14 @@ import { Button } from '../components/ui/Button'
 import { Card, CardContent, CardHeader } from '../components/ui/Card'
 import { Header } from '../components/layout/Header'
 import { supabase } from '../lib/supabase'
-import { FeedbackTest, FeedbackResponse } from '../types'
+import { FeedbackTest } from '../types'
+import { normalizeFeedbackItem, questionMapFromTest } from '../lib/feedbackItems'
 
 export function ViewFeedbackPage() {
   const { evaluationId } = useParams()
   const navigate = useNavigate()
   const [evaluation, setEvaluation] = useState<FeedbackTest | null>(null)
+  const [testQuestions, setTestQuestions] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -32,10 +34,29 @@ export function ViewFeedbackPage() {
 
       if (error) throw error
       setEvaluation(data)
+      await fetchTestQuestions(data?.for_test)
     } catch (err) {
       setError('Failed to load evaluation')
     } finally {
       setLoading(false)
+    }
+  }
+
+  // Direct-feedback items carry only grading results, so question text, type
+  // and marks come from the referenced test's stored questions.
+  const fetchTestQuestions = async (forTest?: number) => {
+    if (!forTest) return
+    try {
+      const { data, error } = await supabase
+        .from('Questions_Created')
+        .select('id, test')
+        .eq('id', forTest)
+        .single()
+
+      if (!error && data) setTestQuestions(data.test)
+    } catch (err) {
+      // Question details are a display aid; keep showing the grading results.
+      console.error('Failed to load test questions for feedback:', err)
     }
   }
 
@@ -50,6 +71,7 @@ export function ViewFeedbackPage() {
 
       if (error) throw error
       setEvaluation(data)
+      await fetchTestQuestions(data?.for_test)
     } catch (err) {
       setError('No evaluations found')
     } finally {
@@ -105,9 +127,11 @@ export function ViewFeedbackPage() {
     )
   }
 
-  const feedback = Array.isArray(evaluation.feedback) ? evaluation.feedback : []
-  const totalMarks = feedback.reduce((sum: number, item: FeedbackResponse) => sum + (item.maximum_marks || 0), 0)
-  const scoredMarks = feedback.reduce((sum: number, item: FeedbackResponse) => sum + (item.feedback?.max_scored || 0), 0)
+  const questionByNumber = questionMapFromTest(testQuestions)
+  const feedback = (Array.isArray(evaluation.feedback) ? evaluation.feedback : [])
+    .map((item: any) => normalizeFeedbackItem(item, questionByNumber))
+  const totalMarks = feedback.reduce((sum, item) => sum + item.maximum_marks, 0)
+  const scoredMarks = feedback.reduce((sum, item) => sum + item.max_scored, 0)
   const percentage = totalMarks > 0 ? Math.round((scoredMarks / totalMarks) * 100) : 0
 
   return (
@@ -174,7 +198,7 @@ export function ViewFeedbackPage() {
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-gray-900">Question-wise Feedback</h2>
           
-          {feedback.map((item: FeedbackResponse, index: number) => (
+          {feedback.map((item, index) => (
             <Card key={index}>
               <CardContent className="p-6">
                 <div className="flex justify-between items-start mb-4">
@@ -182,9 +206,9 @@ export function ViewFeedbackPage() {
                     Question {item.question_number || index + 1}
                   </h3>
                   <div className="flex items-center space-x-2">
-                    {getErrorIcon(item.feedback?.error_type || 'unknown')}
-                    <span className={`font-semibold ${getScoreColor(item.feedback?.max_scored || 0, item.maximum_marks || 0)}`}>
-                      {item.feedback?.max_scored || 0}/{item.maximum_marks || 0}
+                    {getErrorIcon(item.error_type || 'unknown')}
+                    <span className={`font-semibold ${getScoreColor(item.max_scored, item.maximum_marks)}`}>
+                      {item.max_scored}/{item.maximum_marks}
                     </span>
                   </div>
                 </div>
@@ -199,7 +223,9 @@ export function ViewFeedbackPage() {
                     <div>
                       <h4 className="font-medium text-gray-700 mb-1">Your Answer:</h4>
                       <div className="bg-gray-50 p-3 rounded-lg">
-                        <p className="text-gray-700">{item.answer?.answer || 'No answer provided'}</p>
+                        <p className="text-gray-700">
+                          {item.answer_text || (item.answer_recorded ? 'No answer provided' : 'Answer not recorded for this attempt')}
+                        </p>
                       </div>
                     </div>
                     
@@ -209,30 +235,30 @@ export function ViewFeedbackPage() {
                         <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">
                           {item.question_type?.replace('_', ' ') || 'Unknown'}
                         </span>
-                        {item.feedback?.error_type && item.feedback.error_type !== 'none' &&
-                          item.feedback.error_type !== 'No mistake' && (
+                        {item.error_type && item.error_type !== 'none' &&
+                          item.error_type !== 'No mistake' && (
                           <span className="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">
-                            {item.feedback.error_type} error
+                            {item.error_type} error
                           </span>
                         )}
                       </div>
                     </div>
                   </div>
                   
-                  {item.feedback?.explanation && (
+                  {item.explanation && (
                     <div>
                       <h4 className="font-medium text-gray-700 mb-1">Feedback:</h4>
                       <div className="bg-yellow-50 p-3 rounded-lg">
-                        <p className="text-yellow-800">{item.feedback.explanation}</p>
+                        <p className="text-yellow-800">{item.explanation}</p>
                       </div>
                     </div>
                   )}
                   
-                  {item.feedback?.next_step && (
+                  {item.next_step && (
                     <div>
                       <h4 className="font-medium text-gray-700 mb-1">Next Steps:</h4>
                       <div className="bg-green-50 p-3 rounded-lg">
-                        <p className="text-green-800">{item.feedback.next_step}</p>
+                        <p className="text-green-800">{item.next_step}</p>
                       </div>
                     </div>
                   )}
