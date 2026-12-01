@@ -22,6 +22,8 @@ def create_supabase_client(jwt: Optional[str] = None) -> Client:
         logger.error("Missing SUPABASE_URL or SUPABASE_API_KEY")
         raise ConfigurationError()
 
+    import hashlib
+    logger.info("supabase key fingerprint len=%d sha=%s", len(supabase_key), hashlib.sha256(supabase_key.encode()).hexdigest()[:10])
     if jwt:
         # Forward the user's JWT to PostgREST explicitly. Passing it through
         # SyncClientOptions headers makes the gateway reject sb_publishable_
