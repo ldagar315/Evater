@@ -17,6 +17,7 @@ import { useAppState } from "../contexts/AppStateContext";
 import { supabase } from "../lib/supabase";
 import { apiFetch, externalApiUrl } from "../lib/api";
 import { CLIENT_VERSION, unwrapTestQuestions } from "../lib/testQuestions";
+import { attachAnswersToFeedback, interactiveAnswerText } from "../lib/feedbackItems";
 import { QuestionsCreated, FeedbackResponse } from "../types";
 import { QuestionCard } from "../components/test/QuestionCard";
 
@@ -159,7 +160,7 @@ const getSignedUrl = async (bucket: string, path: string): Promise<string> => {
           const ans = answers[q.question_number];
           return {
             question_number: q.question_number,
-            answer_text: ans?.text || "",
+            answer_text: interactiveAnswerText(q, ans),
             image_url: uploadedImages[q.question_number] || null,
           };
         }),
@@ -178,14 +179,19 @@ const getSignedUrl = async (bucket: string, path: string): Promise<string> => {
 
       const data = await response.json();
 
-      // 4. Save feedback to Supabase
+      // 4. Save feedback to Supabase, keeping the submitted answer text on
+      // each item so the feedback page can show it later.
+      const feedbackToStore = attachAnswersToFeedback(
+        data.feedback,
+        feedbackPayload.answers
+      );
       const { data: feedbackData, error: feedbackError } = await supabase
         .from("FeedbackTest")
         .insert([
           {
             given_by: user!.id,
             for_test: parseInt(testId!),
-            feedback: data.feedback,
+            feedback: feedbackToStore,
           },
         ])
         .select()
