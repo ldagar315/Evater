@@ -1,5 +1,5 @@
-from pydantic import BaseModel, ConfigDict, Field
-from typing import List, Optional, Literal, Dict, Any
+from pydantic import BaseModel, ConfigDict, Field, BeforeValidator
+from typing import List, Optional, Literal, Dict, Any, Annotated
 from uuid import UUID
 
 class MCQOption(BaseModel):
@@ -36,7 +36,7 @@ class Feedback(BaseModel):
 class Question(BaseModel):
     question_text: str
     question_type: Literal["mcq_single", "mcq_multi", "true_false", "short_answer", "long_answer"]
-    difficulty: Literal["Easy", "Medium", "Hard"]
+    difficulty: Annotated[Literal["Easy", "Medium", "Hard"], BeforeValidator(lambda v: v.strip().capitalize() if isinstance(v, str) else v)]
     question_number: int
     options: Optional[List[MCQOption]] = None
     contains_math_expression: bool 
