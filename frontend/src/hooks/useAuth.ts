@@ -25,16 +25,40 @@ export function useAuth() {
       }
     }
 
-    const applySession = async (hasSession: boolean) => {
+    // Bootstrap fires several auth events for the same session (INITIAL_SESSION,
+    // SIGNED_IN, plus the getSession fallback below). Revalidating every one
+    // multiplies cross-region getUser round trips and is what kept the
+    // "Loading Evater" screen up for tens of seconds on deep-link loads, so
+    // each access token is validated server-side at most once per page load.
+    let lastValidatedToken: string | null = null
+
+    // A stalled network call must not hold the loading screen forever: fall
+    // back to the retryable error state instead.
+    const VALIDATION_TIMEOUT_MS = 15000
+    const validateWithTimeout = () =>
+      Promise.race([
+        validateSessionUser(),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('auth validation timeout')), VALIDATION_TIMEOUT_MS)
+        ),
+      ])
+
+    const applySession = async (hasSession: boolean, accessToken?: string | null) => {
       const current = ++revision
       if (!hasSession) {
+        lastValidatedToken = null
         if (mounted) { setUser(null); setError(null); setLoading(false) }
+        return
+      }
+      if (accessToken && lastValidatedToken === accessToken) {
+        if (mounted && current === revision) setLoading(false)
         return
       }
       if (mounted) setLoading(true)
       try {
-        const result = await validateSessionUser()
+        const result = await validateWithTimeout()
         if (mounted && current === revision) {
+          if (result.user && accessToken) lastValidatedToken = accessToken
           setUser(result.user)
           setError(result.error)
         }
@@ -56,6 +80,7 @@ export function useAuth() {
       (_event: AuthChangeEvent, session: Session | null) => {
         ++revision
         if (!session) {
+          lastValidatedToken = null
           if (mounted) { setUser(null); setError(null); setLoading(false) }
           return
         }
@@ -63,7 +88,7 @@ export function useAuth() {
         const expected = revision
         const timer = setTimeout(() => {
           timers.delete(timer)
-          if (mounted && revision === expected) void applySession(true)
+          if (mounted && revision === expected) void applySession(true, session.access_token)
         }, 0)
         timers.add(timer)
       }
@@ -80,7 +105,7 @@ export function useAuth() {
           setError('Failed to initialize authentication')
           setLoading(false)
         } else {
-          void applySession(Boolean(data.session))
+          void applySession(Boolean(data.session), data.session?.access_token)
         }
       }).catch(() => {
         if (mounted && revision === initialRevision) {
