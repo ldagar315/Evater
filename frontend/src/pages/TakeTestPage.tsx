@@ -8,6 +8,7 @@ import { MathText } from '../components/ui/MathRenderer'
 import { useAuthContext } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { apiFetch, externalApiUrl } from '../lib/api'
+import { attachAnswersToFeedback } from '../lib/feedbackItems'
 import { CLIENT_VERSION, unwrapTestQuestions } from '../lib/testQuestions'
 import { QuestionsCreated, Question } from '../types'
 
@@ -221,7 +222,7 @@ export function TakeTestPage() {
 
       const { data: feedbackData, error: feedbackError } = await supabase
         .from('FeedbackTest')
-        .insert([{ given_by: user.id, for_test: parseInt(testId!), feedback: data.feedback }])
+        .insert([{ given_by: user.id, for_test: parseInt(testId!), feedback: attachAnswersToFeedback(data.feedback, payload.answers) }])
         .select()
         .single()
 
