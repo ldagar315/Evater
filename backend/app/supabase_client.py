@@ -23,8 +23,12 @@ def create_supabase_client(jwt: Optional[str] = None) -> Client:
         raise ConfigurationError()
 
     if jwt:
-        options = SyncClientOptions(headers={"Authorization": f"Bearer {jwt}", "apikey": supabase_key})
-        return create_client(supabase_url, supabase_key, options=options)
+        # Forward the user's JWT to PostgREST explicitly. Passing it through
+        # SyncClientOptions headers makes the gateway reject sb_publishable_
+        # keys with "Invalid API key".
+        client = create_client(supabase_url, supabase_key)
+        client.postgrest.auth(jwt)
+        return client
 
     return create_client(supabase_url, supabase_key)
 
