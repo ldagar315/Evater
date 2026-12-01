@@ -17,15 +17,15 @@ def ensure_dspy_configured() -> None:
     if _DSPY_CONFIGURED:
         return
 
-    api_key = get_settings().cerebras_api_key
+    api_key = get_settings().groq_api_key
     if not api_key:
-        raise RuntimeError("Missing CEREBRAS_API_KEY")
+        raise RuntimeError('Missing GROQ_API_KEY')
 
+    # Switched from Cerebras (HTTP 402 billing error) to Groq. Same model family.
     dspy.configure(
         lm=dspy.LM(
-            "openai/gpt-oss-120b",
+            'groq/openai/gpt-oss-120b',
             api_key=api_key,
-            api_base="https://api.cerebras.ai/v1",
             cache=False,
         )
     )
