@@ -8,7 +8,8 @@ import { Card, CardContent, CardHeader } from '../components/ui/Card'
 import { Header } from '../components/layout/Header'
 import { useAuthContext } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
-import { FeedbackTest, QuestionsCreated, FeedbackResponse } from '../types'
+import { FeedbackTest, QuestionsCreated } from '../types'
+import { normalizeFeedbackItem, questionMapFromTest } from '../lib/feedbackItems'
 
 interface FeedbackWithTest extends FeedbackTest {
   test_details?: QuestionsCreated
@@ -73,11 +74,15 @@ export function PreviousFeedbacksPage() {
         let marksScored = 0
         let totalMarks = 0
 
-        // Calculate marks from feedback data
+        // Calculate marks from feedback data. Direct-feedback items carry
+        // only grading results; marks come from the test's stored questions.
         if (feedback.feedback && Array.isArray(feedback.feedback)) {
-          const feedbackArray = feedback.feedback as FeedbackResponse[]
-          marksScored = feedbackArray.reduce((sum, item) => sum + (item.feedback?.max_scored || 0), 0)
-          totalMarks = feedbackArray.reduce((sum, item) => sum + (item.maximum_marks || 0), 0)
+          const questionByNumber = questionMapFromTest(testDetails?.test)
+          for (const item of feedback.feedback) {
+            const normalized = normalizeFeedbackItem(item, questionByNumber)
+            marksScored += normalized.max_scored
+            totalMarks += normalized.maximum_marks
+          }
         }
 
         const percentage = totalMarks > 0 ? Math.round((marksScored / totalMarks) * 100) : 0
