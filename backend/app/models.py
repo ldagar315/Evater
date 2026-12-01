@@ -30,7 +30,7 @@ class Feedback(BaseModel):
     question_number: int
     explanation: str
     max_scored: int
-    error_type: Literal["conceptual", "procedural", "careless", "No mistake"] = None
+    error_type: Literal["conceptual", "procedural", "careless", "No mistake"] = "No mistake"
     next_step: str
 
 class Question(BaseModel):
