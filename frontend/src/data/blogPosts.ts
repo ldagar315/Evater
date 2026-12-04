@@ -14,7 +14,7 @@ const teamAuthor = {
 
 export const blogPosts: BlogPost[] = [
   {
-    "id": "11",
+    "id": "resource-quadrilaterals-guide",
     "title": "Quadrilaterals: how to name a shape from its properties",
     "slug": "quadrilaterals-shape-properties-guide",
     "excerpt": "A tilted square is still a square. A long, narrow rectangle is still a rectangle. The picture is a clue, but the sides and angles decide the name. When a geometry question gives you measurements or parallel-side markings, use those facts instead of judging how the drawing looks.",
