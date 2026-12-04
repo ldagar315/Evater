@@ -2,6 +2,7 @@ import { resourceGuides } from './resourceGuides'
 import { mathsChapterGuides } from './mathsChapterGuides'
 import { scienceFurtherGuides } from './scienceFurtherGuides'
 import { class10Guides } from './class10Guides'
+import { class9Guides } from './class9Guides'
 import { BlogPost, BlogCategory } from '../types/blog'
 import { scienceChapterGuides } from './scienceChapterGuides'
 
@@ -40,6 +41,7 @@ export const blogPosts: BlogPost[] = [
   ...mathsChapterGuides,
   ...scienceFurtherGuides,
   ...class10Guides,
+  ...class9Guides,
   ...scienceChapterGuides,
   {
     id: '9',
