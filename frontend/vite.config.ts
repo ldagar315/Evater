@@ -131,6 +131,7 @@ const PRERENDER_ROUTES = [
   '/blog/class-10-science-control-and-coordination-study-resources',
   '/blog/class-10-science-how-do-organisms-reproduce-study-resources',
   '/blog/class-10-science-heredity-study-resources',
+  '/blog/class-10-science-light-reflection-and-refraction-study-resources',
   '/blog/class-8-maths-fractions-in-disguise-study-resources',
   '/blog/class-8-science-how-nature-works-in-harmony-study-resources',
   '/blog/class-8-maths-a-story-of-numbers-study-resources',
