@@ -17,7 +17,8 @@
 /submit-feedback/* /index.html 200
 /view-feedback/* /index.html 200
 # Blog pages are prerendered files; unknown slugs must reach the real 404.
-/about /index.html 200
+# /about is prerendered too. Do not proxy it: the host 308s /about to /about/,
+# while the app-shell copy would carry the homepage canonical.
 /privacy /index.html 200
 /terms /index.html 200
 /contact /index.html 200
