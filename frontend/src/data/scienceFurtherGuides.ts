@@ -28,7 +28,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: Electricity: Magnetic and Heating Effects",
+    "meta_title": "Class 8 Science Chapter 4: Electricity, Magnets, Heating Notes",
     "meta_description": "Explain current, electromagnets, heating and cells through cause-and-effect links, with original questions and clear safety limits."
   }
 ,
@@ -54,7 +54,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: Pressure, Winds, Storms, and Cyclones",
+    "meta_title": "Class 8 Science Chapter 6: Pressure, Winds, Cyclones Notes",
     "meta_description": "Connect force and area to liquid pressure, winds, thunderstorms and cyclones, with worked pressure examples and verified safety guidance."
   }
 ,
@@ -80,7 +80,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: Particulate Nature of Matter",
+    "meta_title": "Class 8 Science Chapter 7: Particulate Nature of Matter Notes",
     "meta_description": "Use particle spacing, attraction and motion to explain solids, liquids, gases, compression and changes of state without common model mistakes."
   }
 ,
@@ -106,7 +106,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: Nature of Matter: Elements, Compounds, and Mixtures",
+    "meta_title": "Class 8 Science Chapter 8: Elements, Compounds, Mixtures",
     "meta_description": "Classify elements, compounds and mixtures using composition and separation evidence, not appearance alone."
   }
 ,
@@ -132,7 +132,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: The Amazing World of Solutes, Solvents, and Solutions",
+    "meta_title": "Class 8 Science Chapter 9: Solutes, Solvents, Solutions Notes",
     "meta_description": "Distinguish saturation from concentration, explain solubility and calculate density from measured mass and displaced volume."
   }
 ,
@@ -158,7 +158,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: Keeping Time with the Skies",
+    "meta_title": "Class 8 Science Chapter 11: Keeping Time with the Skies Notes",
     "meta_description": "Explain lunar phases, eclipses and calendar cycles without confusing changing appearance with a changing Moon."
   }
 ,
@@ -184,7 +184,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: How Nature Works in Harmony",
+    "meta_title": "Class 8 Science Chapter 12: How Nature Works in Harmony Notes",
     "meta_description": "Connect populations, food webs, decomposition and ecological interactions using clear arrows and careful predictions."
   }
 ,
@@ -210,7 +210,7 @@ export const scienceFurtherGuides: BlogPost[] = [
   "is_featured": false,
   "status": "published",
   "seo": {
-    "meta_title": "Class 8 Science: Our Home: Earth, a Unique Life Sustaining Planet",
+    "meta_title": "Class 8 Science Chapter 13: Our Home Earth Study Notes",
     "meta_description": "Connect Earth systems, habitability and reproduction while separating pollen from gametes and climate from ozone depletion."
   }
 ,
