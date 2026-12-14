@@ -2,6 +2,14 @@ export type ChapterPracticeTarget = { subject: 'science' | 'mathematics'; chapte
 
 export const PRACTICE_GRADE_DEFAULT = 8
 
+/** Classes the setup screen lets a student pick. Chapter links stay grade-explicit. */
+export const PRACTICE_GRADES = [6, 7, 8, 9, 10] as const
+export type PracticeGrade = (typeof PRACTICE_GRADES)[number]
+
+export function isPracticeGrade(value: number): value is PracticeGrade {
+  return (PRACTICE_GRADES as readonly number[]).includes(value)
+}
+
 /** A separate setup-only intent. Never interpret a broken concept URL as chapter practice. */
 export function parseChapterPracticeTarget(search: string): ChapterPracticeTarget | null {
   const params = new URLSearchParams(search)

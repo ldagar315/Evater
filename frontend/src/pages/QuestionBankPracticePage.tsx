@@ -1,4 +1,4 @@
-import { parseChapterPracticeTarget, resolveChapterPracticeTarget } from '../lib/chapterPracticeTarget'
+import { PRACTICE_GRADES, PRACTICE_GRADE_DEFAULT, parseChapterPracticeTarget, resolveChapterPracticeTarget } from '../lib/chapterPracticeTarget'
 import { ChapterConceptLinks } from '../components/practice/ChapterConceptLinks'
 import { parsePracticeTarget } from '../lib/practiceTarget'
 import { SourceAttribution } from '../components/practice/SourceAttribution'
@@ -220,8 +220,15 @@ export function QuestionBankPracticePage() {
   const location = useLocation()
   const intent = useMemo(() => parsePracticeTarget(location.search), [location.search])
   const chapterTarget = useMemo(() => parseChapterPracticeTarget(location.search), [location.search])
-  // Class 8 unless a verified Class 10 chapter link set grade=10. No free grade picker yet.
-  const practiceGrade = chapterTarget?.grade ?? 8
+  // Class 8 by default; a verified Class 10 chapter link still sets the class, and the setup screen lets a student change it.
+  const [practiceGrade, setPracticeGrade] = useState<number>(chapterTarget?.grade ?? PRACTICE_GRADE_DEFAULT)
+  const changeGrade = (next: number) => {
+    if (next === practiceGrade) return
+    setPracticeGrade(next)
+    setSelectedChapterId('')
+    // A concept or chapter link pins a class; drop it so the picker starts a clean setup.
+    if (intent.provided || chapterTarget) navigate('/practice')
+  }
   const target = intent.target
   const [targetAvailability, setTargetAvailability] = useState<PracticeTargetAvailability | null>(null)
   const [targetError, setTargetError] = useState('')
@@ -783,7 +790,7 @@ export function QuestionBankPracticePage() {
               <div className="border-b border-neutral-100 bg-cream px-6 py-7 sm:px-10 sm:py-9">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-600">Practice setup</p>
                 <h1 className="mt-3 text-3xl font-bold tracking-tight text-dark sm:text-4xl">Choose what to practise</h1>
-                <p className="mt-3 max-w-xl text-base leading-7 text-neutral-600">Set up a short session for Class {practiceGrade}. You can change the focus without changing your subject or chapter.</p>
+                <p className="mt-3 max-w-xl text-base leading-7 text-neutral-600">Set up a short session for Class {practiceGrade}. You can change the class, subject or chapter before you start.</p>
               </div>
 
               <div className="space-y-8 p-6 sm:p-10">
@@ -798,6 +805,27 @@ export function QuestionBankPracticePage() {
                   <p className="mt-2 text-sm leading-6 text-neutral-700" role="status">{chaptersLoading ? 'Checking this chapter in the published subject catalogue...' : targetReady ? 'This chapter is selected. Choose a mode and start when you are ready. This is chapter-wide practice, not an exact concept or PDF question match.' : 'This chapter could not be verified. We will not substitute another chapter.'}</p>
                   <button type="button" onClick={() => navigate('/practice')} className="mt-3 min-h-11 text-sm font-bold text-teal-800 underline">Choose different practice instead</button>
                 </section>}
+                <fieldset>
+                  <legend className="text-sm font-bold text-dark">Class</legend>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {PRACTICE_GRADES.map((option) => {
+                      const isSelected = option === practiceGrade
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => changeGrade(option)}
+                          disabled={intent.provided}
+                          aria-pressed={isSelected}
+                          className={`min-h-11 rounded-xl border px-4 text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 ${isSelected ? 'border-primary-500 bg-primary-50 text-primary-950 shadow-sm' : 'border-neutral-200 bg-white text-dark hover:border-primary-300 hover:bg-primary-50/50'} disabled:cursor-not-allowed disabled:opacity-60`}
+                        >
+                          Class {option}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+
                 <fieldset>
                   <legend className="text-sm font-bold text-dark">Subject</legend>
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
