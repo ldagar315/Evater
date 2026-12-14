@@ -72,7 +72,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Mathematics, Ganita Prakash, Chapter 1: A Square and A Cube. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the Squares and Cubes study guide', href: '/blog/class-8-maths-a-square-and-a-cube-study-resources/' },
+    studyGuide: { label: 'Read the Squares and Cubes study guide', href: '/blog/ncert-class-8-maths-square-and-cube-study-guide/' },
   }),
   detail('maths-ch02', 'class-8-maths-power-play-sample-paper', {
     heading: 'Class 8 Maths sample paper: Power Play',
@@ -89,7 +89,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Mathematics, Ganita Prakash, Chapter 2: Power Play. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the Power Play study guide', href: '/blog/class-8-maths-power-play-study-resources/' },
+    studyGuide: { label: 'Read the Power Play study guide', href: '/blog/ncert-class-8-maths-power-play-study-guide/' },
   }),
   detail('maths-ch03', 'class-8-maths-a-story-of-numbers-sample-paper', {
     heading: 'Class 8 Maths sample paper: A Story of Numbers',
@@ -327,7 +327,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Science, Curiosity, Chapter 2: The Invisible Living World: Beyond Our Naked Eye. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the microorganisms study guide', href: '/blog/class-8-science-the-invisible-living-world-beyond-our-naked-eye-study-resources/' },
+    studyGuide: { label: 'Read the microorganisms study guide', href: '/blog/ncert-class-8-science-invisible-living-world-study-guide/' },
   }),
   detail('science-ch03', 'class-8-science-health-the-ultimate-treasure-sample-paper', {
     heading: 'Class 8 Science sample paper: Health: The Ultimate Treasure',
@@ -378,7 +378,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Science, Curiosity, Chapter 5: Exploring Forces. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the forces study guide', href: '/blog/class-8-science-exploring-forces-study-resources/' },
+    studyGuide: { label: 'Read the forces study guide', href: '/blog/ncert-class-8-science-exploring-forces-study-guide/' },
   }),
   detail('science-ch06', 'class-8-science-pressure-winds-storms-and-cyclones-sample-paper', {
     heading: 'Class 8 Science sample paper: Pressure, Winds, Storms, and Cyclones',
