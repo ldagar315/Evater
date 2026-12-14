@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 const source = await readFile(new URL('../public/_redirects', import.meta.url), 'utf8');
 const rules = source.split('\n').filter(line => line.trim() && !line.trim().startsWith('#'));
 const valid = rules.filter(line => !/^\/\*\s+\/404\.html\s+404$/.test(line.trim())).map(line => line.replace(' /index.html 200', ' /app-shell 200'));
-if (valid.some(line => !/\s200$/.test(line.trim()))) {
+if (valid.some(line => !/\s(200|301)$/.test(line.trim()))) {
   throw new Error('Unexpected rule: review Pages support before deploying');
 }
 await readFile(new URL('../dist/404.html', import.meta.url));
