@@ -25,3 +25,17 @@
 /forgot-password /index.html 200
 /reset-password /index.html 200
 /* /404.html 404
+
+# 2026-12-14 SEO consolidation: Class 8 study-resource roundups -> chapter guides (301)
+/blog/class-8-science-nature-of-matter-elements-compounds-and-mixtures-study-resources/ /blog/ncert-class-8-science-elements-compounds-mixtures-study-guide/ 301
+/blog/class-8-science-exploring-forces-study-resources/ /blog/ncert-class-8-science-exploring-forces-study-guide/ 301
+/blog/class-8-science-health-the-ultimate-treasure-study-resources/ /blog/ncert-class-8-science-health-ultimate-treasure-study-guide/ 301
+/blog/class-8-science-the-invisible-living-world-beyond-our-naked-eye-study-resources/ /blog/ncert-class-8-science-invisible-living-world-study-guide/ 301
+/blog/class-8-science-exploring-the-investigative-world-of-science-study-resources/ /blog/ncert-class-8-science-investigative-world-study-guide/ 301
+/blog/class-8-science-particulate-nature-of-matter-study-resources/ /blog/ncert-class-8-science-particulate-nature-of-matter-study-guide/ 301
+/blog/class-8-science-pressure-winds-storms-and-cyclones-study-resources/ /blog/ncert-class-8-science-pressure-winds-storms-cyclones-study-guide/ 301
+/blog/class-8-science-the-amazing-world-of-solutes-solvents-and-solutions-study-resources/ /blog/ncert-class-8-science-solutes-solvents-solutions-density-study-guide/ 301
+/blog/class-8-science-our-home-earth-a-unique-life-sustaining-planet-study-resources/ /blog/ncert-class-8-science-earth-life-sustaining-planet-study-guide/ 301
+/blog/class-8-maths-a-square-and-a-cube-study-resources/ /blog/ncert-class-8-maths-square-and-cube-study-guide/ 301
+/blog/class-8-maths-power-play-study-resources/ /blog/ncert-class-8-maths-power-play-study-guide/ 301
+/blog/class-8-maths-area-study-resources/ /blog/ncert-class-8-maths-area-study-guide/ 301
