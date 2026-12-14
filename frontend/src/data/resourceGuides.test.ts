@@ -42,8 +42,20 @@ describe('student resource lessons', () => {
   expect(resourceGuides).toHaveLength(27)
   expect(new Set(blogPosts.map(p=>p.id)).size).toBe(blogPosts.length)
   expect(new Set(blogPosts.map(p=>p.slug)).size).toBe(blogPosts.length)
-  const sitemap=readFileSync('public/sitemap.xml','utf8'),vite=readFileSync('vite.config.ts','utf8')
-  resourceGuides.forEach(p=>{expect(p.status).toBe('published');expect(getPostBySlug(p.slug)).toBe(p);expect(sitemap).toContain(`/blog/${p.slug}/`);expect(vite).toContain(`/blog/${p.slug}`)})
+  const sitemap=readFileSync('public/sitemap.xml','utf8'),vite=readFileSync('vite.config.ts','utf8'),redirects=readFileSync('public/_redirects','utf8')
+  resourceGuides.forEach(p=>{
+   expect(p.status).toBe('published')
+   expect(getPostBySlug(p.slug)).toBe(p)
+   // A roundup is either published (sitemap + prerendered) or consolidated into its chapter guide with a 301.
+   if(redirects.includes(`/blog/${p.slug}/ `)){
+    expect(redirects).toMatch(new RegExp(`/blog/${p.slug}/ /blog/[a-z0-9-]+/ 301`))
+    expect(sitemap).not.toContain(`/blog/${p.slug}/`)
+    expect(vite).not.toContain(`/blog/${p.slug}`)
+   } else {
+    expect(sitemap).toContain(`/blog/${p.slug}/`)
+    expect(vite).toContain(`/blog/${p.slug}`)
+   }
+  })
  })
  it('teaches each topic on-page with at most one verified YouTube video', () => {
   resourceGuides.forEach((p,i)=>{
