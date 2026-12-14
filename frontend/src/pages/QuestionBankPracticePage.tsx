@@ -1,3 +1,4 @@
+import { parsePracticeSetup, practiceSetupHref } from '../lib/practiceSetupParams'
 import { PRACTICE_GRADES, PRACTICE_GRADE_DEFAULT, parseChapterPracticeTarget, resolveChapterPracticeTarget } from '../lib/chapterPracticeTarget'
 import { ChapterConceptLinks } from '../components/practice/ChapterConceptLinks'
 import { parsePracticeTarget } from '../lib/practiceTarget'
@@ -218,16 +219,19 @@ function getReviewSummary(
 export function QuestionBankPracticePage() {
   const navigate = useNavigate()
   const location = useLocation()
-  const intent = useMemo(() => parsePracticeTarget(location.search), [location.search])
-  const chapterTarget = useMemo(() => parseChapterPracticeTarget(location.search), [location.search])
+  const setup = useMemo(() => parsePracticeSetup(location.search), [location.search])
+  // A setup URL only names a class and subject; it is not a concept or chapter link.
+  const intentSearch = setup ? '' : location.search
+  const intent = useMemo(() => parsePracticeTarget(intentSearch), [intentSearch])
+  const chapterTarget = useMemo(() => parseChapterPracticeTarget(intentSearch), [intentSearch])
   // Class 8 by default; a verified Class 10 chapter link still sets the class, and the setup screen lets a student change it.
-  const [practiceGrade, setPracticeGrade] = useState<number>(chapterTarget?.grade ?? PRACTICE_GRADE_DEFAULT)
+  const [practiceGrade, setPracticeGrade] = useState<number>(chapterTarget?.grade ?? setup?.grade ?? PRACTICE_GRADE_DEFAULT)
   const changeGrade = (next: number) => {
     if (next === practiceGrade) return
     setPracticeGrade(next)
     setSelectedChapterId('')
-    // A concept or chapter link pins a class; drop it so the picker starts a clean setup.
-    if (intent.provided || chapterTarget) navigate('/practice')
+    // Keep the class in the URL so a reload or a return to the tab keeps it.
+    navigate(practiceSetupHref(next, selectedSubjectId), { replace: true })
   }
   const target = intent.target
   const [targetAvailability, setTargetAvailability] = useState<PracticeTargetAvailability | null>(null)
@@ -247,7 +251,12 @@ export function QuestionBankPracticePage() {
   const [chapterError, setChapterError] = useState('')
   const [chapterReload, setChapterReload] = useState(0)
   const [chapters, setChapters] = useState<QuestionBankChapter[]>([])
-  const [selectedSubjectId, setSelectedSubjectId] = useState(target?.subject || chapterTarget?.subject || 'science')
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(target?.subject || chapterTarget?.subject || setup?.subject || 'science')
+  const changeSubject = (next: string) => {
+    if (next === selectedSubjectId) return
+    setSelectedSubjectId(next)
+    navigate(practiceSetupHref(practiceGrade, next), { replace: true })
+  }
   const [selectedChapterId, setSelectedChapterId] = useState(target?.chapter || CLASS8_SCIENCE_CHAPTER1_ID)
   const [selectedMode, setSelectedMode] = useState<QuestionBankMode>('practice')
   const [isReviewTest, setIsReviewTest] = useState(false)
@@ -836,7 +845,7 @@ export function QuestionBankPracticePage() {
                         <button
                           key={subject.id}
                           type="button"
-                          onClick={() => subject.available && setSelectedSubjectId(subject.id)}
+                          onClick={() => subject.available && changeSubject(subject.id)}
                           disabled={!subject.available || intent.provided}
                           aria-pressed={isSelected}
                           className={`relative min-h-24 rounded-2xl border px-3 py-4 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 ${isSelected ? 'border-primary-500 bg-primary-50 text-primary-950 shadow-sm' : subject.available ? 'border-neutral-200 bg-white text-dark hover:border-primary-300 hover:bg-primary-50/50' : 'cursor-not-allowed border-neutral-100 bg-neutral-50 text-neutral-400'}`}
@@ -953,4 +962,4 @@ export function QuestionBankPracticePage() {
       </main>
     </div>
   )
-}
+          }
