@@ -798,11 +798,26 @@ export function QuestionBankPracticePage() {
             <section className="overflow-hidden rounded-3xl border border-neutral-100 bg-white shadow-sm">
               <div className="border-b border-neutral-100 bg-cream px-6 py-7 sm:px-10 sm:py-9">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-600">Practice setup</p>
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-dark sm:text-4xl">Choose what to practise</h1>
-                <p className="mt-3 max-w-xl text-base leading-7 text-neutral-600">Set up a short session for Class {practiceGrade}. You can change the class, subject or chapter before you start.</p>
+                <h1 className="mt-3 text-3xl font-bold tracking-tight text-dark sm:text-4xl">Start practising</h1>
+                <p className="mt-3 max-w-xl text-base leading-7 text-neutral-600">{sessionCount || 0} questions, about ten minutes, ready to go for Class {practiceGrade} {selectedSubject.label}. Change the class, subject, chapter or mode below if you want something else.</p>
               </div>
 
               <div className="space-y-8 p-6 sm:p-10">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-dark">{sessionCount || 0} questions · 10 minutes</p>
+                    <p className="mt-1 text-sm text-neutral-500">{selectedSubject.label} · {selectedModeOption.label}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={start}
+                    disabled={loading || chaptersLoading || chapters.length === 0 || !selectedSubject.available || !targetReady}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                    Start {selectedModeOption.label}
+                  </button>
+                </div>
                 {intent.provided && !chapterTarget && <section aria-label="Article practice target" className="rounded-2xl border border-teal-200 bg-teal-50 p-5">
                   <h2 className="text-lg font-bold text-dark">{targetAvailability?.title || 'Concept practice'}</h2>
                   <p className="mt-2 text-sm leading-6 text-neutral-700" role="status">{!target ? 'This concept link is incomplete or invalid. No other chapter has been selected.' : targetLoading ? 'Checking published questions for this concept...' : targetError ? targetError : targetAvailability?.published_question_count === 0 ? 'No published questions for this concept yet. We will not substitute another topic.' : targetAvailability ? `${sessionCount} questions from this concept only. Start when you are ready.` : 'This concept could not be verified.'}</p>
@@ -814,6 +829,9 @@ export function QuestionBankPracticePage() {
                   <p className="mt-2 text-sm leading-6 text-neutral-700" role="status">{chaptersLoading ? 'Checking this chapter in the published subject catalogue...' : targetReady ? 'This chapter is selected. Choose a mode and start when you are ready. This is chapter-wide practice, not an exact concept or PDF question match.' : 'This chapter could not be verified. We will not substitute another chapter.'}</p>
                   <button type="button" onClick={() => navigate('/practice')} className="mt-3 min-h-11 text-sm font-bold text-teal-800 underline">Choose different practice instead</button>
                 </section>}
+                <details className="rounded-2xl border border-neutral-100 bg-white" open={intent.provided || Boolean(chapterTarget)}>
+                  <summary className="cursor-pointer list-none px-5 py-4 text-sm font-bold text-dark">Change what you practise <span className="font-normal text-neutral-500">(Class {practiceGrade} {selectedSubject.label} · {selectedModeOption.label})</span></summary>
+                  <div className="space-y-8 border-t border-neutral-100 p-5">
                 <fieldset>
                   <legend className="text-sm font-bold text-dark">Class</legend>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -923,21 +941,9 @@ export function QuestionBankPracticePage() {
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-4 border-t border-neutral-100 pt-7 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-sm font-bold text-dark">{sessionCount || 0} questions · 10 minutes</p>
-                    <p className="mt-1 text-sm text-neutral-500">{selectedSubject.label} · {selectedModeOption.label}</p>
+
                   </div>
-                  <button
-                    type="button"
-                    onClick={start}
-                    disabled={loading || chaptersLoading || chapters.length === 0 || !selectedSubject.available || !targetReady}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}
-                    Start {selectedModeOption.label}
-                  </button>
-                </div>
+                </details>
               </div>
             </section>
 
