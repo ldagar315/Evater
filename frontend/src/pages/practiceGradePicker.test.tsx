@@ -44,19 +44,19 @@ describe('practice class picker', () => {
   it('offers classes 6 to 10 and defaults to Class 8 on a plain /practice', () => {
     const html = render()
     expect(gradeButtons(html)).toEqual(PRACTICE_GRADES.map((grade) => ({ grade: String(grade), pressed: grade === 8 })))
-    expect(html).toContain('Set up a short session for Class 8.')
+    expect(html).toContain('ready to go for Class 8 ')
   })
 
   it('keeps a verified Class 10 chapter link on Class 10', () => {
     const html = render('?subject=mathematics&chapterNumber=4&grade=10')
     expect(gradeButtons(html)).toEqual(PRACTICE_GRADES.map((grade) => ({ grade: String(grade), pressed: grade === 10 })))
-    expect(html).toContain('Set up a short session for Class 10.')
+    expect(html).toContain('ready to go for Class 10 ')
   })
 
   it('restores the class and subject a student picked from the URL', () => {
     const html = render('?grade=9&subject=mathematics')
     expect(gradeButtons(html)).toEqual(PRACTICE_GRADES.map((grade) => ({ grade: String(grade), pressed: grade === 9 })))
-    expect(html).toContain('Set up a short session for Class 9.')
+    expect(html).toContain('ready to go for Class 9 ')
     expect(/aria-pressed="true"[^>]*>(?:(?!<\/button>)[\s\S])*?Mathematics[\s\S]*?<\/button>/.test(html)).toBe(true)
   })
 })
