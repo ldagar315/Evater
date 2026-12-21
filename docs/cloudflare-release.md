@@ -26,6 +26,14 @@ A direct request to a Cloudflare edge IP returned 200 after rollback, but its HT
 - Artifact source: main `eb5d56fff6a4e82ee54e71648808a6327e3ce4da` plus the adapter in this PR. The dashboard's `main` label is not proof that the PR was merged.
 - This staging snapshot preceded the failed activation. Current state is recorded above; no backend change was made.
 
+## Git-connected builds, 21 December 2026
+
+`evater-production` is now connected to `ldagar315/Evater` instead of taking dashboard uploads. Settings, matching the Build section below: production branch `main`, root directory `frontend`, build command `npm run build:cloudflare`, output `dist`. A push to `main` builds and deploys; there is no separate upload step.
+
+Why the connection replaced uploads: on 21 December a dashboard upload of a locally built archive was deployed and every app route started 308-redirecting to `/`. The archive was built with plain `vite build`, so its `_redirects` pointed the app routes at `/index.html` and it carried no `app-shell.html` or `_headers`. Pages canonicalises those `/index.html` proxies by redirecting the app path to `/`, which is the failure this document already warned about. Production was rolled back to deployment `96178d29` within minutes and served normally.
+
+The rule that follows: a Pages artifact must come from `npm run build:cloudflare`, never from `vite build` alone. If an artifact is ever uploaded by hand again, check that `app-shell.html` and `_headers` exist inside it before deploying, and that `_redirects` targets `/app-shell`, not `/index.html`.
+
 ## Build
 
 Root `frontend`, Node 22. Run `npm ci`, then `npm run build:cloudflare`; output `dist`. Keep prerendering enabled. The command installs Chromium before Vite builds. Do not copy Netlify's Puppeteer cache path.
