@@ -195,8 +195,8 @@ export const paperDetails: PaperDetail[] = [
   }),
   detail('pythagoras', 'class-8-maths-pythagoras-sample-paper', {
     heading: 'Class 8 Maths sample paper: The Baudhayana-Pythagoras theorem',
-    seoTitle: 'Class 8 Pythagoras Theorem Sample Paper with Answers | Evater',
-    seoDescription: 'Free Class 8 Maths practice paper on the Pythagoras theorem: hypotenuse, diagonals and right-triangle checks. 15 questions with answers and marking guidance.',
+    seoTitle: 'The Baudhayana-Pythagoras Theorem Class 8 Maths Sample Paper',
+    seoDescription: 'The Baudhayana-Pythagoras Theorem: a free Class 8 Maths practice paper on the hypotenuse, diagonals and right-triangle checks. 15 questions with answers and marking guidance.',
     intro: 'Fifteen original questions on the Baudhayana-Pythagoras theorem: computing sides, testing triples and using the theorem inside squares, rectangles and ladders. Download the PDF, work for about 45 minutes, then mark yourself with the included answers.',
     inside: [
       'Finding the hypotenuse and unknown legs of right triangles',
@@ -280,8 +280,8 @@ export const paperDetails: PaperDetail[] = [
   }),
   detail('maths-ch14', 'class-8-maths-area-sample-paper', {
     heading: 'Class 8 Maths sample paper: Area',
-    seoTitle: 'Class 8 Area Sample Paper with Answers (PDF) | Evater',
-    seoDescription: 'Free Class 8 Maths practice paper on areas of triangles, parallelograms, rhombuses and trapeziums: 15 questions with answers and marking guidance.',
+    seoTitle: 'Area Class 8 Maths Sample Paper with Answers (PDF)',
+    seoDescription: 'Area: a free Class 8 Maths practice paper on triangles, parallelograms, rhombuses and trapeziums. 15 questions with answers and marking guidance.',
     intro: 'Fifteen original questions on area: triangles, parallelograms, rhombuses and trapeziums, plus the reasoning that connects them. Download the PDF, work for about 45 minutes, then mark yourself with the included answers.',
     inside: [
       'Area of a triangle from its base and perpendicular height',
@@ -416,8 +416,8 @@ export const paperDetails: PaperDetail[] = [
   }),
   detail('science-ch08', 'class-8-science-nature-of-matter-elements-compounds-and-mixtures-sample-paper', {
     heading: 'Class 8 Science sample paper: Nature of Matter: Elements, Compounds, and Mixtures',
-    seoTitle: 'Class 8 Elements Compounds Mixtures Sample Paper | Evater',
-    seoDescription: 'Free Class 8 Science practice paper on elements, compounds and mixtures: 15 questions, 22 marks, 45 minutes, with answers and marking guidance. Printable PDF.',
+    seoTitle: 'Nature of Matter: Elements, Compounds, Mixtures Class 8 Sample Paper',
+    seoDescription: 'Nature of Matter: Elements, Compounds, and Mixtures, a free Class 8 Science practice paper. 15 questions, 22 marks, 45 minutes, with answers and marking guidance. Printable PDF.',
     intro: 'Fifteen original questions on sorting the material world into elements, compounds and mixtures. Download the PDF, work for about 45 minutes, then mark yourself with the included answers.',
     inside: [
       'Telling elements, compounds and mixtures apart, with everyday examples',
@@ -433,8 +433,8 @@ export const paperDetails: PaperDetail[] = [
   }),
   detail('science-ch09', 'class-8-science-the-amazing-world-of-solutes-solvents-and-solutions-sample-paper', {
     heading: 'Class 8 Science sample paper: Solutes, Solvents, and Solutions',
-    seoTitle: 'Class 8 Solutions and Density Sample Paper with Answers | Evater',
-    seoDescription: 'Free Class 8 Science practice paper on solutions, solubility and density: 15 questions, 22 marks, 45 minutes, with answers and marking guidance. Printable PDF.',
+    seoTitle: 'Solutes, Solvents, and Solutions Class 8 Science Sample Paper',
+    seoDescription: 'Solutes, Solvents, and Solutions: a free Class 8 Science practice paper on solubility and density. 15 questions, 22 marks, 45 minutes, with answers and marking guidance. Printable PDF.',
     intro: 'Fifteen original questions on what dissolves, how fast, and why some things float. Download the PDF, work for about 45 minutes, then mark yourself with the included answers.',
     inside: [
       'Solutes, solvents and what counts as a true solution',
@@ -467,8 +467,8 @@ export const paperDetails: PaperDetail[] = [
   }),
   detail('science-ch11', 'class-8-science-keeping-time-with-the-skies-sample-paper', {
     heading: 'Class 8 Science sample paper: Keeping Time with the Skies',
-    seoTitle: 'Class 8 Moon Phases and Calendars Sample Paper | Evater',
-    seoDescription: 'Free Class 8 Science practice paper on the Moon, its phases and calendars: 15 questions, 22 marks, 45 minutes, with answers and marking guidance. Printable PDF.',
+    seoTitle: 'Keeping Time with the Skies Class 8 Science Sample Paper with Answers',
+    seoDescription: 'Keeping Time with the Skies: a free Class 8 Science practice paper on the Moon, its phases and calendars. 15 questions, 22 marks, 45 minutes, with answers and marking guidance. Printable PDF.',
     intro: 'Fifteen original questions on the Moon’s phases and how the skies gave us days, months and years. Download the PDF, work for about 45 minutes, then mark yourself with the included answers.',
     inside: [
       'Days, lunar months and years from the repeating motions of Earth and the Moon',
@@ -484,8 +484,8 @@ export const paperDetails: PaperDetail[] = [
   }),
   detail('science-ch12', 'class-8-science-how-nature-works-in-harmony-sample-paper', {
     heading: 'Class 8 Science sample paper: How Nature Works in Harmony',
-    seoTitle: 'Class 8 Ecosystems Sample Paper with Answers (PDF) | Evater',
-    seoDescription: 'Free Class 8 Science practice paper on ecosystems, food webs and decomposers: 15 questions, 22 marks, 45 minutes, with answers and marking guidance.',
+    seoTitle: 'How Nature Works in Harmony Class 8 Science Sample Paper with Answers',
+    seoDescription: 'How Nature Works in Harmony: a free Class 8 Science practice paper on ecosystems, food webs and decomposers. 15 questions, 22 marks, 45 minutes, with answers and marking guidance.',
     intro: 'Fifteen original questions on ecosystems: who eats whom, who breaks things down, and how people fit in. Download the PDF, work for about 45 minutes, then mark yourself with the included answers.',
     inside: [
       'Populations, communities and ecosystems, including non-living components',
