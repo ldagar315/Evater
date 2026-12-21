@@ -1,4 +1,5 @@
 import { parsePracticeSetup, practiceSetupHref } from '../lib/practiceSetupParams'
+import { KeepProgressCard } from '../components/KeepProgressCard'
 import { PRACTICE_GRADES, PRACTICE_GRADE_DEFAULT, parseChapterPracticeTarget, resolveChapterPracticeTarget } from '../lib/chapterPracticeTarget'
 import { ChapterConceptLinks } from '../components/practice/ChapterConceptLinks'
 import { parsePracticeTarget } from '../lib/practiceTarget'
@@ -792,6 +793,8 @@ export function QuestionBankPracticePage() {
                 Start another practice test
               </button>
             </div>
+
+            <KeepProgressCard />
           </div>
         ) : (
           <div className="mx-auto max-w-3xl space-y-6">
