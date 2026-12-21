@@ -1,5 +1,5 @@
 import { authHref, authReturn } from './lib/practiceTarget'
-import React, { Suspense, lazy } from 'react'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LoadingFallback } from './components/LoadingFallback'
@@ -8,6 +8,7 @@ import { AuthProvider, useAuthContext } from './contexts/AuthContext'
 import { AppStateProvider } from './contexts/AppStateContext'
 import { useProfile } from './hooks/useProfile'
 import { BYPASS_AUTH } from './lib/auth/devBypass'
+import { supabase } from './lib/supabase'
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })))
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
@@ -82,6 +83,32 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
+function GuestPracticeRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading, error } = useAuthContext()
+  const location = useLocation()
+  const [guestError, setGuestError] = useState<string | null>(null)
+
+  // A visitor can practise before making an account: start an anonymous
+  // session so attempts have a real auth user id, then offer to keep it.
+  useEffect(() => {
+    if (BYPASS_AUTH || loading || user || guestError) return
+    let cancelled = false
+    supabase.auth.signInAnonymously().then(({ error: anonError }: { error: { message: string } | null }) => {
+      if (!cancelled && anonError) setGuestError(anonError.message)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [loading, user, guestError])
+
+  if (loading) return <LoadingFallback />
+  if (user) return <>{children}</>
+  if (guestError || error) {
+    return <Navigate to={authHref('/auth', location.pathname + location.search)} replace />
+  }
+  return <LoadingFallback />
+}
+
 function AppRoutes() {
   const { user, loading, error } = useAuthContext()
   const location = useLocation()
@@ -150,9 +177,9 @@ function AppRoutes() {
                 </ProtectedRoute>
               } />
               <Route path="/practice" element={
-                <ProtectedRoute>
+                <GuestPracticeRoute>
                   <QuestionBankPracticePage />
-                </ProtectedRoute>
+                </GuestPracticeRoute>
               } />
               <Route path="/question-preview" element={
                 <ProtectedRoute>
