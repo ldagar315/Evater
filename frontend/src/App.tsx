@@ -1,5 +1,5 @@
 import { authHref, authReturn } from './lib/practiceTarget'
-import React, { Suspense, lazy, useEffect, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LoadingFallback } from './components/LoadingFallback'
@@ -87,6 +87,11 @@ function GuestPracticeRoute({ children }: { children: React.ReactNode }) {
   const { user, loading, error } = useAuthContext()
   const location = useLocation()
   const [guestError, setGuestError] = useState<string | null>(null)
+  // Once a session exists, a later auth event must not unmount the page under
+  // the student: converting an anonymous session to a real account fires one,
+  // and losing the review they are reading at that moment is not acceptable.
+  const hasSession = useRef(false)
+  if (user) hasSession.current = true
 
   // A visitor can practise before making an account: start an anonymous
   // session so attempts have a real auth user id, then offer to keep it.
@@ -101,7 +106,7 @@ function GuestPracticeRoute({ children }: { children: React.ReactNode }) {
     }
   }, [loading, user, guestError])
 
-  if (loading) return <LoadingFallback />
+  if (loading && !hasSession.current) return <LoadingFallback />
   if (user) return <>{children}</>
   if (guestError || error) {
     return <Navigate to={authHref('/auth', location.pathname + location.search)} replace />
