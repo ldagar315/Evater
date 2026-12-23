@@ -33,6 +33,7 @@ const PaperDetailPage = lazy(() => import('./pages/PaperDetailPage').then((m) =>
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
 const QuestionBankPracticePage = lazy(() => import('./pages/QuestionBankPracticePage').then((m) => ({ default: m.QuestionBankPracticePage })))
 const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })))
+const DailyPaperPage = lazy(() => import('./pages/DailyPaperPage').then((m) => ({ default: m.DailyPaperPage })))
 const LeagueInfoPage = lazy(() => import('./pages/LeagueInfoPage').then((m) => ({ default: m.LeagueInfoPage })))
 const QuestionTypePreviewPage = lazy(() => import('./pages/QuestionTypePreviewPage').then((m) => ({ default: m.QuestionTypePreviewPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
@@ -184,6 +185,11 @@ function AppRoutes() {
               <Route path="/practice" element={
                 <GuestPracticeRoute>
                   <QuestionBankPracticePage />
+                </GuestPracticeRoute>
+              } />
+              <Route path="/papers/today" element={
+                <GuestPracticeRoute>
+                  <DailyPaperPage />
                 </GuestPracticeRoute>
               } />
               <Route path="/question-preview" element={
