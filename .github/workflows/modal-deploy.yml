@@ -31,4 +31,9 @@ jobs:
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          # The workspace's default image builder (2023.12) is no longer supported
+          # by current Modal clients, so `modal deploy` failed before it built
+          # anything. Pin the builder the client supports; the image itself is a
+          # plain debian_slim plus requirements.txt and builds the same either way.
+          MODAL_IMAGE_BUILDER_VERSION: "2025.06"
         run: modal deploy application.py
