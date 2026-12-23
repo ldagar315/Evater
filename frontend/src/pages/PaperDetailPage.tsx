@@ -9,6 +9,7 @@ import { paperCollections } from '../data/paperCollections'
 import { paperDetails } from '../data/paperDetails'
 import { paperSamples } from '../data/paperSamples'
 import { NotFoundPage } from './NotFoundPage'
+import { DailyPaperPage } from './DailyPaperPage'
 
 const chipClass = 'rounded-md bg-neutral-100 px-2 py-1 text-[11px] font-bold text-neutral-600'
 const subjectChipClass = 'rounded-md bg-primary-50 px-2 py-1 text-[11px] font-bold text-primary-700'
@@ -18,6 +19,10 @@ export function PaperDetailPage() {
   const { paperSlug } = useParams()
   const detail = getPaperDetailBySlug(paperSlug)
   const { user } = useAuthContext()
+
+  // /papers/today is the graded paper of the day, not a PDF paper. It is served
+  // from this route so the daily paper needs no new top-level route.
+  if (paperSlug === 'today') return <DailyPaperPage />
 
   if (!detail) return <NotFoundPage />
 
