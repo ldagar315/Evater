@@ -74,28 +74,22 @@ const feedbackPoints = [
 
 const testimonials = [
   {
-    name: 'Darsh',
-    grade: 'Class 10th',
-    school: 'Presidium Sector-57',
-    quote: 'Evater has completely transformed how I prepare for my board exams. The AI-generated tests are exactly what I need to practice, and the instant feedback helps me understand my mistakes immediately.',
-    image: '/IMG-20251020-WA0056.jpg',
-    objectPosition: '50% 68%',
+    grade: 'Class 10 student',
+    city: 'Gurugram',
+    quote:
+      'Evater has completely transformed how I prepare for my board exams. The AI-generated tests are exactly what I need to practice, and the instant feedback helps me understand my mistakes immediately.',
   },
   {
-    name: 'Manvi',
-    grade: 'Class 7th',
-    school: 'Presidium Sec-57',
-    quote: 'I love how Evater makes studying fun! The tests are challenging but fair, and I can see my progress improving every day. My teachers are impressed with my performance.',
-    image: '/IMG-20230912-WA0025.jpg',
-    objectPosition: '50% 44%',
+    grade: 'Class 7 student',
+    city: 'Gurugram',
+    quote:
+      'I love how Evater makes studying fun! The tests are challenging but fair, and I can see my progress improving every day. My teachers are impressed with my performance.',
   },
   {
-    name: 'Ishika',
-    grade: 'Class 10th',
-    school: 'Euro International Sector-45',
-    quote: 'The AI checking feature is amazing! I can upload my handwritten answers and get detailed feedback instantly. It is like having a personal tutor available 24/7.',
-    image: '/2-landing-photo.jpg',
-    objectPosition: '68% 38%',
+    grade: 'Class 10 student',
+    city: 'Gurugram',
+    quote:
+      'The AI checking feature is amazing! I can upload my handwritten answers and get detailed feedback instantly. It is like having a personal tutor available 24/7.',
   },
 ]
 
@@ -459,28 +453,20 @@ export function LandingPage() {
             </div>
 
             <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              {testimonials.map((testimonial) => (
-                <figure key={testimonial.name} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                  <div className="relative h-80 overflow-hidden bg-neutral-200 sm:h-96">
-                    <img
-                      src={testimonial.image}
-                      alt={`${testimonial.name}, Evater learner`}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      style={{ objectPosition: testimonial.objectPosition }}
-                    />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/65 via-dark/10 to-transparent px-5 pb-4 pt-16">
-                      <p className="text-sm font-extrabold text-white">{testimonial.name}</p>
-                      <p className="text-xs font-bold uppercase tracking-[0.08em] text-white/75">{testimonial.grade} · {testimonial.school}</p>
-                    </div>
-                  </div>
+              {testimonials.map((testimonial, index) => (
+                <figure key={`${testimonial.grade}-${index}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <div className="flex items-center gap-1 text-secondary-600" aria-label="5 out of 5 stars">
-                      {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-4 w-4 fill-current" aria-hidden="true" />)}
+                      {Array.from({ length: 5 }).map((_, starIndex) => <Star key={starIndex} className="h-4 w-4 fill-current" aria-hidden="true" />)}
                     </div>
                     <blockquote className="relative mt-6 flex-1 text-base leading-7 text-neutral-700">
                       <Quote className="absolute -left-1 -top-3 h-7 w-7 -scale-x-100 text-primary-200" aria-hidden="true" />
                       <span className="relative">“{testimonial.quote}”</span>
                     </blockquote>
+                    <figcaption className="mt-6 border-t border-neutral-200 pt-4">
+                      <p className="text-sm font-extrabold text-dark">{testimonial.grade}</p>
+                      <p className="text-xs font-bold uppercase tracking-[0.08em] text-neutral-500">{testimonial.city}</p>
+                    </figcaption>
                   </div>
                 </figure>
               ))}
