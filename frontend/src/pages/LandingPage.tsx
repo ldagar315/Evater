@@ -459,9 +459,9 @@ export function LandingPage() {
                     <div className="flex items-center gap-1 text-secondary-600" aria-label="5 out of 5 stars">
                       {Array.from({ length: 5 }).map((_, starIndex) => <Star key={starIndex} className="h-4 w-4 fill-current" aria-hidden="true" />)}
                     </div>
-                    <blockquote className="relative mt-6 flex-1 text-base leading-7 text-neutral-700">
-                      <Quote className="absolute -left-1 -top-3 h-7 w-7 -scale-x-100 text-primary-200" aria-hidden="true" />
-                      <span className="relative">“{testimonial.quote}”</span>
+                    <blockquote className="mt-5 flex-1 text-base leading-7 text-neutral-700">
+                      <Quote className="mb-3 block h-7 w-7 -scale-x-100 text-primary-200" aria-hidden="true" />
+                      <span>“{testimonial.quote}”</span>
                     </blockquote>
                     <figcaption className="mt-6 border-t border-neutral-200 pt-4">
                       <p className="text-sm font-extrabold text-dark">{testimonial.grade}</p>
