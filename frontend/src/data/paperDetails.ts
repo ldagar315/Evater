@@ -497,7 +497,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Science, Curiosity, Chapter 12: How Nature Works in Harmony. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the ecosystems study guide', href: '/blog/class-8-science-how-nature-works-in-harmony-study-resources/' },
+    studyGuide: { label: 'Read the ecosystems study guide', href: '/blog/ncert-class-8-science-nature-ecosystems-harmony-study-guide/' },
   }),
   detail('science-ch13', 'class-8-science-our-home-earth-a-unique-life-sustaining-planet-sample-paper', {
     heading: 'Class 8 Science sample paper: Our Home: Earth, a Unique Life Sustaining Planet',

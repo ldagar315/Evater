@@ -39,10 +39,11 @@ describe('finite sealed gas drawings', () => {
     for (const s of ['24 same-size symbols','120 relative volume units','80 units','no gas escaping','Practically incompressible','not a physical simulation','keep moving randomly','No pressure, force, temperature or rate is calculated','do not pressurise sealed containers','Reset gas view','aria-pressed','aria-live','aria-expanded']) expect(source).toContain(s)
     expect(source).not.toMatch(/setInterval|requestAnimationFrame|Math\.random|type="range"/)
   })
-  it('mounts on the matching resource only and retains all original prose', () => {
+  it('mounts on the lesson and its consolidated guide and retains all original prose', () => {
     const page = readFileSync(new URL('../../pages/BlogPostPage.tsx', import.meta.url), 'utf8')
     expect(page).toContain("post.slug === 'class-8-science-particulate-nature-of-matter-study-resources' && <div")
-    expect(page.match(/<GasCompression\s*\/>/g)).toHaveLength(1)
+    expect(page.match(/<GasCompression\s*\/>/g)).toHaveLength(2)
+    expect(page).toContain("post.slug === 'ncert-class-8-science-particulate-nature-of-matter-study-guide'")
     const lesson = readFileSync(new URL('../../data/resourceGuides/13-science-7.md', import.meta.url), 'utf8')
     for (const s of ['## 1. The particle model','## 2. Solids, liquids and gases','## 3. Diffusion','## 4. Changes of state','## Your five-minute revision','4Q45iIeMdCM','KRLNDTmBFZY','xYU7RSoOZ0U']) expect(lesson).toContain(s)
   })
