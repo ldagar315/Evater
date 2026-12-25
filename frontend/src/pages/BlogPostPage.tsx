@@ -249,6 +249,7 @@ export function BlogPostPage() {
           </div>
         </header>
         {post.slug === 'class-8-science-the-amazing-world-of-solutes-solvents-and-solutions-study-resources' && <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><SaturationExplorer /></div>}
+        {post.slug === 'ncert-class-8-science-solutes-solvents-solutions-density-study-guide' && <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><SaturationExplorer /></div>}
 
         <section className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:px-8 lg:py-20">
           {headings.length > 0 && (
@@ -291,6 +292,7 @@ export function BlogPostPage() {
             {post.slug === 'ncert-class-8-science-exploring-forces-study-guide' && <ForceSimulation />}
             {post.slug === 'ncert-class-8-science-light-mirrors-lenses-study-guide' && <ReflectionSimulation />}
             {post.slug === 'class-8-science-the-amazing-world-of-solutes-solvents-and-solutions-study-resources' && <DensitySimulation />}
+            {post.slug === 'ncert-class-8-science-solutes-solvents-solutions-density-study-guide' && <DensitySimulation />}
 
             {conceptPracticeReady && blogPracticeTargets[post.slug] && <section id="concept-practice" aria-label="Practise concepts from this article" className="my-10 rounded-2xl border border-teal-200 bg-teal-50 p-5 sm:p-7">
               <h2 className="text-2xl font-extrabold text-dark">Put this concept to the test</h2>
@@ -299,6 +301,7 @@ export function BlogPostPage() {
               <p className="mt-3 text-xs leading-5 text-neutral-500">The set length depends on current availability. Opening a link does not create a test.</p>
             </section>}
             {post.slug === 'class-8-science-pressure-winds-storms-and-cyclones-study-resources' && <ContactPressure />}
+            {post.slug === 'ncert-class-8-science-pressure-winds-storms-cyclones-study-guide' && <ContactPressure />}
             {post.faqs && post.faqs.length > 0 && (
               <section aria-labelledby="faq-heading" className="mt-12 border-t border-neutral-200 pt-10">
                 <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">Quick answers</p>
@@ -328,6 +331,7 @@ export function BlogPostPage() {
             )}
 
             {post.slug === 'class-8-science-electricity-magnetic-and-heating-effects-study-resources' && <CircuitContinuity />}
+            {post.slug === 'ncert-class-8-science-electricity-magnetic-heating-effects-study-guide' && <CircuitContinuity />}
             <div className="mt-10 flex flex-col gap-6 border-t border-neutral-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold text-neutral-500">Written by</p>
@@ -346,6 +350,7 @@ export function BlogPostPage() {
         </section>
 
         {post.slug === 'class-8-science-particulate-nature-of-matter-study-resources' && <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><GasCompression /></div>}
+        {post.slug === 'ncert-class-8-science-particulate-nature-of-matter-study-guide' && <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><GasCompression /></div>}
 
         {relatedPosts.length > 0 && (
           <section aria-labelledby="related-heading" className="border-t border-neutral-200 bg-white py-16 sm:py-20">
