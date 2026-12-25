@@ -10,6 +10,7 @@ import { useProfile } from './hooks/useProfile'
 import { BYPASS_AUTH } from './lib/auth/devBypass'
 import { supabase } from './lib/supabase'
 import { AgeConsentGate } from './components/auth/AgeConsentGate'
+import { AgePrompt } from './components/auth/AgePrompt'
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })))
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
@@ -144,15 +145,19 @@ function AppRoutes() {
     )
   }
 
-  // A Google sign-in arrives without a date of birth. Until the age is
-  // declared (and, under 18, a guardian's consent recorded) the rest of the
-  // app stays closed. Email signups collect this at signup instead.
-  const providers = (user?.app_metadata?.providers as string[] | undefined) ?? []
+  // A Google sign-in arrives without a date of birth. Accounts created from
+  // today are held at the gate until the age is declared (and, under 18, a
+  // guardian's consent is recorded). Accounts that predate the gate are never
+  // blocked: they get a dismissible prompt instead.
+  const ageGateStart = Date.parse('2026-12-25T00:00:00+05:30')
+  const missingAge = !!user && !user.user_metadata?.date_of_birth
+  const accountStarted = user?.created_at ? Date.parse(user.created_at) : NaN
   const needsAgeGate =
-    !!user &&
+    missingAge &&
     !isPublicRoute &&
-    !user.user_metadata?.date_of_birth &&
-    (user.app_metadata?.provider === 'google' || providers.includes('google'))
+    Number.isFinite(accountStarted) &&
+    accountStarted >= ageGateStart
+  const needsAgePrompt = missingAge && !needsAgeGate && !isPublicRoute
 
   if (needsAgeGate) {
     return <AgeConsentGate onDone={() => window.location.reload()} />
@@ -160,6 +165,7 @@ function AppRoutes() {
 
   return (
     <div className="min-h-screen flex flex-col bg-cream">
+      {needsAgePrompt && user && <AgePrompt userId={user.id} />}
       <div className="flex-1">
         <Routes>
           {/* Public routes */}
