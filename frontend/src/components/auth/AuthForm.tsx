@@ -16,6 +16,30 @@ interface AuthFormProps {
   onSuccess: () => void;
 }
 
+const CONSENT_VERSION = "2026-12-25";
+
+// Age on the date of signup, from an ISO date string. Returns null when the
+// date is missing or not a real calendar date.
+function ageOnDate(isoDate: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const dob = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dob.getUTCFullYear() !== year ||
+    dob.getUTCMonth() !== month - 1 ||
+    dob.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  const now = new Date();
+  let age = now.getUTCFullYear() - year;
+  const hadBirthday =
+    now.getUTCMonth() + 1 > month ||
+    (now.getUTCMonth() + 1 === month && now.getUTCDate() >= day);
+  if (!hadBirthday) age -= 1;
+  return age;
+}
+
 export function AuthForm({ onSuccess }: AuthFormProps) {
   const [searchParams] = useSearchParams();
   const [isSignUp, setIsSignUp] = useState(
@@ -28,6 +52,10 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
   const [awaitingConfirmation, setAwaitingConfirmation] = useState(false);
+  const [dateOfBirth, setDateOfBirth] = useState("");
+  const [guardianName, setGuardianName] = useState("");
+  const [guardianEmail, setGuardianEmail] = useState("");
+  const [guardianConsent, setGuardianConsent] = useState(false);
 
   const {
     signIn,
@@ -55,9 +83,41 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
       return;
     }
 
+    let signUpData: Record<string, unknown> | undefined;
+    if (isSignUp) {
+      const age = ageOnDate(dateOfBirth);
+      if (age === null) {
+        setError("Enter your date of birth so we can set up your account.");
+        setLoading(false);
+        return;
+      }
+      if (age < 0 || age > 120) {
+        setError("That date of birth does not look right. Check it and try again.");
+        setLoading(false);
+        return;
+      }
+      signUpData = { date_of_birth: dateOfBirth };
+      if (age < 18) {
+        if (!guardianConsent || !guardianName.trim() || !guardianEmail.trim()) {
+          setError(
+            "A parent or guardian has to give consent before an account can be created for someone under 18.",
+          );
+          setLoading(false);
+          return;
+        }
+        signUpData = {
+          ...signUpData,
+          guardian_consent_at: new Date().toISOString(),
+          guardian_consent_name: guardianName.trim(),
+          guardian_consent_email: guardianEmail.trim(),
+          guardian_consent_version: CONSENT_VERSION,
+        };
+      }
+    }
+
     try {
       const { data, error } = isSignUp
-        ? await signUp(email, password)
+        ? await signUp(email, password, signUpData)
         : await signIn(email, password);
 
       if (error) {
@@ -104,6 +164,9 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
       setGoogleLoading(false);
     }
   };
+
+  const signUpAge = isSignUp ? ageOnDate(dateOfBirth) : null;
+  const needsGuardian = signUpAge !== null && signUpAge >= 0 && signUpAge < 18;
 
   return (
     <div className="min-h-screen bg-cream text-dark">
@@ -341,6 +404,80 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                       disabled={!supabaseConfigured}
                       className="!rounded-xl py-3"
                     />
+                  )}
+                  {isSignUp && (
+                    <div>
+                      <Input
+                        label="Date of Birth"
+                        type="date"
+                        autoComplete="bday"
+                        value={dateOfBirth}
+                        onChange={(e) => setDateOfBirth(e.target.value)}
+                        required
+                        max={new Date().toISOString().slice(0, 10)}
+                        disabled={!supabaseConfigured}
+                        className="!rounded-xl py-3"
+                      />
+                      <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+                        We ask for this once, to keep the right safeguards
+                        around younger learners.
+                      </p>
+                    </div>
+                  )}
+                  {needsGuardian && (
+                    <div className="space-y-4 rounded-2xl border border-primary-200 bg-primary-50/60 p-4">
+                      <div className="flex items-start gap-2">
+                        <ShieldCheck
+                          className="mt-0.5 h-5 w-5 shrink-0 text-primary-700"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <p className="text-sm font-semibold text-primary-900">
+                            A parent or guardian needs to give consent
+                          </p>
+                          <p className="mt-1 text-sm leading-relaxed text-primary-900/80">
+                            Because this account belongs to someone under 18,
+                            their parent or guardian has to agree before it is
+                            created. Add their details and confirm below.
+                          </p>
+                        </div>
+                      </div>
+                      <Input
+                        label="Guardian's name"
+                        type="text"
+                        autoComplete="name"
+                        value={guardianName}
+                        onChange={(e) => setGuardianName(e.target.value)}
+                        required
+                        placeholder="Parent or guardian's full name"
+                        disabled={!supabaseConfigured}
+                        className="!rounded-xl py-3"
+                      />
+                      <Input
+                        label="Guardian's email"
+                        type="email"
+                        autoComplete="email"
+                        value={guardianEmail}
+                        onChange={(e) => setGuardianEmail(e.target.value)}
+                        required
+                        placeholder="guardian@example.com"
+                        disabled={!supabaseConfigured}
+                        className="!rounded-xl py-3"
+                      />
+                      <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-primary-900">
+                        <input
+                          type="checkbox"
+                          checked={guardianConsent}
+                          onChange={(e) => setGuardianConsent(e.target.checked)}
+                          className="mt-1 h-4 w-4 rounded border-primary-400 text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                        />
+                        <span>
+                          I am this learner's parent or legal guardian and I
+                          consent to their Evater account, including the
+                          practice results kept on it.
+                        </span>
+                      </label>
+                    </div>
                   )}
                   {error && (
                     <div
