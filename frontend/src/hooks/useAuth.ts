@@ -123,7 +123,11 @@ export function useAuth() {
     }
   }, [])
 
-  const signUp = async (email: string, password: string) => {
+  const signUp = async (
+    email: string,
+    password: string,
+    signUpData?: Record<string, unknown>,
+  ) => {
     if (BYPASS_AUTH) {
       logAuthBypassWarning('signUp noop')
       setUser(DEV_USER)
@@ -133,7 +137,10 @@ export function useAuth() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        ...(authReturn(window.location.search) !== '/home' ? { options: { emailRedirectTo: window.location.origin + authReturn(window.location.search) } } : {}),
+        options: {
+          ...(signUpData ? { data: signUpData } : {}),
+          ...(authReturn(window.location.search) !== '/home' ? { emailRedirectTo: window.location.origin + authReturn(window.location.search) } : {}),
+        },
       })
       return { data, error }
     } catch (err) {
