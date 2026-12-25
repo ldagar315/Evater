@@ -9,6 +9,7 @@ import { AppStateProvider } from './contexts/AppStateContext'
 import { useProfile } from './hooks/useProfile'
 import { BYPASS_AUTH } from './lib/auth/devBypass'
 import { supabase } from './lib/supabase'
+import { AgeConsentGate } from './components/auth/AgeConsentGate'
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })))
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
@@ -141,6 +142,20 @@ function AppRoutes() {
         </div>
       </div>
     )
+  }
+
+  // A Google sign-in arrives without a date of birth. Until the age is
+  // declared (and, under 18, a guardian's consent recorded) the rest of the
+  // app stays closed. Email signups collect this at signup instead.
+  const providers = (user?.app_metadata?.providers as string[] | undefined) ?? []
+  const needsAgeGate =
+    !!user &&
+    !isPublicRoute &&
+    !user.user_metadata?.date_of_birth &&
+    (user.app_metadata?.provider === 'google' || providers.includes('google'))
+
+  if (needsAgeGate) {
+    return <AgeConsentGate onDone={() => window.location.reload()} />
   }
 
   return (
