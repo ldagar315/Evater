@@ -63,13 +63,23 @@ export function useProfile(userId: string | undefined) {
       // Get the current user's email from auth
       const { data: { user } } = await supabase.auth.getUser()
       
+      const meta = (user?.user_metadata ?? {}) as Record<string, unknown>
+
       const profilePayload = {
         user_name: profileData.name || profileData.user_name, // Use name as user_name
         email: user?.email || profileData.email, // Use auth email if available
         grade: profileData.grade, // Only use grade, remove class_level
         school: profileData.school,
         created_by: userId, // Set to the authenticated user's ID
-        credits: 100 // Set default credits for new users
+        credits: 100, // Set default credits for new users
+        // Age and guardian consent are captured at signup and carried on the
+        // auth user's metadata. Copy them onto the profile row so the
+        // under-18 rule can be enforced in the database.
+        date_of_birth: (meta.date_of_birth as string | undefined) ?? null,
+        guardian_consent_at: (meta.guardian_consent_at as string | undefined) ?? null,
+        guardian_consent_name: (meta.guardian_consent_name as string | undefined) ?? null,
+        guardian_consent_email: (meta.guardian_consent_email as string | undefined) ?? null,
+        guardian_consent_version: (meta.guardian_consent_version as string | undefined) ?? null,
       }
 
       console.log('Creating profile with payload:', profilePayload)
