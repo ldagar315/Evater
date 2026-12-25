@@ -6,7 +6,7 @@ interface AuthContextType {
   user: User | null
   loading: boolean
   error: string | null
-  signUp: (email: string, password: string) => Promise<any>
+  signUp: (email: string, password: string, signUpData?: Record<string, unknown>) => Promise<any>
   signIn: (email: string, password: string) => Promise<any>
   signInWithGoogle: () => Promise<any>
   signOut: () => Promise<any>
