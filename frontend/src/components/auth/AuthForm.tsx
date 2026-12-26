@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { useAuthContext } from "../../contexts/AuthContext";
+import { attributionFields } from "../../lib/attribution";
 import { supabaseConfigured } from "../../lib/supabaseConfig";
 import {
   ArrowLeft,
@@ -96,7 +97,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
         setLoading(false);
         return;
       }
-      signUpData = { date_of_birth: dateOfBirth };
+      signUpData = { date_of_birth: dateOfBirth, ...attributionFields() };
       if (age < 18) {
         if (!guardianConsent || !guardianName.trim() || !guardianEmail.trim()) {
           setError(

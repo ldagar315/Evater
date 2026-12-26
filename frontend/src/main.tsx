@@ -2,6 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { rememberAttribution } from './lib/attribution';
+
+rememberAttribution();
 
 // Debug information
 console.log('App starting...', {
