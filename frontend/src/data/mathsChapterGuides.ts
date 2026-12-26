@@ -1,6 +1,8 @@
 import type { BlogPost } from '../types/blog'
 import power from './mathsGuides/power-play.md?raw'
 import area from './mathsGuides/area.md?raw'
+import quadrilaterals from './mathsGuides/quadrilaterals.md?raw'
+import numberplay from './mathsGuides/number-play.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -52,4 +54,58 @@ export const mathsChapterGuides: BlogPost[] = [
     "meta_description": "Understand triangle and quadrilateral areas, avoid the sloping-side mistake and test why a sliding parallelogram keeps its area."
   }
 ,"content":area},
+{
+  "id": "24",
+  "title": "Class 8 Quadrilaterals: Angle Sums, Diagonals and Shape Names",
+  "slug": "ncert-class-8-maths-quadrilaterals-study-guide",
+  "excerpt": "Name a shape from its properties rather than its picture, derive the 360-degree angle sum, and use diagonals to tell rectangles, rhombuses, squares and kites apart.",
+  "featured_image": "/blog/diagrams/19-resource-geometry-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Quadrilaterals"
+  ],
+  "published_date": "2026-12-26",
+  "read_time": 7,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Quadrilaterals: Angle Sums, Diagonals and Shape Names",
+    "meta_description": "Derive the 360-degree angle sum, name shapes from their properties, and use diagonals to separate parallelograms, rectangles, rhombuses, squares and kites."
+  }
+,
+  "content": quadrilaterals
+},
+{
+  "id": "25",
+  "title": "Class 8 Number Play: Divisibility, Factors and Digit Puzzles",
+  "slug": "ncert-class-8-maths-number-play-study-guide",
+  "excerpt": "See why each divisibility test works, combine conditions the right way, and use place value algebra to solve digit and remainder puzzles.",
+  "featured_image": "/blog/diagrams/20-resource-numbers-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Number Play"
+  ],
+  "published_date": "2026-12-26",
+  "read_time": 7,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Number Play: Divisibility, Factors and Digit Puzzles",
+    "meta_description": "Why the divisibility tests work, how to combine them without errors, and how place value algebra solves digit, parity and remainder puzzles."
+  }
+,
+  "content": numberplay
+},
 ]

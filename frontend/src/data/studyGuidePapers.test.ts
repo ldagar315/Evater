@@ -27,9 +27,9 @@ describe('direct chapter guide to paper discovery links', () => {
     expect(getStudyGuidePaper('ncert-class-8-science-elements-compounds-mixtures-study-guide')?.paperId).toBe('science-ch08')
     expect(getStudyGuidePaper('ncert-class-8-science-keeping-time-skies-study-guide')?.paperId).toBe('science-ch11')
   })
-  it('covers all 44 published chapter guides but leaves general study posts alone', () => {
+  it('covers all 46 published chapter guides but leaves general study posts alone', () => {
     const guides = blogPosts.filter(post => getStudyGuidePaper(post.slug))
-    expect(guides).toHaveLength(44)
+    expect(guides).toHaveLength(46)
   })
   it('does not guess a chapter for general or unknown posts', () => {
     for (const slug of ['active-recall-class-6-10-exams', 'unknown', 'class-8-maths-not-a-chapter']) expect(getStudyGuidePaper(slug)).toBeUndefined()
