@@ -150,7 +150,10 @@ function AppRoutes() {
   // guardian's consent is recorded). Accounts that predate the gate are never
   // blocked: they get a dismissible prompt instead.
   const ageGateStart = Date.parse('2026-12-25T00:00:00+05:30')
-  const missingAge = !!user && !user.user_metadata?.date_of_birth
+  // An anonymous practice session is not an account, so it is never asked
+  // for a date of birth and never held at the gate.
+  const isAnonymous = (user as { is_anonymous?: boolean } | null)?.is_anonymous === true
+  const missingAge = !!user && !isAnonymous && !user.user_metadata?.date_of_birth
   const accountStarted = user?.created_at ? Date.parse(user.created_at) : NaN
   const needsAgeGate =
     missingAge &&
