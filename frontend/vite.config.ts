@@ -5,9 +5,6 @@ import PuppeteerRenderer from '@prerenderer/renderer-puppeteer';
 
 // Public, crawlable routes that get static HTML at build time. App routes stay client-rendered.
 const PRERENDER_ROUTES = [
-  '/blog/quadrilaterals-shape-properties-guide',
-  '/blog/class-8-maths-quadrilaterals-study-resources',
-  '/blog/class-8-maths-number-play-study-resources',
   '/blog/class-8-maths-proportional-reasoning-2-study-resources',
   '/blog/class-8-maths-exploring-some-geometric-themes-study-resources',
   '/blog/class-8-maths-tales-by-dots-and-lines-study-resources',
@@ -124,6 +121,8 @@ const PRERENDER_ROUTES = [
   '/blog/class-8-maths-we-distribute-yet-things-multiply-study-resources',
   '/blog/class-8-maths-proportional-reasoning-1-study-resources',
   '/blog/ncert-class-8-maths-power-play-study-guide',
+  '/blog/ncert-class-8-maths-number-play-study-guide',
+  '/blog/ncert-class-8-maths-quadrilaterals-study-guide',
   '/blog/ncert-class-8-maths-area-study-guide',
   '/blog/ncert-class-8-science-keeping-time-skies-study-guide',
   '/blog/ncert-class-8-science-nature-ecosystems-harmony-study-guide',

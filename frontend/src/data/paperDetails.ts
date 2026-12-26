@@ -123,7 +123,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Mathematics, Ganita Prakash, Chapter 4: Quadrilaterals. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the Quadrilaterals study guide', href: '/blog/class-8-maths-quadrilaterals-study-resources/' },
+    studyGuide: { label: 'Read the Quadrilaterals study guide', href: '/blog/ncert-class-8-maths-quadrilaterals-study-guide/' },
   }),
   detail('maths-ch05', 'class-8-maths-number-play-sample-paper', {
     heading: 'Class 8 Maths sample paper: Number Play',
@@ -140,7 +140,7 @@ export const paperDetails: PaperDetail[] = [
     sections: CHAPTER_SECTIONS,
     answersNote: CHAPTER_ANSWERS,
     sourceNote: 'Concept reference: NCERT Class 8 Mathematics, Ganita Prakash, Chapter 5: Number Play. Questions and model answers are original Evater practice material, not an official NCERT paper or marking scheme.',
-    studyGuide: { label: 'Read the Number Play study guide', href: '/blog/class-8-maths-number-play-study-resources/' },
+    studyGuide: { label: 'Read the Number Play study guide', href: '/blog/ncert-class-8-maths-number-play-study-guide/' },
   }),
   detail('maths-ch06', 'class-8-maths-we-distribute-yet-things-multiply-sample-paper', {
     heading: 'Class 8 Maths sample paper: We Distribute, Yet Things Multiply',

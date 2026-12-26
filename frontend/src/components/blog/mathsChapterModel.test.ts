@@ -39,7 +39,7 @@ describe('Power Play and Area', () => {
   expect((6+10)*5/2*100).toBe(4000)
  })
  it('has original full guides, qualified source and no direct unverified concept targets', () => {
-  expect(mathsChapterGuides).toHaveLength(2)
+  expect(mathsChapterGuides).toHaveLength(4)
   expect(new Set(blogPosts.map(p=>p.id)).size).toBe(blogPosts.length)
   expect(new Set(blogPosts.map(p=>p.slug)).size).toBe(blogPosts.length)
   mathsChapterGuides.forEach(p=>{
