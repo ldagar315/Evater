@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { UserProfile } from '../types'
+import { readAttribution } from '../lib/attribution'
 import { BYPASS_AUTH, buildDevProfile, logAuthBypassWarning } from '../lib/auth/devBypass'
 
 export function useProfile(userId: string | undefined) {
@@ -64,6 +65,9 @@ export function useProfile(userId: string | undefined) {
       const { data: { user } } = await supabase.auth.getUser()
       
       const meta = (user?.user_metadata ?? {}) as Record<string, unknown>
+      // Email signups carry the campaign in metadata; a Google sign-in never
+      // hits the signup form, so fall back to what the browser remembered.
+      const remembered = readAttribution()
 
       const profilePayload = {
         user_name: profileData.name || profileData.user_name, // Use name as user_name
@@ -80,6 +84,13 @@ export function useProfile(userId: string | undefined) {
         guardian_consent_name: (meta.guardian_consent_name as string | undefined) ?? null,
         guardian_consent_email: (meta.guardian_consent_email as string | undefined) ?? null,
         guardian_consent_version: (meta.guardian_consent_version as string | undefined) ?? null,
+        // Campaign parameters captured from the link that brought the visitor,
+        // so a signup can be traced back to the Short or the email.
+        utm_source: (meta.utm_source as string | undefined) ?? remembered.utm_source ?? null,
+        utm_medium: (meta.utm_medium as string | undefined) ?? remembered.utm_medium ?? null,
+        utm_campaign: (meta.utm_campaign as string | undefined) ?? remembered.utm_campaign ?? null,
+        utm_content: (meta.utm_content as string | undefined) ?? remembered.utm_content ?? null,
+        utm_term: (meta.utm_term as string | undefined) ?? remembered.utm_term ?? null,
       }
 
       console.log('Creating profile with payload:', profilePayload)
