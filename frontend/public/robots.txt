@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://evater.xyz/sitemap.xml
+Sitemap: https://evater.xyz/sitemap-pages.xml
