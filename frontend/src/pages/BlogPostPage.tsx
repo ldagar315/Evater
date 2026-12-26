@@ -278,6 +278,8 @@ export function BlogPostPage() {
             {post.slug === 'class-8-maths-algebra-play-study-resources' && <NumberPyramid />}
               <Markdown components={markdownComponents}>{articleContent}</Markdown>
             {post.slug === 'class-8-maths-quadrilaterals-study-resources' && <QuadrilateralAngles />}
+            {post.slug === 'ncert-class-8-maths-quadrilaterals-study-guide' && <QuadrilateralAngles />}
+            {post.slug === 'ncert-class-8-maths-number-play-study-guide' && <NumberPyramid />}
             </div>
               {post.slug === 'ncert-class-8-maths-story-of-numbers-study-guide' && <NumberStoryVisual />}
 
