@@ -36,6 +36,8 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default:
 const QuestionBankPracticePage = lazy(() => import('./pages/QuestionBankPracticePage').then((m) => ({ default: m.QuestionBankPracticePage })))
 const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })))
 const DailyPaperPage = lazy(() => import('./pages/DailyPaperPage').then((m) => ({ default: m.DailyPaperPage })))
+const DailyPaperPublicPage = lazy(() => import('./pages/DailyPaperPublicPage').then((m) => ({ default: m.DailyPaperPublicPage })))
+const DailyPapersIndexPage = lazy(() => import('./pages/DailyPapersIndexPage').then((m) => ({ default: m.DailyPapersIndexPage })))
 const LeagueInfoPage = lazy(() => import('./pages/LeagueInfoPage').then((m) => ({ default: m.LeagueInfoPage })))
 const QuestionTypePreviewPage = lazy(() => import('./pages/QuestionTypePreviewPage').then((m) => ({ default: m.QuestionTypePreviewPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
@@ -183,6 +185,8 @@ function AppRoutes() {
           <Route path="/papers" element={<PapersPage />} />
           <Route path="/papers/class-8-maths" element={<PapersPage collectionKey="maths" />} />
           <Route path="/papers/class-8-science" element={<PapersPage collectionKey="science" />} />
+          <Route path="/papers/daily" element={<DailyPapersIndexPage />} />
+          <Route path="/papers/daily/:paperSlug" element={<DailyPaperPublicPage />} />
           <Route path="/papers/:paperSlug" element={<PaperDetailPage />} />
           <Route path="/privacy" element={<Navigate to="/about/#privacy" replace />} />
           <Route path="/terms" element={<Navigate to="/about/#terms" replace />} />
