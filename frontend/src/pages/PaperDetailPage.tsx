@@ -144,7 +144,7 @@ export function PaperDetailPage() {
 
           {practicePath && <section aria-labelledby="online-practice" className="mt-10 rounded-2xl border border-primary-100 bg-primary-50 p-6">
             <h2 id="online-practice" className="text-xl font-bold">Try online practice</h2>
-            <p className="mt-3 text-sm leading-7 text-neutral-600">{paper.format === 'mixed' ? 'Choose a Class 8 subject and chapter for a separate online session.' : `Open practice setup for ${paper.title}. Check the chapter, choose a mode, then start when you are ready.`} Sign in to practise. Online questions are separate from this PDF; your PDF answers are not uploaded or graded here.</p>
+            <p className="mt-3 text-sm leading-7 text-neutral-600">{paper.format === 'mixed' ? 'Choose a Class 8 subject and chapter for a separate online session.' : `Open practice setup for ${paper.title}. Check the chapter, choose a mode, then start when you are ready.`} No account needed to start: you can answer straight away and keep the results later. Online questions are separate from this PDF; your PDF answers are not uploaded or graded here.</p>
             <Link to={practicePath} className={`mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800 ${buttonFocus}`}>
               {paper.format === 'mixed' ? 'Choose online practice' : 'Set up chapter practice'} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
