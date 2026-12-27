@@ -172,7 +172,10 @@ function AppRoutes() {
       <div className="flex-1">
         <Routes>
           {/* Public routes */}
-          <Route path="/" element={!user ? <LandingPage /> : <Navigate to="/home" replace />} />
+          {/* An anonymous practice session is not an account: a visitor who has
+              tried one paper must still see the pitch when they type the
+              domain, not a profile form. */}
+          <Route path="/" element={!user || isAnonymous ? <LandingPage /> : <Navigate to="/home" replace />} />
           <Route path="/blog" element={<BlogPage />} />
           {import.meta.env.DEV && ReviewedContentPreviewPage && <Route path="/reviewed-content/:slug?" element={<ReviewedContentPreviewPage />} />}
           <Route path="/blog/:slug" element={<BlogPostPage />} />
