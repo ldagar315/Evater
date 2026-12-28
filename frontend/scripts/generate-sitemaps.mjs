@@ -42,18 +42,22 @@ for (const match of dailyModule.matchAll(/"slug":\s*"([^"]+)"[\s\S]{0,400}?"date
 
 // One pass over the content files, so each slug knows which files mention it.
 const contentFiles = []
-for (const dir of ['src/data', 'src/data/mathsGuides', 'src/pages', 'src/components']) {
+function collect(dir, depth = 0) {
   const abs = resolve(root, dir)
   let entries = []
   try {
     entries = readdirSync(abs, { withFileTypes: true })
   } catch {
-    continue
+    return
   }
   for (const entry of entries) {
     if (entry.isFile() && /\.(ts|tsx|md)$/.test(entry.name)) contentFiles.push(`frontend/${dir}/${entry.name}`)
+    else if (entry.isDirectory() && depth < 2) collect(`${dir}/${entry.name}`, depth + 1)
   }
 }
+// Guide bodies live in subdirectories too (src/data/scienceFurtherGuides,
+// src/data/mathsGuides); missing them dated a guide from its metadata file.
+for (const dir of ['src/data', 'src/pages', 'src/components']) collect(dir)
 const contents = new Map(contentFiles.map((file) => [file, readFileSync(resolve(repo, file), 'utf8')]))
 
 const staticPages = {
@@ -110,7 +114,18 @@ for (const url of urls) {
       if (!mentioning.includes(extra)) mentioning.push(extra)
     }
   }
-  const date = lastCommitDate(mentioning.length ? mentioning : ['frontend/src/App.tsx'])
+  // A guide's body is often a markdown file that never repeats its own slug.
+  // Any markdown imported by the file that defines the entry is part of the page.
+  const extraSources = []
+  for (const file of mentioning) {
+    const text = contents.get(file) || ''
+    for (const candidate of contentFiles) {
+      if (!candidate.endsWith('.md')) continue
+      const base = candidate.split('/').pop().replace(/\.md$/, '')
+      if (base.length > 4 && text.includes(base)) extraSources.push(candidate)
+    }
+  }
+  const date = lastCommitDate([...(mentioning.length ? mentioning : ['frontend/src/App.tsx']), ...extraSources])
   date ? results.push([url, date]) : unresolved.push(url)
 }
 
