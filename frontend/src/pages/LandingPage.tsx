@@ -1,5 +1,7 @@
 import { ArrowRight, BookOpen, Brain, CheckCircle2, ChevronRight, CircleDot, Lightbulb, MessageCircle, PenLine, Quote, RotateCcw, Sparkles, Star, Target, Trophy, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { latestDueDailyPaper } from '../data/dailyPaperGuides'
+import { dailyPaperPath, formatPaperDate } from '../data/dailyPapers'
 import { useAuthContext } from '../contexts/AuthContext'
 import { BlogSection } from '../components/blog/BlogSection'
 import { Footer } from '../components/layout/Footer'
@@ -51,6 +53,8 @@ const learningPillars = [
     description: 'Use each practice session to decide what to review, what to retry, and when you are ready to move on.',
   },
 ]
+
+const todaysPaper = latestDueDailyPaper()
 
 const focusAreas = ['Class 8 practice', 'Maths & Science', 'Chapter revision', 'Exam preparation']
 
@@ -234,6 +238,9 @@ export function LandingPage() {
                 <span key={area} className="rounded-full border border-neutral-200 bg-cream px-3.5 py-1.5 text-sm font-bold text-neutral-700">{area}</span>
               ))}
             </div>
+          </div>
+          <div className="mx-auto max-w-7xl px-4 pb-5 sm:px-6 lg:px-8">
+            <p className="text-sm font-semibold text-neutral-600">One Class 8 paper is published every day: {todaysPaper ? <Link to={dailyPaperPath(todaysPaper)} className="font-bold text-primary-700 hover:underline">today's paper, {formatPaperDate(todaysPaper.date)}</Link> : <Link to="/papers/daily/" className="font-bold text-primary-700 hover:underline">the daily paper index</Link>}.</p>
           </div>
         </section>
 
