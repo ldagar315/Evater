@@ -10,6 +10,18 @@ interface State {
   errorInfo?: ErrorInfo
 }
 
+// A deploy replaces the hashed chunks. A page loaded just before it can ask for
+// a chunk that no longer exists, and the import fails with one of these. That is
+// a stale page, not a broken one, so it gets one reload rather than an error.
+const CHUNK_RETRY_KEY = 'evater.chunk-retry'
+
+export function isChunkLoadError(error: Error): boolean {
+  const message = `${error.name}: ${error.message}`
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [A-Za-z0-9_-]+ failed|Loading CSS chunk|is not a valid JavaScript MIME type/i.test(
+    message,
+  )
+}
+
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props)
@@ -20,8 +32,34 @@ export class ErrorBoundary extends Component<Props, State> {
     return { hasError: true, error }
   }
 
+  componentDidMount() {
+    // The page rendered, so any earlier retry has done its job.
+    try {
+      window.sessionStorage.removeItem(CHUNK_RETRY_KEY)
+    } catch {
+      // Storage can be unavailable; the retry guard simply will not persist.
+    }
+  }
+
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Error caught by boundary:', error, errorInfo)
+
+    if (isChunkLoadError(error)) {
+      let alreadyRetried = false
+      try {
+        alreadyRetried = window.sessionStorage.getItem(CHUNK_RETRY_KEY) === '1'
+        if (!alreadyRetried) window.sessionStorage.setItem(CHUNK_RETRY_KEY, '1')
+      } catch {
+        // Without storage we cannot tell a retry from a first failure, so we do
+        // not reload: a loop is worse than one dead page.
+        alreadyRetried = true
+      }
+      if (!alreadyRetried) {
+        window.location.reload()
+        return
+      }
+    }
+
     this.setState({ error, errorInfo })
   }
 
