@@ -1,3 +1,5 @@
+import { dailyPapers, type DailyPaper } from './dailyPapers'
+
 // Study guides that exist today, keyed by chapter slug. A daily paper links to
 // its chapter guide only when one exists, so a public page never points at a
 // guide that has not been written yet.
@@ -24,4 +26,37 @@ export const chapterGuidePaths: Record<string, string> = {
 
 export function chapterPaperPath(subject: string, chapterSlug: string): string {
   return `/papers/class-8-${subject.toLowerCase()}-${chapterSlug}-sample-paper`
+}
+
+// The school's calendar day, not the build machine's. A daily paper becomes
+// public on its own date and the sitemap uses the same rule.
+export function schoolToday(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now)
+}
+
+function newestFirst(a: DailyPaper, b: DailyPaper): number {
+  return a.date < b.date ? 1 : a.date > b.date ? -1 : 0
+}
+
+export function latestDueDailyPaper(now: Date = new Date()): DailyPaper | undefined {
+  const today = schoolToday(now)
+  return [...dailyPapers].filter((paper) => paper.date <= today).sort(newestFirst)[0]
+}
+
+// The most recent daily paper on the chapter a guide covers, so a guide can
+// link forward to it. Undefined for guides whose chapter has no paper yet.
+export function latestDailyPaperForGuide(guidePath: string, now: Date = new Date()): DailyPaper | undefined {
+  const today = schoolToday(now)
+  const chapters = Object.entries(chapterGuidePaths)
+    .filter(([, path]) => path === guidePath)
+    .map(([slug]) => slug)
+  if (chapters.length === 0) return undefined
+  return [...dailyPapers]
+    .filter((paper) => chapters.includes(paper.chapterSlug) && paper.date <= today)
+    .sort(newestFirst)[0]
 }
