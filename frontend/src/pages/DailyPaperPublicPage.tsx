@@ -4,6 +4,7 @@ import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
 import { Seo } from '../components/seo/Seo'
 import { dailyPaperPath, formatPaperDate, getDailyPaper } from '../data/dailyPapers'
+import { isDueOn } from '../lib/dailyPaperDate'
 import { chapterGuidePaths, chapterPaperPath } from '../data/dailyPaperGuides'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -13,7 +14,8 @@ export function DailyPaperPublicPage() {
   const { paperSlug } = useParams()
   const paper = getDailyPaper(paperSlug)
 
-  if (!paper) return <NotFoundPage />
+  // A paper dated after today in India does not exist publicly yet.
+  if (!paper || !isDueOn(paper.date)) return <NotFoundPage />
 
   const prettyDate = formatPaperDate(paper.date)
   const guidePath = chapterGuidePaths[paper.chapterSlug]

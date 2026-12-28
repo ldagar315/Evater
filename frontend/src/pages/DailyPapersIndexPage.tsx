@@ -4,11 +4,13 @@ import { Footer } from '../components/layout/Footer'
 import { Seo } from '../components/seo/Seo'
 import { dailyPaperPath, dailyPapers, formatPaperDate } from '../data/dailyPapers'
 import { chapterGuidePaths, chapterPaperPath } from '../data/dailyPaperGuides'
+import { isDueOn } from '../lib/dailyPaperDate'
 
 export function DailyPapersIndexPage() {
-  const byDate = [...dailyPapers].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+  const due = dailyPapers.filter((paper) => isDueOn(paper.date))
+  const byDate = [...due].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
 
-  const byChapter = new Map<string, typeof dailyPapers>()
+  const byChapter = new Map<string, typeof due>()
   for (const paper of byDate) {
     const key = `${paper.subject} · ${paper.chapterTitle}`
     const list = byChapter.get(key) || []
@@ -21,7 +23,7 @@ export function DailyPapersIndexPage() {
     <div className="min-h-screen bg-cream">
       <Seo
         title="Class 8 daily practice papers, every day since December 2026 | Evater"
-        description={`Every Evater Class 8 daily paper, ${dailyPapers.length} so far, listed by date and by chapter. Free to attempt, no account needed, answers held back.`}
+        description={`Every Evater Class 8 daily paper, ${due.length} so far, listed by date and by chapter. Free to attempt, no account needed, answers held back.`}
         path="/papers/daily"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -41,7 +43,7 @@ export function DailyPapersIndexPage() {
 
         <h1 className="mt-6 text-2xl font-bold text-dark sm:text-3xl">Daily practice papers</h1>
         <p className="mt-3 text-base leading-7 text-neutral-600">
-          One Class 8 paper every day, {dailyPapers.length} published so far. Each one is free to attempt, needs no account, and
+          One Class 8 paper every day, {due.length} published so far. Each one is free to attempt, needs no account, and
           keeps its answers off the page so the attempt is honest. New papers are added here on the day they publish.
         </p>
 
