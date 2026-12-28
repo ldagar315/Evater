@@ -20,8 +20,6 @@ const PRERENDER_ROUTES = [
   '/papers/daily/class-8-science-invisible-living-world-2026-12-26',
   '/papers/daily/class-8-maths-square-and-cube-2026-12-27',
   '/papers/daily/class-8-science-pressure-winds-storms-2026-12-28',
-  '/papers/daily/class-8-maths-number-play-2026-12-29',
-  '/papers/daily/class-8-science-electricity-magnetic-heating-2026-12-30',
   '/papers/class-8-maths',
   '/papers/class-8-science',
   '/blog',
