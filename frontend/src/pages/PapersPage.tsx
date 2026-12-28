@@ -36,6 +36,7 @@ export function PapersPage({ collectionKey = 'all' }: { collectionKey?: PaperCol
         <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{collection.heading}</h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-neutral-600">{collection.intro}</p>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-neutral-600"><span>Printable PDFs</span><span>Answers included</span><span>No sign-in needed</span></div>
+        <p className="mt-4 text-sm leading-7 text-neutral-600">Or attempt the paper of the day online: <Link to="/papers/daily" className="font-semibold text-primary-700 hover:underline">every daily paper by date and by chapter</Link>.</p>
       </div>
 
       <nav aria-label="Paper collections" className="mt-7 flex flex-wrap gap-2">{Object.entries(paperCollections).map(([key, item]) => <Link key={key} to={item.path} aria-current={key === collectionKey ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-xl border px-4 py-2 text-sm font-bold ${key === collectionKey ? 'border-primary-700 bg-primary-700 text-white' : 'border-neutral-200 bg-white text-primary-800 hover:bg-primary-50'}`}>{item.label}</Link>)}</nav>
