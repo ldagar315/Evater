@@ -3,6 +3,7 @@ import power from './mathsGuides/power-play.md?raw'
 import area from './mathsGuides/area.md?raw'
 import quadrilaterals from './mathsGuides/quadrilaterals.md?raw'
 import numberplay from './mathsGuides/number-play.md?raw'
+import fractions from './mathsGuides/fractions-in-disguise.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -107,5 +108,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": numberplay
+},
+{
+  "id": "26",
+  "title": "Class 8 Fractions in Disguise: Same Number, Different Clothes",
+  "slug": "ncert-class-8-maths-fractions-in-disguise-study-guide",
+  "excerpt": "See why equivalent fractions are one number, compare and calculate without the usual mistakes, and move between fractions, decimals, percentages and ratios.",
+  "featured_image": "/blog/diagrams/20-resource-numbers-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Fractions"
+  ],
+  "published_date": "2026-12-28",
+  "read_time": 8,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Fractions in Disguise: Same Number, Different Clothes",
+    "meta_description": "Why equivalent fractions are one number, how to compare, add, multiply and divide them without the usual errors, and how percentages, decimals and ratios are the same quantity."
+  }
+,
+  "content": fractions
 },
 ]
