@@ -31,7 +31,12 @@ function assertNoAnswers(value, path = '') {
 }
 assertNoAnswers(raw)
 
+// A paper dated after today in India is not public yet: it must not enter the
+// module, the prerender list or the sitemaps until its day arrives.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+
 const papers = raw
+  .filter((paper) => paper.date <= today)
   .map((paper) => ({
     slug: paper.slug,
     title: paper.title,
@@ -102,3 +107,38 @@ export function formatPaperDate(date: string): string {
 
 writeFileSync(out, file)
 console.log(`wrote ${out}: ${papers.length} papers, ${papers.reduce((sum, p) => sum + p.questions.length, 0)} questions`)
+
+// Keep the sitemaps and the prerender list in step with the module, so nobody
+// has to remember to run a second command the day they publish a paper.
+const root = resolve(new URL('..', import.meta.url).pathname)
+const newest = papers.length ? papers[papers.length - 1].date : today
+
+function syncSitemap(relPath) {
+  const path = resolve(root, relPath)
+  let text = readFileSync(path, 'utf8')
+  text = text.replace(/\n?  <url><loc>https:\/\/evater\.xyz\/papers\/daily[^<]*<\/loc><lastmod>[^<]*<\/lastmod><\/url>/g, '')
+  const entries = [`  <url><loc>https://evater.xyz/papers/daily/</loc><lastmod>${newest}</lastmod></url>`]
+  for (const paper of [...papers].sort((a, b) => (a.date < b.date ? 1 : -1))) {
+    entries.push(`  <url><loc>https://evater.xyz/papers/daily/${paper.slug}/</loc><lastmod>${paper.date}</lastmod></url>`)
+  }
+  text = text.replace('</urlset>', `${entries.join('\n')}\n</urlset>`)
+  writeFileSync(path, text)
+  console.log(`synced ${relPath}: ${entries.length} daily entries`)
+}
+
+function syncPrerender() {
+  const path = resolve(root, 'vite.config.ts')
+  let text = readFileSync(path, 'utf8')
+  const block = `  '/papers/daily',\n${[...papers].map((paper) => `  '/papers/daily/${paper.slug}',`).join('\n')}\n`
+  const pattern = /  '\/papers\/daily',\n(?:  '\/papers\/daily\/[^\n]*\n)*/
+  if (!pattern.test(text)) {
+    console.warn('vite.config.ts: no daily block found, prerender list unchanged')
+  } else {
+    writeFileSync(path, text.replace(pattern, block))
+    console.log(`synced vite.config.ts: ${papers.length + 1} daily routes`)
+  }
+}
+
+syncSitemap('public/sitemap.xml')
+syncSitemap('public/sitemap-pages.xml')
+syncPrerender()
