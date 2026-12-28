@@ -11,6 +11,15 @@ describe('public page URL convention', () => {
     expect(publicPagePath('/papers/daily')).toBe('/papers/daily/')
     expect(publicPagePath('/papers/daily/')).toBe('/papers/daily/')
   })
+  it('keeps a daily paper page on the URL that serves it', () => {
+    const slug = '/papers/daily/class-8-science-forces-2026-12-25'
+    expect(publicPagePath(slug)).toBe(slug + '/')
+    expect(publicPagePath(slug + '/')).toBe(slug + '/')
+    // the chapter paper route is not a directory index and must not change
+    expect(publicPagePath('/papers/class-8-science-exploring-forces-sample-paper')).toBe(
+      '/papers/class-8-science-exploring-forces-sample-paper',
+    )
+  })
   it('preserves category parameters and About section fragments', () => {
     expect(publicPagePath('/blog?category=study-skills')).toBe('/blog/?category=study-skills')
     expect(publicPagePath('/about#privacy')).toBe('/about/#privacy')
