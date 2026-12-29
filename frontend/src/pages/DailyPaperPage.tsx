@@ -133,7 +133,7 @@ export function DailyPaperPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 pb-40 sm:py-14 sm:pb-32">
+    <main className="mx-auto max-w-3xl px-4 py-10 pb-24 sm:py-14 sm:pb-20">
       <section className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-600">
           {result ? 'Marked paper' : "Today's paper"}
