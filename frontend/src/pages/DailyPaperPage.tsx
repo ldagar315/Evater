@@ -68,7 +68,17 @@ export function DailyPaperPage() {
             const previous = savedBody?.submission
             if (previous && !cancelled) {
               setAnswers(previous.answers ?? {})
-              setRestoredAt(previous.submitted_at || 'today')
+              const submittedAt = previous.submitted_at
+                ? new Date(previous.submitted_at).toLocaleString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    timeZone: 'Asia/Kolkata',
+                  })
+                : 'earlier today'
+              setRestoredAt(submittedAt)
               setResult({
                 submission_id: previous.submission_id,
                 awarded_marks: previous.awarded_marks,
