@@ -133,7 +133,7 @@ export function DailyPaperPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <main className="mx-auto max-w-3xl px-4 py-10 pb-40 sm:py-14 sm:pb-32">
       <section className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-600">
           {result ? 'Marked paper' : "Today's paper"}
@@ -244,17 +244,18 @@ export function DailyPaperPage() {
         })}
       </ol>
 
-      {!result && (
+      {!result && answeredCount === 0 && (
+        <p className="mt-6 rounded-2xl border border-neutral-200 bg-white p-4 text-sm text-neutral-600">
+          Answer at least one question to submit the paper. Your marks appear here as soon as you submit.
+        </p>
+      )}
+
+      {!result && answeredCount > 0 && (
         <div className="sticky bottom-4 mt-6 rounded-2xl border border-neutral-200 bg-white p-4 shadow-lg">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm text-neutral-600">
-                {answeredCount} of {questions.length} answered
-              </p>
-              {answeredCount === 0 && (
-                <p className="mt-1 text-sm text-neutral-500">Answer at least one question to submit.</p>
-              )}
-            </div>
+            <p className="text-sm text-neutral-600">
+              {answeredCount} of {questions.length} answered
+            </p>
             <button
               type="button"
               onClick={submit}
