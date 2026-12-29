@@ -3,6 +3,7 @@
 Two endpoints:
 
     GET  /api/v1/sample-papers/today      the published paper, without the answer key
+    GET  /api/v1/sample-papers/{id}/submission  the caller's own saved answers and marks
     POST /api/v1/sample-papers/{id}/submit  mark the answers and return the marks
 
 The answer key never leaves the backend: the paper read selects question columns
@@ -81,6 +82,19 @@ class MarkedPaperResponse(BaseModel):
     tokens: Dict[str, Optional[int]] = Field(default_factory=dict)
 
 
+class SavedSubmission(BaseModel):
+    submission_id: str
+    answers: Dict[str, str] = Field(default_factory=dict)
+    awarded_marks: float
+    total_marks: int
+    submitted_at: str
+    marks: List[QuestionMarkResponse] = Field(default_factory=list)
+
+
+class SavedSubmissionResponse(BaseModel):
+    submission: Optional[SavedSubmission] = None
+
+
 def _today_paper_row() -> Optional[Dict[str, Any]]:
     service = create_supabase_service_client()
     result = (
@@ -113,6 +127,47 @@ def get_today_paper(auth: AuthContext = Depends(require_user)) -> TodayPaperResp
     return TodayPaperResponse(
         paper=SamplePaper(**paper),
         questions=[SamplePaperQuestion(**q) for q in (questions.data or [])],
+    )
+
+
+@router.get("/sample-papers/{paper_id}/submission", response_model=SavedSubmissionResponse)
+def get_saved_submission(
+    paper_id: str,
+    auth: AuthContext = Depends(require_user),
+) -> SavedSubmissionResponse:
+    """The caller's own submission for this paper, so a reload can restore it.
+
+    Answers and marks only. The answer key is not read here.
+    """
+    service = create_supabase_service_client()
+    rows = (
+        service.table("sample_paper_submissions")
+        .select("id,answers,status,total_marks,awarded_marks,submitted_at")
+        .eq("paper_id", paper_id)
+        .eq("user_id", auth.user.id)
+        .limit(1)
+        .execute()
+    ).data or []
+    if not rows:
+        return SavedSubmissionResponse(submission=None)
+
+    submission = rows[0]
+    marks = (
+        service.table("sample_paper_marks")
+        .select("question_id,awarded,max_marks,feedback,criteria_hit")
+        .eq("submission_id", submission["id"])
+        .execute()
+    ).data or []
+    answers = submission.get("answers") or {}
+    return SavedSubmissionResponse(
+        submission=SavedSubmission(
+            submission_id=submission["id"],
+            answers={str(key): str(value) for key, value in answers.items()},
+            awarded_marks=float(submission.get("awarded_marks") or 0),
+            total_marks=int(submission.get("total_marks") or 0),
+            submitted_at=str(submission.get("submitted_at") or ""),
+            marks=[QuestionMarkResponse(**mark) for mark in marks],
+        )
     )
 
 

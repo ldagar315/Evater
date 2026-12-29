@@ -47,6 +47,7 @@ export function DailyPaperPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [result, setResult] = useState<MarkedPaper | null>(null)
+  const [restoredAt, setRestoredAt] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -58,6 +59,25 @@ export function DailyPaperPage() {
         if (cancelled) return
         setPaper(data.paper ?? null)
         setQuestions(data.questions ?? [])
+        // A reload must not wipe a marked attempt. If this student already
+        // submitted today's paper, bring the answers and marks back and say so.
+        if (data.paper?.id) {
+          const saved = await apiFetch(`${MODAL_API_URL}/api/v1/sample-papers/${data.paper.id}/submission`)
+          if (saved.ok) {
+            const savedBody = await saved.json()
+            const previous = savedBody?.submission
+            if (previous && !cancelled) {
+              setAnswers(previous.answers ?? {})
+              setRestoredAt(previous.submitted_at || 'today')
+              setResult({
+                submission_id: previous.submission_id,
+                awarded_marks: previous.awarded_marks,
+                total_marks: previous.total_marks,
+                marks: previous.marks ?? [],
+              })
+            }
+          }
+        }
       } catch (error) {
         if (!cancelled) setLoadError(error instanceof Error ? error.message : 'Could not load the paper.')
       } finally {
@@ -143,6 +163,15 @@ export function DailyPaperPage() {
           {questions.length} questions · {paper.total_marks} marks · about {paper.duration_minutes} minutes. Answer what
           you can, submit, and every answer comes back marked with what earned the marks.
         </p>
+        {restoredAt && result && (
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
+            <p className="text-sm font-semibold text-amber-900">Restored attempt</p>
+            <p className="mt-1 text-sm leading-6 text-amber-900">
+              You already submitted this paper, on {restoredAt}. Your saved answers and marks are back on this page
+              rather than a fresh blank paper.
+            </p>
+          </div>
+        )}
         {result && (
           <div className="mt-6 rounded-2xl bg-primary-50 px-5 py-4">
             <p className="text-3xl font-bold text-primary-700">
