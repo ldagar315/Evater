@@ -4,6 +4,7 @@ import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
 import { Seo } from '../components/seo/Seo'
 import { dailyPaperPath, formatPaperDate, getDailyPaper } from '../data/dailyPapers'
+import { attributionFields } from '../lib/attribution'
 import { isDueOn } from '../lib/dailyPaperDate'
 import { chapterGuidePaths, chapterPaperPath } from '../data/dailyPaperGuides'
 import { NotFoundPage } from './NotFoundPage'
@@ -21,6 +22,10 @@ export function DailyPaperPublicPage() {
   const guidePath = chapterGuidePaths[paper.chapterSlug]
   const chapterPath = chapterPaperPath(paper.subject, paper.chapterSlug)
   const practicePath = `/practice?subject=${encodeURIComponent(paper.subject.toLowerCase())}`
+  // Carry the campaign that brought this reader through to the graded paper, so
+  // a signup that starts on a paper page can still be traced back to its link.
+  const campaignQuery = new URLSearchParams(attributionFields()).toString()
+  const gradedPaperPath = campaignQuery ? `/papers/today?${campaignQuery}` : '/papers/today'
   const objectiveCount = paper.questions.filter((question) => question.type === 'objective').length
   const writtenCount = paper.questions.length - objectiveCount
   const heading = `Class ${paper.classLevel} ${paper.subject} daily paper, ${prettyDate}`
@@ -156,6 +161,20 @@ export function DailyPaperPublicPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section aria-labelledby="attempt-this" className="mt-8 rounded-2xl border border-primary-200 bg-primary-50 p-6">
+          <h2 id="attempt-this" className="text-lg font-bold text-dark">Attempt this paper and get it marked</h2>
+          <p className="mt-2 text-sm leading-7 text-neutral-700">
+            The same {paper.questions.length} questions, marked as soon as you submit, with feedback on every answer and
+            the marks for each one. It takes about {paper.minutes} minutes and needs no account.
+          </p>
+          <Link
+            to={gradedPaperPath}
+            className={`mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800 ${buttonFocus}`}
+          >
+            Open today&apos;s paper <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </section>
 
         <section aria-labelledby="more-papers" className="mt-10 border-t border-neutral-200 pt-6">
