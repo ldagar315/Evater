@@ -1972,6 +1972,331 @@ export const dailyPapers: DailyPaper[] = [
         "marks": 3
       }
     ]
+  },
+  {
+    "slug": "class-8-maths-number-play-2026-12-29",
+    "title": "Class 8 Maths sample paper: Number Play",
+    "date": "2026-12-29",
+    "classLevel": 8,
+    "subject": "Maths",
+    "marks": 24,
+    "minutes": 45,
+    "chapterSlug": "number-play",
+    "chapterTitle": "Number Play",
+    "questions": [
+      {
+        "position": 1,
+        "type": "objective",
+        "text": "The three-digit number 3_4 has a missing middle digit. Which digit makes it divisible by 9?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "1"
+          },
+          {
+            "id": "B",
+            "text": "2"
+          },
+          {
+            "id": "C",
+            "text": "3"
+          },
+          {
+            "id": "D",
+            "text": "6"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "type": "objective",
+        "text": "Kaprekar routine applied to 3524 reaches 6174. What does the routine produce at the next step, starting from 6174?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "7641"
+          },
+          {
+            "id": "B",
+            "text": "1467"
+          },
+          {
+            "id": "C",
+            "text": "6174"
+          },
+          {
+            "id": "D",
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "type": "objective",
+        "text": "How many three-digit palindromes are there?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "90"
+          },
+          {
+            "id": "B",
+            "text": "100"
+          },
+          {
+            "id": "C",
+            "text": "81"
+          },
+          {
+            "id": "D",
+            "text": "45"
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "type": "objective",
+        "text": "Which of these numbers is divisible by 11?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "3451"
+          },
+          {
+            "id": "B",
+            "text": "3512"
+          },
+          {
+            "id": "C",
+            "text": "3612"
+          },
+          {
+            "id": "D",
+            "text": "3421"
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "type": "objective",
+        "text": "What is the sum of the digits of the smallest four-digit palindrome?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "1"
+          },
+          {
+            "id": "B",
+            "text": "4"
+          },
+          {
+            "id": "C",
+            "text": "2"
+          },
+          {
+            "id": "D",
+            "text": "11"
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "type": "objective",
+        "text": "A sequence built by adding the two previous terms starts 1, 2, 3, 5, 8. What is the next term?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "13"
+          },
+          {
+            "id": "B",
+            "text": "11"
+          },
+          {
+            "id": "C",
+            "text": "12"
+          },
+          {
+            "id": "D",
+            "text": "14"
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "type": "objective",
+        "text": "A two-digit number added to the number formed by reversing its digits is always divisible by which number?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "9"
+          },
+          {
+            "id": "B",
+            "text": "10"
+          },
+          {
+            "id": "C",
+            "text": "11"
+          },
+          {
+            "id": "D",
+            "text": "5"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "type": "objective",
+        "text": "Subtract 47 from 74. What is the difference?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "27"
+          },
+          {
+            "id": "B",
+            "text": "17"
+          },
+          {
+            "id": "C",
+            "text": "37"
+          },
+          {
+            "id": "D",
+            "text": "9"
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "type": "objective",
+        "text": "A three by three magic square uses the numbers 1 to 9 once each. What is the sum of each row?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "9"
+          },
+          {
+            "id": "B",
+            "text": "12"
+          },
+          {
+            "id": "C",
+            "text": "18"
+          },
+          {
+            "id": "D",
+            "text": "15"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "type": "objective",
+        "text": "Which of these numbers is not a palindrome?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "1221"
+          },
+          {
+            "id": "B",
+            "text": "1231"
+          },
+          {
+            "id": "C",
+            "text": "454"
+          },
+          {
+            "id": "D",
+            "text": "9009"
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "type": "objective",
+        "text": "At most how many steps of the Kaprekar routine does a four-digit number with at least two different digits need to reach 6174?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "3"
+          },
+          {
+            "id": "B",
+            "text": "10"
+          },
+          {
+            "id": "C",
+            "text": "7"
+          },
+          {
+            "id": "D",
+            "text": "4"
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "type": "objective",
+        "text": "Which digit replaces the box so that 5_72 is divisible by 9?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "4"
+          },
+          {
+            "id": "B",
+            "text": "3"
+          },
+          {
+            "id": "C",
+            "text": "5"
+          },
+          {
+            "id": "D",
+            "text": "6"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "type": "short",
+        "text": "Start with 472. Reverse the digits, subtract the smaller number from the larger, and repeat with each new answer until the number stops changing. Show three steps and state the number you reach.",
+        "marks": 3
+      },
+      {
+        "position": 14,
+        "type": "short",
+        "text": "A two-digit number has tens digit a and units digit b. Show using algebra that the number minus its reverse is always a multiple of 9.",
+        "marks": 3
+      },
+      {
+        "position": 15,
+        "type": "short",
+        "text": "Write down two palindromes greater than 100 that are divisible by 9, and explain how you checked each one.",
+        "marks": 3
+      },
+      {
+        "position": 16,
+        "type": "short",
+        "text": "Place the digits 1 to 9 once each in a three by three square so that every row, every column and both diagonals add to 15, with 5 in the centre. Write the completed square.",
+        "marks": 3
+      }
+    ]
   }
 ]
 
