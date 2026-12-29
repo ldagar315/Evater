@@ -5,6 +5,35 @@ import { AuthChangeEvent, AuthError, Session, User } from '@supabase/supabase-js
 import { supabase } from '../lib/supabase'
 import { supabaseConfigured } from '../lib/supabaseConfig'
 import { BYPASS_AUTH, DEV_USER, logAuthBypassWarning } from '../lib/auth/devBypass'
+import { attributionFields } from '../lib/attribution'
+
+// A Google sign-in creates the account on the provider round trip, so the app
+// only gets a chance to write the campaign parameters after the redirect comes
+// back. Only an account created moments ago is written: an existing account
+// that clicks a tagged link must not be relabelled to that campaign.
+const OAUTH_ATTRIBUTION_WINDOW_MS = 10 * 60 * 1000
+const oauthAttributionAttempted = new Set<string>()
+
+async function attachOAuthAttribution(user: User | null): Promise<void> {
+  try {
+    if (!user) return
+    if ((user as { is_anonymous?: boolean }).is_anonymous === true) return
+    const provider = user.app_metadata?.provider
+    if (!provider || provider === 'email') return
+    const meta = (user.user_metadata ?? {}) as Record<string, unknown>
+    if (meta.utm_campaign || meta.utm_source || meta.utm_medium || meta.utm_content || meta.utm_term) return
+    if (oauthAttributionAttempted.has(user.id)) return
+    const createdAt = Date.parse(user.created_at ?? '')
+    if (!Number.isFinite(createdAt) || Date.now() - createdAt > OAUTH_ATTRIBUTION_WINDOW_MS) return
+    const fields = attributionFields()
+    if (Object.keys(fields).length === 0) return
+    oauthAttributionAttempted.add(user.id)
+    const { error } = await supabase.auth.updateUser({ data: fields })
+    if (error) console.error('Attribution attach failed:', error)
+  } catch (err) {
+    console.error('Attribution attach failed:', err)
+  }
+}
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(BYPASS_AUTH ? DEV_USER : null)
@@ -60,6 +89,7 @@ export function useAuth() {
         if (mounted && current === revision) {
           if (result.user && accessToken) lastValidatedToken = accessToken
           setUser(result.user)
+          void attachOAuthAttribution(result.user)
           setError(result.error)
         }
       } catch {
