@@ -83,7 +83,7 @@ export function DailyPaperPage() {
   }
 
   const submit = async () => {
-    if (!paper || submitting) return
+    if (!paper || submitting || answeredCount === 0) return
     setSubmitting(true)
     setSubmitError(null)
     try {
@@ -247,13 +247,18 @@ export function DailyPaperPage() {
       {!result && (
         <div className="sticky bottom-4 mt-6 rounded-2xl border border-neutral-200 bg-white p-4 shadow-lg">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-neutral-600">
-              {answeredCount} of {questions.length} answered
-            </p>
+            <div>
+              <p className="text-sm text-neutral-600">
+                {answeredCount} of {questions.length} answered
+              </p>
+              {answeredCount === 0 && (
+                <p className="mt-1 text-sm text-neutral-500">Answer at least one question to submit.</p>
+              )}
+            </div>
             <button
               type="button"
               onClick={submit}
-              disabled={submitting}
+              disabled={submitting || answeredCount === 0}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
