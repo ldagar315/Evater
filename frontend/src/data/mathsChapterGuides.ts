@@ -9,6 +9,7 @@ import proportional1 from './mathsGuides/proportional-reasoning-1.md?raw'
 import proportional2 from './mathsGuides/proportional-reasoning-2.md?raw'
 import distribute from './mathsGuides/we-distribute-yet-things-multiply.md?raw'
 import geometric from './mathsGuides/exploring-some-geometric-themes.md?raw'
+import tales from './mathsGuides/tales-by-dots-and-lines.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -275,5 +276,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": geometric
+},
+{
+  "id": "32",
+  "title": "Class 8 Tales by Dots and Lines: Balance, Bar Models and Honest Graphs",
+  "slug": "ncert-class-8-maths-tales-by-dots-and-lines-study-guide",
+  "excerpt": "Keep an equation balanced by doing the same thing to both sides, draw the balance as bars, and read a graph by its axis rather than its shape.",
+  "featured_image": "/blog/diagrams/21-resource-data-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Data and graphs"
+  ],
+  "published_date": "2026-12-30",
+  "read_time": 9,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Tales by Dots and Lines: Balance, Bar Models and Honest Graphs",
+    "meta_description": "Keep an equation balanced by doing the same thing to both sides, draw the balance as bars, and read a graph by its axis rather than its shape."
+  }
+,
+  "content": tales
 },
 ]
