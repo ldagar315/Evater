@@ -7,6 +7,7 @@ import fractions from './mathsGuides/fractions-in-disguise.md?raw'
 import story from './mathsGuides/story-of-numbers.md?raw'
 import proportional1 from './mathsGuides/proportional-reasoning-1.md?raw'
 import proportional2 from './mathsGuides/proportional-reasoning-2.md?raw'
+import distribute from './mathsGuides/we-distribute-yet-things-multiply.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -219,5 +220,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": proportional2
+},
+{
+  "id": "30",
+  "title": "Class 8 We Distribute, Yet Things Multiply: Expanding, Special Products and Factorising",
+  "slug": "ncert-class-8-maths-we-distribute-yet-things-multiply-study-guide",
+  "excerpt": "Expand a product of two brackets without losing the cross terms, recognise the difference of two squares, and factorise back to the brackets.",
+  "featured_image": "/blog/diagrams/distribution-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Algebra"
+  ],
+  "published_date": "2026-12-30",
+  "read_time": 9,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 We Distribute, Yet Things Multiply: Expanding, Special Products and Factorising",
+    "meta_description": "Expand a product of two brackets without losing the cross terms, recognise the difference of two squares, and factorise back to the brackets."
+  }
+,
+  "content": distribute
 },
 ]
