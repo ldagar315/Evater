@@ -6,6 +6,8 @@ Doubling one side and leaving the other alone stretches the picture. That is the
 
 ## A ratio compares two quantities of the same kind
 
+**Watch:** [Ratio When Given One Quantity - Corbettmaths](https://www.youtube.com/watch?v=boFsvYAySo8). It works one quantity out from a ratio and a total; watch it, then read the section below for the reasoning behind it.
+
 Three cups of squash mixed with five cups of water is written 3:5. It is not a fraction of the drink and it is not a score out of anything. It is a comparison, and the order carries the meaning: 5:3 describes a different, weaker drink.
 
 Because both amounts are measured in cups, the unit cancels and the ratio has none. This is why a ratio can compare 3 cups with 5 cups but not 3 cups with 5 grams. Same kind of quantity first, then the comparison.
@@ -18,11 +20,15 @@ Rounding is a different operation and it loses the comparison. Writing 150:45 as
 
 ## Solving with a unit rate
 
+**Watch:** [Solving unit rates problem - Khan Academy](https://www.youtube.com/watch?v=Zm0KaIw-35k). It takes a rate apart into one unit; keep that move in mind for the two shop offers below.
+
 A car covers 180 km in 3 hours. In one hour it covers 60 km. In 7 hours it covers 420 km. The unit rate is the ratio reduced until the second term is 1, and once you have it you can answer any "how far in this many hours" question by multiplying.
 
 The same move answers "which is better value". A 750 g packet at ₹90 works out at ₹0.12 a gram. A 1 kg packet at ₹110 works out at ₹0.11 a gram. The second is cheaper for the same amount of food, and the comparison took one division each.
 
 ## Sharing, but not equally
+
+**Watch:** [Ratio sharing the total - Corbettmaths](https://www.youtube.com/watch?v=cflZnf9H5l4). It shares an amount in a given ratio; the part-to-part warning below is the part students usually miss.
 
 Share ₹1,200 in the ratio 3:5. Add the parts: 3 + 5 = 8. One part is 1,200 ÷ 8 = ₹150. The shares are 3 × 150 = ₹450 and 5 × 150 = ₹750, and they add back to ₹1,200.
 
@@ -55,8 +61,12 @@ Notice what the answer is not. It is not 250 × 8 = 2,000, which treats the eggs
 
 The picture-resizing idea in the first section is the model to hold in your head: change both sides by the same factor, or the shape breaks. Change one number in a question, predict what happens to the other, and say which factor you used before you calculate.
 
+An interactive model for this chapter is not published yet. When it is, it will sit here, and the rest of the page will not change.
+
 [Open the Evater chapter chooser](/practice), then choose Mathematics and Proportional Reasoning-1. Evater is free to try. The chooser includes this chapter, but its full question content and start-to-result journey were not verified for this article; this link is not a promise of an already certified concept-only test.
 
 ## Source and scope
 
 [NCERT Proportional Reasoning-1, Ganita Prakash Grade 8 Chapter 7](https://ncert.nic.in/textbook/pdf/hegp107.pdf) supports the chapter identity and its six sections: observing similarity in change, ratios, ratios in simplest form, problem solving with proportional reasoning, sharing but not equally, and unit conversions. Relevant chapter text was read. The examples, numbers and explanations here are original. This is a study guide, not an official NCERT answer key or a claim about exam weightage.
+
+The cover image is the fractions and percentages diagram, borrowed because there is no ratio cover yet. It should be replaced with one drawn for this chapter.
