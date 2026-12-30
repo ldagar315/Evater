@@ -132,6 +132,7 @@ const PRERENDER_ROUTES = [
   '/blog/ncert-class-8-maths-power-play-study-guide',
   '/blog/ncert-class-8-maths-number-play-study-guide',
   '/blog/ncert-class-8-maths-fractions-in-disguise-study-guide',
+  '/blog/ncert-class-8-maths-story-of-numbers-study-guide',
   '/blog/ncert-class-8-maths-quadrilaterals-study-guide',
   '/blog/ncert-class-8-maths-area-study-guide',
   '/blog/ncert-class-8-science-keeping-time-skies-study-guide',
