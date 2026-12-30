@@ -10,6 +10,7 @@ import proportional2 from './mathsGuides/proportional-reasoning-2.md?raw'
 import distribute from './mathsGuides/we-distribute-yet-things-multiply.md?raw'
 import geometric from './mathsGuides/exploring-some-geometric-themes.md?raw'
 import tales from './mathsGuides/tales-by-dots-and-lines.md?raw'
+import algebraPlay from './mathsGuides/algebra-play.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -303,5 +304,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": tales
+},
+{
+  "id": "33",
+  "title": "Class 8 Algebra Play: Number Tricks, Pyramids and Divisibility",
+  "slug": "ncert-class-8-maths-algebra-play-study-guide",
+  "excerpt": "Prove why a number trick always lands on the same answer, fill a number pyramid backwards, and see where the divisibility rules come from.",
+  "featured_image": "/blog/diagrams/20-resource-numbers-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Algebra"
+  ],
+  "published_date": "2026-12-30",
+  "read_time": 9,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Algebra Play: Number Tricks, Pyramids and Divisibility",
+    "meta_description": "Prove why a number trick always lands on the same answer, fill a number pyramid backwards, and see where the divisibility rules come from."
+  }
+,
+  "content": algebraPlay
 },
 ]
