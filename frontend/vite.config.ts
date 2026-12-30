@@ -135,6 +135,7 @@ const PRERENDER_ROUTES = [
   '/blog/ncert-class-8-maths-story-of-numbers-study-guide',
   '/blog/ncert-class-8-maths-proportional-reasoning-1-study-guide',
   '/blog/ncert-class-8-maths-proportional-reasoning-2-study-guide',
+  '/blog/ncert-class-8-maths-we-distribute-yet-things-multiply-study-guide',
   '/blog/ncert-class-8-maths-quadrilaterals-study-guide',
   '/blog/ncert-class-8-maths-area-study-guide',
   '/blog/ncert-class-8-science-keeping-time-skies-study-guide',
