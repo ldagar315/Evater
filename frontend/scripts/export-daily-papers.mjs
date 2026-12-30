@@ -121,6 +121,9 @@ function syncSitemap(relPath) {
   for (const paper of [...papers].sort((a, b) => (a.date < b.date ? 1 : -1))) {
     entries.push(`  <url><loc>https://evater.xyz/papers/daily/${paper.slug}/</loc><lastmod>${paper.date}</lastmod></url>`)
   }
+  if (!text.includes('</urlset>')) {
+    throw new Error(`${relPath} has no closing urlset, so it is not a urlset this script should write`)
+  }
   text = text.replace('</urlset>', `${entries.join('\n')}\n</urlset>`)
   writeFileSync(path, text)
   console.log(`synced ${relPath}: ${entries.length} daily entries`)
@@ -139,6 +142,9 @@ function syncPrerender() {
   }
 }
 
-syncSitemap('public/sitemap.xml')
+// Only sitemap-pages.xml carries the URL set. public/sitemap.xml is a
+// sitemapindex that points at it and has no urlset to append to, so it is
+// deliberately not synced here: generate-sitemaps.mjs owns its shape, and
+// writing daily rows into it would turn the index back into a duplicate list.
 syncSitemap('public/sitemap-pages.xml')
 syncPrerender()
