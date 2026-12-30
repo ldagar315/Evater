@@ -34,10 +34,6 @@ function gitDate(file) {
   }
 }
 
-const urls = []
-for (const match of readFileSync(resolve(root, pagesFile), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  if (!urls.includes(match[1])) urls.push(match[1])
-}
 
 // Daily paper dates come from the published row, not from the module's commit.
 const dailyDates = new Map()
@@ -105,6 +101,95 @@ function importedBody(file, slug) {
   }
   return `frontend/${out.join('/')}`
 }
+
+// The URL set is discovered from what defines the pages. The sitemap this
+// script writes is output, so it can never be its own input: reading it back
+// meant a new page could not enter the file unless someone typed its URL in.
+const discovered = new Map()
+function add(path, why) {
+  const url = `${site}${path}`
+  if (!discovered.has(url)) discovered.set(url, why)
+}
+
+for (const path of Object.keys(staticPages)) add(path === '/' ? '/' : `${path}/`, 'static route')
+
+const collectionsSource = readFileSync(resolve(root, 'src/data/paperCollections.ts'), 'utf8')
+for (const match of collectionsSource.matchAll(/path:\s*'([^']+)'/g)) add(match[1], 'paper collection')
+
+const detailsSource = readFileSync(resolve(root, 'src/data/paperDetails.ts'), 'utf8')
+// Each detail page is built by detail(paperId, slug, ...), so the slug is an
+// argument rather than a property.
+for (const match of detailsSource.matchAll(/detail\(\s*'[^']+',\s*'([^']+)'/g)) add(`/papers/${match[1]}/`, 'paper detail')
+
+for (const slug of dailyDates.keys()) add(`/papers/daily/${slug}/`, 'daily paper row')
+
+// Every guide module writes its entries with a slug; each one is a blog page.
+const guideModules = [
+  'blogPosts',
+  'mathsChapterGuides',
+  'scienceChapterGuides',
+  'scienceFurtherGuides',
+  'class6Guides',
+  'class7Guides',
+  'class9Guides',
+  'class10Guides',
+  'resourceGuides',
+]
+for (const module of guideModules) {
+  let text = ''
+  try {
+    text = readFileSync(resolve(root, `src/data/${module}.ts`), 'utf8')
+  } catch {
+    continue
+  }
+  for (const match of text.matchAll(/slug['"]?\s*:\s*['"]([^'"]+)['"]/g)) add(`/blog/${match[1]}/`, module)
+}
+
+// Some slugs are aliases that the host redirects (301) to the canonical page.
+// A sitemap lists the canonical URL, so an alias path is not a page of its own.
+// This reads public/_redirects so that adding a redirect there also keeps the
+// alias out of the sitemap, instead of quietly putting a 301 in it.
+const redirectSources = new Set()
+try {
+  for (const line of readFileSync(resolve(root, 'public/_redirects'), 'utf8').split('\n')) {
+    const parts = line.trim().split(/\s+/)
+    if (parts.length >= 3 && parts[0].startsWith('/') && parts[2] === '301') redirectSources.add(parts[0].replace(/\/$/, ''))
+  }
+} catch {
+  // no redirects file: nothing to exclude
+}
+const aliasUrls = [...discovered.keys()].filter((url) => redirectSources.has(url.replace(site, '').replace(/\/$/, '')))
+for (const url of aliasUrls) discovered.delete(url)
+
+const urls = [...discovered.keys()]
+
+// Standing check: the sitemap and the prerender list both describe the same
+// public pages, so a disagreement is a page a reader can reach and a crawler
+// cannot, or the other way round. This only reports; it never edits a route.
+let prerenderRoutes = []
+try {
+  const config = readFileSync(resolve(root, 'vite.config.ts'), 'utf8')
+  const list = (config.match(/const PRERENDER_ROUTES[\s\S]*?= \[([\s\S]*?)\n\];/) || [])[1] || ''
+  prerenderRoutes = [...list.matchAll(/'([^']+)'/g)].map((match) => match[1])
+} catch {
+  // no config to compare against
+}
+const prerenderSet = new Set(prerenderRoutes.map((route) => (route === '/' ? '/' : `${route.replace(/\/$/, '')}/`)))
+const sitemapSet = new Set(urls.map((url) => url.replace(site, '')))
+const prerenderedOnly = [...prerenderSet].filter((route) => !sitemapSet.has(route))
+const sitemapOnly = [...sitemapSet].filter((route) => !prerenderSet.has(route))
+const previousUrls = new Set(
+  [...readFileSync(resolve(root, pagesFile), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]),
+)
+const addedUrls = urls.filter((url) => !previousUrls.has(url))
+const removedUrls = [...previousUrls].filter((url) => !urls.includes(url))
+console.log(`discovered: ${urls.length}, in file before this run: ${previousUrls.size}`)
+console.log('new to the file:', addedUrls.join('\n') || 'none')
+console.log('no longer discovered:', removedUrls.join('\n') || 'none')
+console.log('alias paths left out:', aliasUrls.join('\n') || 'none')
+console.log(`prerender routes: ${prerenderSet.size}, sitemap: ${sitemapSet.size}`)
+console.log('prerendered but not in the sitemap:', prerenderedOnly.join('\n') || 'none')
+console.log('in the sitemap but not prerendered:', sitemapOnly.join('\n') || 'none')
 
 const results = []
 const unresolved = []
