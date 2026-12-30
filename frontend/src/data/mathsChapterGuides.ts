@@ -6,6 +6,7 @@ import numberplay from './mathsGuides/number-play.md?raw'
 import fractions from './mathsGuides/fractions-in-disguise.md?raw'
 import story from './mathsGuides/story-of-numbers.md?raw'
 import proportional1 from './mathsGuides/proportional-reasoning-1.md?raw'
+import proportional2 from './mathsGuides/proportional-reasoning-2.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -191,5 +192,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": proportional1
+},
+{
+  "id": "29",
+  "title": "Class 8 Proportional Reasoning-2: Maps, Three-Term Ratios and Inverse Proportion",
+  "slug": "ncert-class-8-maths-proportional-reasoning-2-study-guide",
+  "excerpt": "Read a map scale without losing the unit, keep a three-term ratio whole, split a whole in a given ratio and spot when one quantity falls as another rises.",
+  "featured_image": "/blog/diagrams/21-resource-data-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Ratio and proportion"
+  ],
+  "published_date": "2026-12-30",
+  "read_time": 9,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Proportional Reasoning-2: Maps, Three-Term Ratios and Inverse Proportion",
+    "meta_description": "Read a map scale without losing the unit, keep a three-term ratio whole, split a whole in a given ratio and spot when one quantity falls as another rises."
+  }
+,
+  "content": proportional2
 },
 ]
