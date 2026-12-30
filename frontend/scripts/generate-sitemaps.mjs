@@ -203,7 +203,11 @@ for (const url of urls) {
     continue
   }
   if (staticPages[path]) {
-    const date = newestCommit(staticPages[path])
+    // The daily index lists every paper, so a new paper dates it even when its
+    // own component has not changed. Take the later of the two.
+    const componentDate = newestCommit(staticPages[path])
+    const dailyNewest = path === '/papers/daily' ? [...dailyDates.values()].sort().pop() : null
+    const date = dailyNewest && (!componentDate || dailyNewest > componentDate) ? dailyNewest : componentDate
     if (date) { results.push([url, date]); used.set(url, staticPages[path][0]) } else unresolved.push(url)
     continue
   }
