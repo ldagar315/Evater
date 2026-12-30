@@ -8,6 +8,7 @@ import story from './mathsGuides/story-of-numbers.md?raw'
 import proportional1 from './mathsGuides/proportional-reasoning-1.md?raw'
 import proportional2 from './mathsGuides/proportional-reasoning-2.md?raw'
 import distribute from './mathsGuides/we-distribute-yet-things-multiply.md?raw'
+import geometric from './mathsGuides/exploring-some-geometric-themes.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -247,5 +248,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": distribute
+},
+{
+  "id": "31",
+  "title": "Class 8 Exploring Some Geometric Themes: Fractals and Visualising Solids",
+  "slug": "ncert-class-8-maths-exploring-some-geometric-themes-study-guide",
+  "excerpt": "Follow a rule that repeats to build a fractal, see why its boundary grows while its area settles, and count the faces, edges and vertices of a solid.",
+  "featured_image": "/blog/diagrams/19-resource-geometry-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Geometry"
+  ],
+  "published_date": "2026-12-30",
+  "read_time": 9,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Exploring Some Geometric Themes: Fractals and Visualising Solids",
+    "meta_description": "Follow a rule that repeats to build a fractal, see why its boundary grows while its area settles, and count the faces, edges and vertices of a solid."
+  }
+,
+  "content": geometric
 },
 ]
