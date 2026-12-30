@@ -2297,6 +2297,331 @@ export const dailyPapers: DailyPaper[] = [
         "marks": 3
       }
     ]
+  },
+  {
+    "slug": "class-8-science-electricity-magnetic-heating-2026-12-30",
+    "title": "Class 8 Science sample paper: Electricity, Magnetic and Heating Effects",
+    "date": "2026-12-30",
+    "classLevel": 8,
+    "subject": "Science",
+    "marks": 24,
+    "minutes": 45,
+    "chapterSlug": "electricity-magnetic-and-heating-effects",
+    "chapterTitle": "Electricity: Magnetic and Heating Effects",
+    "questions": [
+      {
+        "position": 1,
+        "type": "objective",
+        "text": "Which of these materials is a good conductor of electricity?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Copper"
+          },
+          {
+            "id": "B",
+            "text": "Rubber"
+          },
+          {
+            "id": "C",
+            "text": "Dry wood"
+          },
+          {
+            "id": "D",
+            "text": "Glass"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "type": "objective",
+        "text": "A bulb glows when current passes through its filament. Which effect of electric current makes it glow?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Magnetic effect"
+          },
+          {
+            "id": "B",
+            "text": "Heating effect"
+          },
+          {
+            "id": "C",
+            "text": "Chemical effect"
+          },
+          {
+            "id": "D",
+            "text": "Cooling effect"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "type": "objective",
+        "text": "Which component is used to open or close an electric circuit?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Battery"
+          },
+          {
+            "id": "B",
+            "text": "Bulb"
+          },
+          {
+            "id": "C",
+            "text": "Switch"
+          },
+          {
+            "id": "D",
+            "text": "Connecting wire"
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "type": "objective",
+        "text": "Which of these is an insulator?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Copper"
+          },
+          {
+            "id": "B",
+            "text": "Aluminium"
+          },
+          {
+            "id": "C",
+            "text": "Iron"
+          },
+          {
+            "id": "D",
+            "text": "Glass"
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "type": "objective",
+        "text": "What happens to an electromagnet when the current through its coil is switched off?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "It becomes stronger"
+          },
+          {
+            "id": "B",
+            "text": "It becomes a permanent magnet"
+          },
+          {
+            "id": "C",
+            "text": "It loses its magnetism"
+          },
+          {
+            "id": "D",
+            "text": "It melts"
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "type": "objective",
+        "text": "What does a fuse do when the current in a circuit becomes too large?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "It increases the current"
+          },
+          {
+            "id": "B",
+            "text": "It stores charge for later"
+          },
+          {
+            "id": "C",
+            "text": "It changes alternating current into direct current"
+          },
+          {
+            "id": "D",
+            "text": "It melts and breaks the circuit"
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "type": "objective",
+        "text": "An electric iron becomes hot when switched on. Which effect of electric current is being used?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Magnetic effect"
+          },
+          {
+            "id": "B",
+            "text": "Heating effect"
+          },
+          {
+            "id": "C",
+            "text": "Chemical effect"
+          },
+          {
+            "id": "D",
+            "text": "Cooling effect"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "type": "objective",
+        "text": "A compass needle placed near a wire carrying current gets deflected. What does this show?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "The magnetic effect of electric current"
+          },
+          {
+            "id": "B",
+            "text": "The heating effect of electric current"
+          },
+          {
+            "id": "C",
+            "text": "The chemical effect of electric current"
+          },
+          {
+            "id": "D",
+            "text": "That the wire has become a permanent magnet"
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "type": "objective",
+        "text": "Which of these is a source of direct current?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "An AC generator"
+          },
+          {
+            "id": "B",
+            "text": "A transformer"
+          },
+          {
+            "id": "C",
+            "text": "A dry cell"
+          },
+          {
+            "id": "D",
+            "text": "A loudspeaker"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "type": "objective",
+        "text": "The filament of an electric bulb is usually made of which metal?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Copper"
+          },
+          {
+            "id": "B",
+            "text": "Iron"
+          },
+          {
+            "id": "C",
+            "text": "Aluminium"
+          },
+          {
+            "id": "D",
+            "text": "Tungsten"
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "type": "objective",
+        "text": "A long coil of insulated wire wound around a soft iron core is called what?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "A fuse"
+          },
+          {
+            "id": "B",
+            "text": "An electromagnet"
+          },
+          {
+            "id": "C",
+            "text": "A switch"
+          },
+          {
+            "id": "D",
+            "text": "A battery"
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "type": "objective",
+        "text": "A circuit in which the path is broken somewhere so current cannot flow is called what?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "An open circuit"
+          },
+          {
+            "id": "B",
+            "text": "A closed circuit"
+          },
+          {
+            "id": "C",
+            "text": "A series circuit"
+          },
+          {
+            "id": "D",
+            "text": "A parallel circuit"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "type": "short",
+        "text": "The filament of a bulb glows white hot, but the connecting wires carrying the same current stay cool. Explain why.",
+        "marks": 3
+      },
+      {
+        "position": 14,
+        "type": "short",
+        "text": "Describe two ways of making an electromagnet stronger, and say what happens to it when the current is switched off.",
+        "marks": 3
+      },
+      {
+        "position": 15,
+        "type": "short",
+        "text": "A 5 A fuse is used in a circuit that suddenly draws 8 A. Explain what the fuse does and why it protects the household wiring.",
+        "marks": 3
+      },
+      {
+        "position": 16,
+        "type": "short",
+        "text": "Electric wires have a metal core covered with plastic. Explain the job each part does, using the words conductor and insulator.",
+        "marks": 3
+      }
+    ]
   }
 ]
 
