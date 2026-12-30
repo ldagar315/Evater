@@ -108,26 +108,9 @@ export function formatPaperDate(date: string): string {
 writeFileSync(out, file)
 console.log(`wrote ${out}: ${papers.length} papers, ${papers.reduce((sum, p) => sum + p.questions.length, 0)} questions`)
 
-// Keep the sitemaps and the prerender list in step with the module, so nobody
+// Keep the prerender list and the sitemap in step with the module, so nobody
 // has to remember to run a second command the day they publish a paper.
 const root = resolve(new URL('..', import.meta.url).pathname)
-const newest = papers.length ? papers[papers.length - 1].date : today
-
-function syncSitemap(relPath) {
-  const path = resolve(root, relPath)
-  let text = readFileSync(path, 'utf8')
-  text = text.replace(/\n?  <url><loc>https:\/\/evater\.xyz\/papers\/daily[^<]*<\/loc><lastmod>[^<]*<\/lastmod><\/url>/g, '')
-  const entries = [`  <url><loc>https://evater.xyz/papers/daily/</loc><lastmod>${newest}</lastmod></url>`]
-  for (const paper of [...papers].sort((a, b) => (a.date < b.date ? 1 : -1))) {
-    entries.push(`  <url><loc>https://evater.xyz/papers/daily/${paper.slug}/</loc><lastmod>${paper.date}</lastmod></url>`)
-  }
-  if (!text.includes('</urlset>')) {
-    throw new Error(`${relPath} has no closing urlset, so it is not a urlset this script should write`)
-  }
-  text = text.replace('</urlset>', `${entries.join('\n')}\n</urlset>`)
-  writeFileSync(path, text)
-  console.log(`synced ${relPath}: ${entries.length} daily entries`)
-}
 
 function syncPrerender() {
   const path = resolve(root, 'vite.config.ts')
@@ -142,9 +125,9 @@ function syncPrerender() {
   }
 }
 
-// Only sitemap-pages.xml carries the URL set. public/sitemap.xml is a
-// sitemapindex that points at it and has no urlset to append to, so it is
-// deliberately not synced here: generate-sitemaps.mjs owns its shape, and
-// writing daily rows into it would turn the index back into a duplicate list.
-syncSitemap('public/sitemap-pages.xml')
+// The sitemap is generated, not edited. generate-sitemaps.mjs discovers the
+// daily paper URLs from this module, so this script writes the module and the
+// prerender list and then asks the generator for the sitemap. One writer per
+// file, and the URL set stops depending on anyone remembering to add a line.
 syncPrerender()
+execFileSync(process.execPath, [resolve(root, 'scripts/generate-sitemaps.mjs')], { stdio: 'inherit' })
