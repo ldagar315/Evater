@@ -5,6 +5,7 @@ import quadrilaterals from './mathsGuides/quadrilaterals.md?raw'
 import numberplay from './mathsGuides/number-play.md?raw'
 import fractions from './mathsGuides/fractions-in-disguise.md?raw'
 import story from './mathsGuides/story-of-numbers.md?raw'
+import proportional1 from './mathsGuides/proportional-reasoning-1.md?raw'
 export const mathsChapterGuides: BlogPost[] = [
 {
   "id": "22",
@@ -163,5 +164,32 @@ export const mathsChapterGuides: BlogPost[] = [
   }
 ,
   "content": story
+},
+{
+  "id": "28",
+  "title": "Class 8 Proportional Reasoning-1: Ratios, Unit Rates and Sharing",
+  "slug": "ncert-class-8-maths-proportional-reasoning-1-study-guide",
+  "excerpt": "Compare ratios that look different, turn one into a unit rate, share an amount in a given ratio and fix the units before comparing.",
+  "featured_image": "/blog/diagrams/fractions-percent-cover.svg",
+  "author": {
+    "name": "Evater Team"
+  },
+  "category": "Class 8 Maths",
+  "tags": [
+    "Class 8 Maths",
+    "Ganita Prakash",
+    "NCERT",
+    "Ratio and proportion"
+  ],
+  "published_date": "2026-12-30",
+  "read_time": 8,
+  "is_featured": false,
+  "status": "published",
+  "seo": {
+    "meta_title": "Class 8 Proportional Reasoning-1: Ratios, Unit Rates and Sharing",
+    "meta_description": "Compare ratios that look different, turn one into a unit rate, share an amount in a given ratio and fix the units before comparing."
+  }
+,
+  "content": proportional1
 },
 ]
