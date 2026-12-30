@@ -57,13 +57,11 @@ Notice what the answer is not. It is not 250 × 8 = 2,000, which treats the eggs
 
 **Answer check:** 1) 2:5 is stronger, since squash per cup of water is 0.4 against 0.375. 2) 150:45 = 10:3, after converting metres to centimetres. 3) 60 km per hour, so 420 km. 4) Eight parts of ₹150: ₹450 and ₹750. 5) 250 × 8/3 = 666⅔ g, about 667 g if a practical measure is wanted. 6) 450 is three quarters of 600, so the height is three quarters of 400, which is 300. If one of these surprised you, go back to the factor rather than to a rule.
 
-## Try the visual model and then practise
+## Hold the model, then practise
 
 The picture-resizing idea in the first section is the model to hold in your head: change both sides by the same factor, or the shape breaks. Change one number in a question, predict what happens to the other, and say which factor you used before you calculate.
 
-An interactive model for this chapter is not published yet. When it is, it will sit here, and the rest of the page will not change.
-
-[Open the Evater chapter chooser](/practice), then choose Mathematics and Proportional Reasoning-1. Evater is free to try. The chooser includes this chapter, but its full question content and start-to-result journey were not verified for this article; this link is not a promise of an already certified concept-only test.
+[Open the Evater chapter chooser](/practice), then choose Mathematics and Proportional Reasoning-1. Evater is free to try.
 
 ## Source and scope
 
