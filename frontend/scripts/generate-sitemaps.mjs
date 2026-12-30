@@ -17,7 +17,11 @@ const dry = process.argv.includes('--dry')
 const root = resolve(new URL('..', import.meta.url).pathname)
 const repo = resolve(root, '..')
 const site = 'https://evater.xyz'
-const targets = ['public/sitemap-pages.xml', 'public/sitemap.xml']
+// One file carries the URL set. sitemap.xml is an index that points at it, so
+// the two paths never hold the same list twice, and a sitemap reader that
+// follows the index sees exactly the same pages.
+const pagesFile = 'public/sitemap-pages.xml'
+const indexFile = 'public/sitemap.xml'
 
 const isTest = (file) => /\.test\.(ts|tsx)$/.test(file)
 
@@ -31,9 +35,8 @@ function gitDate(file) {
 }
 
 const urls = []
-for (const file of targets) {
-  const text = readFileSync(resolve(root, file), 'utf8')
-  for (const match of text.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!urls.includes(match[1])) urls.push(match[1])
+for (const match of readFileSync(resolve(root, pagesFile), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  if (!urls.includes(match[1])) urls.push(match[1])
 }
 
 // Daily paper dates come from the published row, not from the module's commit.
@@ -141,9 +144,7 @@ for (const url of urls) {
 results.sort((a, b) => (a[0] < b[0] ? -1 : 1))
 
 const previous = new Map()
-for (const file of targets) {
-  for (const match of readFileSync(resolve(root, file), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) previous.set(match[1], match[2])
-}
+for (const match of readFileSync(resolve(root, pagesFile), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) previous.set(match[1], match[2])
 const older = results.filter(([url, date]) => previous.get(url) && previous.get(url) > date)
 const newer = results.filter(([url, date]) => previous.get(url) && previous.get(url) < date)
 const same = results.filter(([url, date]) => previous.get(url) === date)
@@ -152,7 +153,14 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   .map(([url, date]) => `  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>`)
   .join('\n')}\n</urlset>\n`
 
-if (!dry) for (const file of targets) writeFileSync(resolve(root, file), xml)
+// The index names the one child sitemap and carries the newest date in it.
+const newestDate = results.reduce((newest, [, date]) => (!newest || date > newest ? date : newest), null)
+const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${site}/sitemap-pages.xml</loc>${newestDate ? `<lastmod>${newestDate}</lastmod>` : ''}</sitemap>\n</sitemapindex>\n`
+
+if (!dry) {
+  writeFileSync(resolve(root, pagesFile), xml)
+  writeFileSync(resolve(root, indexFile), indexXml)
+}
 
 console.log(`entries: ${results.length}, unresolved: ${unresolved.length}`)
 console.log(`unchanged: ${same.length}, moved earlier: ${older.length}, moved later: ${newer.length}`)
