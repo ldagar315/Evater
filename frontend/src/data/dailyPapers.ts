@@ -2622,6 +2622,331 @@ export const dailyPapers: DailyPaper[] = [
         "marks": 3
       }
     ]
+  },
+  {
+    "slug": "class-8-maths-quadrilaterals-2026-12-31",
+    "title": "Class 8 Maths: Quadrilaterals daily practice paper",
+    "date": "2026-12-31",
+    "classLevel": 8,
+    "subject": "Maths",
+    "marks": 24,
+    "minutes": 45,
+    "chapterSlug": "quadrilaterals",
+    "chapterTitle": "Quadrilaterals",
+    "questions": [
+      {
+        "position": 1,
+        "type": "objective",
+        "text": "What is the sum of the interior angles of a quadrilateral?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "180 degrees"
+          },
+          {
+            "id": "B",
+            "text": "360 degrees"
+          },
+          {
+            "id": "C",
+            "text": "270 degrees"
+          },
+          {
+            "id": "D",
+            "text": "540 degrees"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "type": "objective",
+        "text": "A quadrilateral has three angles of 80, 95 and 100 degrees. What is the fourth angle?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "85 degrees"
+          },
+          {
+            "id": "B",
+            "text": "95 degrees"
+          },
+          {
+            "id": "C",
+            "text": "75 degrees"
+          },
+          {
+            "id": "D",
+            "text": "105 degrees"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "type": "objective",
+        "text": "Which quadrilateral has both pairs of opposite sides parallel?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "A trapezium with one pair parallel"
+          },
+          {
+            "id": "B",
+            "text": "A kite"
+          },
+          {
+            "id": "C",
+            "text": "A parallelogram"
+          },
+          {
+            "id": "D",
+            "text": "An isosceles trapezium"
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "type": "objective",
+        "text": "In a parallelogram, one angle is 70 degrees. What is the angle next to it along the same side?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "70 degrees"
+          },
+          {
+            "id": "B",
+            "text": "20 degrees"
+          },
+          {
+            "id": "C",
+            "text": "110 degrees"
+          },
+          {
+            "id": "D",
+            "text": "140 degrees"
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "type": "objective",
+        "text": "Which of these is true of every rectangle?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "All four sides are equal"
+          },
+          {
+            "id": "B",
+            "text": "The diagonals cut each other at right angles"
+          },
+          {
+            "id": "C",
+            "text": "Each diagonal bisects an angle"
+          },
+          {
+            "id": "D",
+            "text": "The diagonals are equal in length"
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "type": "objective",
+        "text": "A square is also which of the following?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "A rhombus"
+          },
+          {
+            "id": "B",
+            "text": "A trapezium with no equal sides"
+          },
+          {
+            "id": "C",
+            "text": "A kite with unequal adjacent sides"
+          },
+          {
+            "id": "D",
+            "text": "A general quadrilateral with no special properties"
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "type": "objective",
+        "text": "How many diagonals does a quadrilateral have?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "1"
+          },
+          {
+            "id": "B",
+            "text": "2"
+          },
+          {
+            "id": "C",
+            "text": "3"
+          },
+          {
+            "id": "D",
+            "text": "4"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "type": "objective",
+        "text": "In a rhombus, the diagonals do what?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Are always equal in length"
+          },
+          {
+            "id": "B",
+            "text": "Cut each other at right angles"
+          },
+          {
+            "id": "C",
+            "text": "Are always shorter than a side"
+          },
+          {
+            "id": "D",
+            "text": "Never cross each other"
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "type": "objective",
+        "text": "Which of these has exactly one pair of parallel sides?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "A parallelogram"
+          },
+          {
+            "id": "B",
+            "text": "A rectangle"
+          },
+          {
+            "id": "C",
+            "text": "A trapezium"
+          },
+          {
+            "id": "D",
+            "text": "A rhombus"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "type": "objective",
+        "text": "A quadrilateral has all four angles equal. What is each angle?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "45 degrees"
+          },
+          {
+            "id": "B",
+            "text": "60 degrees"
+          },
+          {
+            "id": "C",
+            "text": "90 degrees"
+          },
+          {
+            "id": "D",
+            "text": "120 degrees"
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "type": "objective",
+        "text": "How many pairs of equal adjacent sides does a kite have?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "One pair"
+          },
+          {
+            "id": "B",
+            "text": "Two pairs"
+          },
+          {
+            "id": "C",
+            "text": "Three pairs"
+          },
+          {
+            "id": "D",
+            "text": "None"
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "type": "objective",
+        "text": "The angle sum of a quadrilateral can be explained by splitting it into what?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Two triangles"
+          },
+          {
+            "id": "B",
+            "text": "Three triangles"
+          },
+          {
+            "id": "C",
+            "text": "Four triangles"
+          },
+          {
+            "id": "D",
+            "text": "Two rectangles"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "type": "short",
+        "text": "Explain why the interior angles of any quadrilateral add to 360 degrees. Use a diagonal in your explanation.",
+        "marks": 3
+      },
+      {
+        "position": 14,
+        "type": "short",
+        "text": "A parallelogram has one angle of 115 degrees. Find the other three angles and justify each one.",
+        "marks": 3
+      },
+      {
+        "position": 15,
+        "type": "short",
+        "text": "Name two properties that a square has and a rectangle does not always have.",
+        "marks": 3
+      },
+      {
+        "position": 16,
+        "type": "short",
+        "text": "A quadrilateral has angles in the ratio 1:2:3:4. Find each angle and say whether such a quadrilateral can exist.",
+        "marks": 3
+      }
+    ]
   }
 ]
 
