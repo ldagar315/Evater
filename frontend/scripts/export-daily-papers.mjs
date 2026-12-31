@@ -7,6 +7,7 @@
 // and marks only, never correct_option_id, model_answer or marking_criteria.
 //
 // Usage: node scripts/export-daily-papers.mjs <papers.json> [outfile]
+import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
