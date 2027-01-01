@@ -6,7 +6,7 @@ import { Seo } from '../components/seo/Seo'
 import { dailyPaperPath, formatPaperDate, getDailyPaper } from '../data/dailyPapers'
 import { attributionFields } from '../lib/attribution'
 import { isDueOn } from '../lib/dailyPaperDate'
-import { chapterGuidePaths, chapterPaperPath } from '../data/dailyPaperGuides'
+import { chapterGuidePaths, chapterPaperPathOrNull } from '../data/dailyPaperGuides'
 import { NotFoundPage } from './NotFoundPage'
 
 const buttonFocus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700'
@@ -20,7 +20,7 @@ export function DailyPaperPublicPage() {
 
   const prettyDate = formatPaperDate(paper.date)
   const guidePath = chapterGuidePaths[paper.chapterSlug]
-  const chapterPath = chapterPaperPath(paper.subject, paper.chapterSlug)
+  const chapterPath = chapterPaperPathOrNull(paper.subject, paper.chapterSlug)
   const practicePath = `/practice?subject=${encodeURIComponent(paper.subject.toLowerCase())}`
   // Carry the campaign that brought this reader through to the graded paper, so
   // a signup that starts on a paper page can still be traced back to its link.
@@ -116,12 +116,14 @@ export function DailyPaperPublicPage() {
             >
               Start practice on this chapter <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link
-              to={chapterPath}
-              className={`inline-flex min-h-12 items-center gap-2 rounded-xl border border-primary-200 bg-white px-5 py-3 text-sm font-bold text-primary-800 hover:border-primary-300 ${buttonFocus}`}
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" /> Printable chapter paper
-            </Link>
+            {chapterPath && (
+              <Link
+                to={chapterPath}
+                className={`inline-flex min-h-12 items-center gap-2 rounded-xl border border-primary-200 bg-white px-5 py-3 text-sm font-bold text-primary-800 hover:border-primary-300 ${buttonFocus}`}
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" /> Printable chapter paper
+              </Link>
+            )}
             {guidePath && (
               <Link
                 to={guidePath}
