@@ -2947,6 +2947,331 @@ export const dailyPapers: DailyPaper[] = [
         "marks": 3
       }
     ]
+  },
+  {
+    "slug": "class-8-science-metals-and-non-metals-2027-01-01",
+    "title": "Class 8 Science: Metals and Non-metals daily practice paper",
+    "date": "2027-01-01",
+    "classLevel": 8,
+    "subject": "Science",
+    "marks": 24,
+    "minutes": 45,
+    "chapterSlug": "metals-and-non-metals",
+    "chapterTitle": "Metals and Non-metals",
+    "questions": [
+      {
+        "position": 1,
+        "type": "objective",
+        "text": "Which non-metal conducts electricity?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Sulphur"
+          },
+          {
+            "id": "B",
+            "text": "Graphite"
+          },
+          {
+            "id": "C",
+            "text": "Phosphorus"
+          },
+          {
+            "id": "D",
+            "text": "Iodine"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "type": "objective",
+        "text": "Which metal is liquid at room temperature?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Mercury"
+          },
+          {
+            "id": "B",
+            "text": "Sodium"
+          },
+          {
+            "id": "C",
+            "text": "Lead"
+          },
+          {
+            "id": "D",
+            "text": "Zinc"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "type": "objective",
+        "text": "Which gas is produced when a metal reacts with dilute hydrochloric acid?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Oxygen"
+          },
+          {
+            "id": "B",
+            "text": "Hydrogen"
+          },
+          {
+            "id": "C",
+            "text": "Carbon dioxide"
+          },
+          {
+            "id": "D",
+            "text": "Nitrogen"
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "type": "objective",
+        "text": "Which metal is used to galvanise iron?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Copper"
+          },
+          {
+            "id": "B",
+            "text": "Zinc"
+          },
+          {
+            "id": "C",
+            "text": "Aluminium"
+          },
+          {
+            "id": "D",
+            "text": "Silver"
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "type": "objective",
+        "text": "Which metal is stored under kerosene?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Sodium"
+          },
+          {
+            "id": "B",
+            "text": "Iron"
+          },
+          {
+            "id": "C",
+            "text": "Copper"
+          },
+          {
+            "id": "D",
+            "text": "Gold"
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "type": "objective",
+        "text": "Which of these is a non-metal?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Aluminium"
+          },
+          {
+            "id": "B",
+            "text": "Copper"
+          },
+          {
+            "id": "C",
+            "text": "Sulphur"
+          },
+          {
+            "id": "D",
+            "text": "Zinc"
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "type": "objective",
+        "text": "Which property of metals lets them be drawn into thin wires?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Malleability"
+          },
+          {
+            "id": "B",
+            "text": "Ductility"
+          },
+          {
+            "id": "C",
+            "text": "Brittleness"
+          },
+          {
+            "id": "D",
+            "text": "Sonority"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "type": "objective",
+        "text": "Which metal is the best conductor of electricity?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Copper"
+          },
+          {
+            "id": "B",
+            "text": "Silver"
+          },
+          {
+            "id": "C",
+            "text": "Aluminium"
+          },
+          {
+            "id": "D",
+            "text": "Iron"
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "type": "objective",
+        "text": "What is formed when iron reacts with copper sulphate solution?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Iron sulphate and copper"
+          },
+          {
+            "id": "B",
+            "text": "Iron oxide and copper"
+          },
+          {
+            "id": "C",
+            "text": "Iron chloride and copper"
+          },
+          {
+            "id": "D",
+            "text": "No new substance forms"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "type": "objective",
+        "text": "Which metal is used for aircraft bodies because it is light and strong?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Aluminium"
+          },
+          {
+            "id": "B",
+            "text": "Lead"
+          },
+          {
+            "id": "C",
+            "text": "Copper"
+          },
+          {
+            "id": "D",
+            "text": "Zinc"
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "type": "objective",
+        "text": "Which non-metal do plants take from the soil to build proteins?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Nitrogen"
+          },
+          {
+            "id": "B",
+            "text": "Copper"
+          },
+          {
+            "id": "C",
+            "text": "Zinc"
+          },
+          {
+            "id": "D",
+            "text": "Mercury"
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "type": "objective",
+        "text": "Which of these metals conducts heat the least well?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "Copper"
+          },
+          {
+            "id": "B",
+            "text": "Silver"
+          },
+          {
+            "id": "C",
+            "text": "Lead"
+          },
+          {
+            "id": "D",
+            "text": "Aluminium"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "type": "short",
+        "text": "Why is sodium kept immersed in kerosene? Give two reasons.",
+        "marks": 3
+      },
+      {
+        "position": 14,
+        "type": "short",
+        "text": "State three properties of metals that make them suitable for making cooking utensils, and explain each in one line.",
+        "marks": 3
+      },
+      {
+        "position": 15,
+        "type": "short",
+        "text": "Iron nails are kept in copper sulphate solution for twenty minutes. Describe what you observe and explain the reaction that causes it.",
+        "marks": 3
+      },
+      {
+        "position": 16,
+        "type": "short",
+        "text": "Give three differences between metals and non-metals, with one example of each.",
+        "marks": 3
+      }
+    ]
   }
 ]
 
