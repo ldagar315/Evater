@@ -3,7 +3,7 @@ import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
 import { Seo } from '../components/seo/Seo'
 import { dailyPaperPath, dailyPapers, formatPaperDate } from '../data/dailyPapers'
-import { chapterGuidePaths, chapterPaperPath } from '../data/dailyPaperGuides'
+import { chapterGuidePaths, chapterPaperPathOrNull } from '../data/dailyPaperGuides'
 import { isDueOn } from '../lib/dailyPaperDate'
 
 export function DailyPapersIndexPage() {
@@ -69,6 +69,7 @@ export function DailyPapersIndexPage() {
             {chapters.map(([key, papers]) => {
               const first = papers[0]
               const guidePath = chapterGuidePaths[first.chapterSlug]
+              const firstChapterPath = chapterPaperPathOrNull(first.subject, first.chapterSlug)
               return (
                 <div key={key} className="rounded-2xl border border-neutral-200 bg-white p-5">
                   <h3 className="text-base font-bold text-dark">{key}</h3>
@@ -83,9 +84,11 @@ export function DailyPapersIndexPage() {
                     ))}
                   </ul>
                   <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
-                    <Link to={chapterPaperPath(first.subject, first.chapterSlug)} className="text-primary-700 hover:underline">
-                      Printable chapter paper
-                    </Link>
+                    {firstChapterPath && (
+                      <Link to={firstChapterPath} className="text-primary-700 hover:underline">
+                        Printable chapter paper
+                      </Link>
+                    )}
                     {guidePath && (
                       <Link to={guidePath} className="text-primary-700 hover:underline">
                         Chapter study guide
