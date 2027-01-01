@@ -1,4 +1,5 @@
 import { dailyPapers, type DailyPaper } from './dailyPapers'
+import { paperDetails } from './paperDetails'
 
 // Study guides that exist today, keyed by chapter slug. A daily paper links to
 // its chapter guide only when one exists, so a public page never points at a
@@ -26,6 +27,15 @@ export const chapterGuidePaths: Record<string, string> = {
 
 export function chapterPaperPath(subject: string, chapterSlug: string): string {
   return `/papers/class-8-${subject.toLowerCase()}-${chapterSlug}-sample-paper`
+}
+
+// A chapter paper page exists only for chapters that actually have one. A daily
+// paper on a topic outside that set must not link to a page that would 404.
+const chapterPaperSlugs = new Set(paperDetails.map((detail) => detail.slug))
+
+export function chapterPaperPathOrNull(subject: string, chapterSlug: string): string | null {
+  const slug = `class-8-${subject.toLowerCase()}-${chapterSlug}-sample-paper`
+  return chapterPaperSlugs.has(slug) ? `/papers/${slug}` : null
 }
 
 // The school's calendar day, not the build machine's. A daily paper becomes
