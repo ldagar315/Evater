@@ -24,6 +24,7 @@ const PRERENDER_ROUTES = [
   '/papers/daily/class-8-science-electricity-magnetic-heating-2026-12-30',
   '/papers/daily/class-8-maths-quadrilaterals-2026-12-31',
   '/papers/daily/class-8-science-metals-and-non-metals-2027-01-01',
+  '/papers/daily/class-8-maths-algebra-play-2027-01-02',
   '/papers/class-8-maths',
   '/papers/class-8-science',
   '/blog',
