@@ -3272,6 +3272,331 @@ export const dailyPapers: DailyPaper[] = [
         "marks": 3
       }
     ]
+  },
+  {
+    "slug": "class-8-maths-algebra-play-2027-01-02",
+    "title": "Class 8 Maths: Algebra Play daily practice paper",
+    "date": "2027-01-02",
+    "classLevel": 8,
+    "subject": "Maths",
+    "marks": 24,
+    "minutes": 45,
+    "chapterSlug": "algebra-play",
+    "chapterTitle": "Algebra Play",
+    "questions": [
+      {
+        "position": 1,
+        "type": "objective",
+        "text": "Which of these is an algebraic expression?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "3 + 4"
+          },
+          {
+            "id": "B",
+            "text": "2x + 5"
+          },
+          {
+            "id": "C",
+            "text": "7"
+          },
+          {
+            "id": "D",
+            "text": "12 divided by 4"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "type": "objective",
+        "text": "What is the coefficient of x in 7x - 3?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "7"
+          },
+          {
+            "id": "B",
+            "text": "-3"
+          },
+          {
+            "id": "C",
+            "text": "3"
+          },
+          {
+            "id": "D",
+            "text": "x"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "type": "objective",
+        "text": "Which term is a like term of 5xy?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "5x"
+          },
+          {
+            "id": "B",
+            "text": "3xy"
+          },
+          {
+            "id": "C",
+            "text": "5y"
+          },
+          {
+            "id": "D",
+            "text": "x squared y"
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "type": "objective",
+        "text": "What is 3a + 4a - 2a simplified?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "5a"
+          },
+          {
+            "id": "B",
+            "text": "9a"
+          },
+          {
+            "id": "C",
+            "text": "4a"
+          },
+          {
+            "id": "D",
+            "text": "7a"
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "type": "objective",
+        "text": "What is the value of 2n + 3 when n = 4?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "9"
+          },
+          {
+            "id": "B",
+            "text": "10"
+          },
+          {
+            "id": "C",
+            "text": "11"
+          },
+          {
+            "id": "D",
+            "text": "14"
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "type": "objective",
+        "text": "Which expression means five more than three times m?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "5m + 3"
+          },
+          {
+            "id": "B",
+            "text": "3m + 5"
+          },
+          {
+            "id": "C",
+            "text": "3(m + 5)"
+          },
+          {
+            "id": "D",
+            "text": "5 - 3m"
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "type": "objective",
+        "text": "If x + 7 = 12, what is x?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "5"
+          },
+          {
+            "id": "B",
+            "text": "7"
+          },
+          {
+            "id": "C",
+            "text": "12"
+          },
+          {
+            "id": "D",
+            "text": "19"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "type": "objective",
+        "text": "Which of these is an equation?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "4x + 1"
+          },
+          {
+            "id": "B",
+            "text": "4x + 1 = 9"
+          },
+          {
+            "id": "C",
+            "text": "4x"
+          },
+          {
+            "id": "D",
+            "text": "x is greater than 3"
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "type": "objective",
+        "text": "What is the perimeter of a square with side s?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "2s"
+          },
+          {
+            "id": "B",
+            "text": "4s"
+          },
+          {
+            "id": "C",
+            "text": "s squared"
+          },
+          {
+            "id": "D",
+            "text": "s + 4"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "type": "objective",
+        "text": "What is 3p multiplied by 2?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "5p"
+          },
+          {
+            "id": "B",
+            "text": "6p"
+          },
+          {
+            "id": "C",
+            "text": "6p squared"
+          },
+          {
+            "id": "D",
+            "text": "32p"
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "type": "objective",
+        "text": "Which of these is a constant?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "9"
+          },
+          {
+            "id": "B",
+            "text": "9y"
+          },
+          {
+            "id": "C",
+            "text": "y"
+          },
+          {
+            "id": "D",
+            "text": "9 + y"
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "type": "objective",
+        "text": "What is 4(x + 2) simplified?",
+        "marks": 1,
+        "options": [
+          {
+            "id": "A",
+            "text": "4x + 2"
+          },
+          {
+            "id": "B",
+            "text": "4x + 8"
+          },
+          {
+            "id": "C",
+            "text": "x + 8"
+          },
+          {
+            "id": "D",
+            "text": "4x + 6"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "type": "short",
+        "text": "Write an expression for the total cost of 3 pens at p rupees each and 2 notebooks at n rupees each, then find the cost when p is 10 and n is 25.",
+        "marks": 3
+      },
+      {
+        "position": 14,
+        "type": "short",
+        "text": "Solve 5x - 3 = 17, showing each step.",
+        "marks": 3
+      },
+      {
+        "position": 15,
+        "type": "short",
+        "text": "Simplify 7a + 3b - 2a + 5b and explain how you grouped the terms.",
+        "marks": 3
+      },
+      {
+        "position": 16,
+        "type": "short",
+        "text": "A pattern uses 3 sticks for the first shape and adds 2 sticks for each shape after it. Write an expression for the number of sticks in the nth shape, then find the number for the 10th shape.",
+        "marks": 3
+      }
+    ]
   }
 ]
 
